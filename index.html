@@ -2,164 +2,479 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Quest for Nick, Kelcey, and Kyrian</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>A Quest for Three: Nick, Kelcey, and Kyrian</title>
 <style>
-:root{--forest:#1a261d;--wood:#2b1d12;--parchment:#f4ebd9;--parchment2:#efe0c3;--gold:#c59b27;--gold2:#8a6a14;--ink:#2e2415;--green:#35543c;--red:#7a2e22}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(ellipse at top,#31493a 0,var(--forest) 45%,var(--wood) 115%);color:var(--ink);font-family:Lora,Georgia,serif;line-height:1.65;min-height:100vh}
-.inventory{position:sticky;top:0;z-index:50;background:rgba(26,38,29,.96);color:var(--parchment);border-bottom:3px double var(--gold);padding:10px 14px;text-align:center;font-family:Cinzel,serif;font-size:.92rem}
-.inventory b{color:#f2d98c}.inventory span{white-space:nowrap;margin:0 6px}
-.wrap{max-width:980px;margin:0 auto;padding:26px 18px 60px}
-.frame{border:6px double var(--gold);outline:2px solid var(--gold2);border-radius:10px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.55)}
-.frame img{width:100%;display:block}
-.scroll{background:linear-gradient(180deg,var(--parchment),var(--parchment2));border:3px double var(--gold);border-radius:12px;padding:30px clamp(18px,5vw,52px);margin-top:26px;box-shadow:0 14px 44px rgba(0,0,0,.45)}
-h1,h2,h3{font-family:Cinzel,serif;color:var(--green);text-align:center;line-height:1.25}
-h1{font-size:clamp(2rem,6vw,3.2rem);margin:6px 0}h2{font-size:clamp(1.45rem,4vw,2rem);margin:40px 0 16px;border-bottom:1px solid var(--gold);padding-bottom:8px}h3{margin:4px 0 8px;font-size:1.25rem}
-.rule{width:110px;height:3px;background:var(--gold);margin:14px auto 22px;border-radius:2px}
-p{font-size:1.08rem;margin:0 0 14px}.intro{text-align:center;font-size:1.16rem}.hint{text-align:center;font-style:italic;color:#5b4a2c;font-size:.98rem}
-.party-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card,.stop{background:rgba(255,251,238,.72);border:2px solid var(--gold);border-radius:12px;padding:18px;box-shadow:inset 0 0 0 3px rgba(197,155,39,.15)}
-.card p{text-align:center}.stats{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0}
-.badge{background:var(--green);color:var(--parchment);border:1px solid var(--gold);border-radius:999px;padding:3px 10px;font-size:.85rem;font-family:Cinzel,serif}
-.actions{display:grid;gap:8px;margin-top:12px}
-button{font-family:Cinzel,serif;font-weight:700;font-size:.95rem;cursor:pointer;border:2px solid var(--gold2);border-radius:10px;padding:11px 14px;background:linear-gradient(180deg,#f7e7bd,#e4c97e);color:#3d2c07;box-shadow:0 3px 0 var(--gold2);transition:transform .15s,filter .15s}
-button:hover:not(:disabled){filter:brightness(1.06);transform:translateY(-1px)}button:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--gold2)}
-button:focus-visible{outline:3px solid var(--red);outline-offset:2px}button:disabled{opacity:.45;cursor:not-allowed}
-.stop{margin-bottom:18px}.stop.locked{opacity:.68}[hidden]{display:none!important}.stop.locked .stop-body{display:none!important}.lock{text-align:center;font-family:Cinzel,serif;color:var(--red);font-weight:700}
-.stop .play{text-align:center;margin-top:14px}.die-wrap{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
-.die{width:76px;height:76px}.die polygon{fill:var(--green);stroke:var(--gold);stroke-width:3}.die text{fill:var(--parchment);font-family:Cinzel,serif;font-weight:700;font-size:26px;text-anchor:middle}
-.rolling{animation:roll .7s ease-in-out}@keyframes roll{0%{transform:rotate(0) scale(1)}35%{transform:rotate(140deg) scale(1.12)}70%{transform:rotate(280deg) scale(.94)}100%{transform:rotate(360deg) scale(1)}}
-.result{font-family:Cinzel,serif;font-weight:700;color:var(--green);min-height:1.5em;text-align:center}
-.pie-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
-.chest{font-size:1.15rem;padding:16px 26px;background:linear-gradient(180deg,#ffe9a8,#d9a93b)}
-.glow{animation:glow 2s ease-in-out infinite}@keyframes glow{0%,100%{box-shadow:0 0 6px rgba(197,155,39,.5)}50%{box-shadow:0 0 26px rgba(197,155,39,.95)}}
-.blessing-wrap{display:none!important}.blessing-wrap.revealed{display:block!important;animation:reveal .9s ease both}.reset-wrap{text-align:center;margin-top:26px}.reset-wrap p{font-style:italic;color:#5b4a2c;font-size:.98rem}
-@keyframes reveal{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.blessing{text-align:center;font-size:1.28rem;line-height:1.7;color:var(--green)}
-.sign{text-align:center;margin-top:26px;font-family:Cinzel,serif;font-size:1.25rem;color:var(--green)}
-.soundboard{margin-top:36px;background:rgba(26,38,29,.92);border:2px solid var(--gold);border-radius:12px;padding:18px;color:var(--parchment)}
-.soundboard h2{color:#f2d98c;border:none;margin:0 0 6px}.soundboard p{text-align:center;font-size:.95rem}
-.sound-row{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}
-.sound-row button[aria-pressed="true"]{background:linear-gradient(180deg,#bcd8ae,#7fae72)}.mute{background:linear-gradient(180deg,#f0b7a8,#d98a72)}
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:100;background:var(--forest);color:var(--parchment);border:2px solid var(--gold);border-radius:12px;padding:13px 20px;font-family:Cinzel,serif;font-weight:700;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;max-width:92vw;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.5)}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.sparkle{position:fixed;z-index:99;pointer-events:none;font-size:22px;color:var(--gold);animation:spark 1.6s ease-out forwards}
-@keyframes spark{to{transform:translate(var(--dx),var(--dy)) rotate(220deg) scale(.2);opacity:0}}
-@media(max-width:760px){.party-grid{grid-template-columns:1fr}.inventory{font-size:.8rem}.inventory span{margin:0 3px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+:root{--forest:#1a261d;--parchment:#f4ebd9;--gold:#c59b27;--gold2:#8a6a14;--ink:#2e2415}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:#101a12;color:var(--parchment);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+#stage{position:relative;width:min(100vw,1280px);margin:0 auto;aspect-ratio:16/9;max-height:100svh;background:#000}
+canvas{width:100%;height:100%;display:block;touch-action:none}
+.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:14px;z-index:20}
+.hidden{display:none!important}
+.panel{background:linear-gradient(180deg,#f7efdb,#ecd9ae);color:var(--ink);border:4px double var(--gold);border-radius:14px;box-shadow:0 18px 60px rgba(0,0,0,.65);padding:clamp(14px,3vw,30px);max-width:760px;width:100%;max-height:96%;overflow:auto;text-align:center}
+h1,h2{font-family:'Palatino Linotype',Palatino,Georgia,serif;letter-spacing:.04em;color:#35543c;margin:.15em 0}
+h1{font-size:clamp(1.7rem,5.5vw,3.2rem)}h2{font-size:clamp(1.25rem,3.6vw,2rem)}
+p{font-size:clamp(.95rem,2.4vw,1.12rem);line-height:1.55;margin:.5em 0}
+button{font-family:inherit;font-weight:700;cursor:pointer;border:2px solid var(--gold2);border-radius:10px;padding:12px 22px;background:linear-gradient(180deg,#f7e7bd,#dfc06f);color:#3d2c07;box-shadow:0 3px 0 var(--gold2);font-size:1.05rem}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--gold2)}
+#titleScreen{background:rgba(10,18,12,.35)}
+#titleScreen .panel{background:linear-gradient(180deg,rgba(247,239,219,.96),rgba(236,217,174,.96))}
+#titleImg{width:100%;max-height:34svh;object-fit:cover;border:5px double var(--gold);border-radius:10px;display:block}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;text-align:left;font-size:clamp(.85rem,2.2vw,1rem);margin:12px auto;max-width:620px}
+.controls b{color:#35543c}
+#hud{position:absolute;top:0;left:0;right:0;z-index:10;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;background:linear-gradient(180deg,rgba(16,26,18,.88),rgba(16,26,18,0));pointer-events:none;font-size:clamp(.78rem,2vw,.98rem)}
+.chip{background:rgba(26,38,29,.9);border:1px solid var(--gold);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.chip b{color:#f2d98c}
+#objective{flex-basis:100%;text-align:center;text-shadow:0 1px 3px #000;font-style:italic}
+#muteBtn{position:absolute;top:8px;right:10px;z-index:30;padding:7px 13px;font-size:.9rem}
+#dialogue{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;width:min(94%,820px);z-index:25}
+#dialogue .panel{text-align:left;padding:16px 22px}
+#dlgName{font-family:'Palatino Linotype',Georgia,serif;font-weight:700;color:#7a2e22;letter-spacing:.06em;text-transform:uppercase;font-size:.85rem}
+#dlgText{font-size:clamp(1rem,2.7vw,1.22rem);min-height:3.2em}
+#dlgBtn{float:right;padding:8px 18px}
+#prompt{position:absolute;left:50%;transform:translateX(-50%);bottom:24%;z-index:15;background:rgba(26,38,29,.92);border:1px solid var(--gold);border-radius:999px;padding:7px 18px;font-size:clamp(.85rem,2.4vw,1.05rem);pointer-events:none;text-align:center;max-width:94%}
+#diceBox .die{font-size:clamp(4rem,14vw,7rem);line-height:1;color:#35543c;text-shadow:2px 3px 0 rgba(197,155,39,.5)}
+#timingBar{position:relative;height:22px;border:2px solid var(--gold2);border-radius:999px;background:linear-gradient(90deg,#b8a888 0 45%,#7fae6d 45% 80%,#c59b27 80% 100%);margin:16px 0;overflow:hidden}
+#timingNeedle{position:absolute;top:-2px;width:6px;height:26px;background:#7a2e22;border-radius:3px}
+#touch{position:absolute;inset:auto 0 0 0;z-index:18;display:none;justify-content:space-between;padding:10px 12px;pointer-events:none}
+.tgroup{display:flex;gap:10px;pointer-events:auto}
+.tbtn{width:62px;height:62px;border-radius:50%;padding:0;font-size:1.25rem;background:rgba(247,231,189,.88)}
+.tbtn small{display:block;font-size:.58rem;letter-spacing:.03em}
+@media (pointer:coarse){#touch{display:flex}#dialogue{bottom:92px}}
+@media (max-width:640px){.controls{grid-template-columns:1fr}.tbtn{width:56px;height:56px}}
+#blessing .panel{background:linear-gradient(180deg,#fff8e6,#f0dfae)}
+.bless-line{font-size:clamp(1.05rem,3vw,1.4rem);font-style:italic;margin:.45em 0}
+.signoff{font-size:clamp(1.15rem,3.4vw,1.6rem);font-weight:700;color:#7a2e22}
 </style>
 </head>
 <body>
-<div class="inventory" aria-label="Party inventory and progress"><b>Party Inventory &amp; Progress</b>
-<span>⭐ Quest Stars: <b id="inv-stars">0</b>/3</span><span>🦯 Walking Stick: <b id="inv-stick">not yet</b></span><span>🥧 Warm Pies: <b id="inv-pies">0</b></span><span>🏮 Morale: <b id="inv-morale">0</b></span></div>
-<main class="wrap">
-<div class="frame"><img src="header.jpg" alt="Three adventurers, a man with a map, a woman with a lantern, and a young boy with a walking stick, setting out from a cottage door at dawn toward a stone bridge and green hills."></div>
-<div class="scroll">
-<h1>A Quest for Three</h1><div class="rule"></div>
-<p class="intro">Every great adventure begins at a cottage door, with the people you love best beside you.</p>
-<p class="intro">This one was made for three of my favorite adventurers in all the world. Nick, Kelcey, and Kyrian: your quest is inside. Walk it together.</p>
-<p class="hint">Tap the party buttons, then play the quest one stop at a time. Sounds only play when you tap. Nothing here can be failed.</p>
-<h2>The Party</h2>
-<div class="party-grid">
-<section class="card"><h3>Nick, the Mapkeeper</h3><p>He reads the road like a letter from an old friend, and he always knows which way is home.</p>
-<div class="stats"><span class="badge">Navigation +5</span><span class="badge">Wisdom 18</span></div>
-<div class="actions"><button data-toast="Nick spots a hidden shortcut!">🗺️ Consult the Map</button><button data-toast="The path home is clear.">🧭 Find True North</button></div></section>
-<section class="card"><h3>Kelcey, the Lanternbearer</h3><p>Where she walks, the path gets lighter. Monsters reconsider. Snacks appear.</p>
-<div class="stats"><span class="badge">Warmth +5</span><span class="badge">Snack Summoning 20</span></div>
-<div class="actions"><button id="lantern-btn" data-toast="Shadows retreat! +10 Party Morale.">🏮 Shine Lantern</button><button data-toast="Fresh warm treats appear in the party bag!">🧁 Summon Snacks</button></div></section>
-<section class="card"><h3>Kyrian, the Young Adventurer</h3><p>He asks the best questions, finds the best sticks, and is braver than he knows.</p>
-<div class="stats"><span class="badge">Curiosity +6</span><span class="badge">Bravery 20</span></div>
-<div class="actions"><button id="stick-btn" data-toast="Equipped: +3 Legendary Walking Stick!">🦯 Find Cool Stick</button><button data-toast="Inspiration gained! Advantage on next roll.">❓ Ask Great Question</button></div></section>
+<div id="stage">
+<canvas id="game" width="960" height="540" aria-label="A Quest for Three, a playable side-scrolling adventure"></canvas>
+<div id="hud" class="hidden">
+  <span class="chip">⭐ Stars <b id="hudStars">0/3</b></span>
+  <span class="chip">🥧 Pies <b id="hudPies">0/4</b></span>
+  <span class="chip">Leader <b id="hudLeader">Nick</b></span>
+  <span class="chip" id="hudAbility">E: Pathfinder Sight</span>
+  <span id="objective">Walk right, toward the Bridge of Echoes.</span>
 </div>
-<h2>The Quest, in Three Stops</h2>
-<section class="stop" id="stop1"><h3>Stop One: The Bridge of Echoes</h3>
-<p>A troll-free bridge, but it only opens for travelers who stop and listen first. The party stood quiet, heard the river, heard each other, and the bridge let them pass. It usually does, for listeners.</p>
-<div class="play die-wrap"><svg class="die" id="die" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 92,27 92,73 50,96 8,73 8,27"/><text id="die-num" x="50" y="60">20</text></svg>
-<button id="roll-btn">🎲 Listen Quietly &amp; Roll d20</button></div>
-<p class="result" id="roll-result" aria-live="polite"></p></section>
-<section class="stop locked" id="stop2"><h3>Stop Two: The Orchard of Second Helpings</h3>
-<p class="lock" id="lock2">🔒 Locked. Finish Stop One first.</p>
-<div class="stop-body" hidden aria-hidden="true">
-<p>The trees here grow pies. The rule of the orchard is simple: take what you need, and take one more for somebody else. The party left with full hands and fuller hearts, which is the orchard's favorite kind of math.</p>
-<div class="pie-row"><button id="pie-party">🥧 Pick Pie for the Party</button><button id="pie-extra">🥧 Pick Extra Pie for Someone Else</button></div>
-<p class="result" id="pie-result" aria-live="polite"></p></div></section>
-<section class="stop locked" id="stop3"><h3>Stop Three: The Hill of the Long View</h3>
-<p class="lock" id="lock3">🔒 Locked. Finish Stop Two first.</p>
-<div class="stop-body" hidden aria-hidden="true">
-<p>From the top, they could see the whole road behind them and their own cottage door, small and warm in the distance. That is when they understood what the quest was for. The treasure was the day, and they had been carrying it together the whole time.</p>
-<div class="play"><button class="chest glow" id="chest-btn">🧰 Open the Final Treasure</button></div></div></section>
-<div class="blessing-wrap" id="blessing" aria-hidden="true">
-<h2>The Blessing at the End of the Road</h2>
-<p class="blessing">May your road be soft under your feet.<br>
-May your lantern never go out.<br>
-May your table always have one more chair than you think you need.<br>
-And may you always, always find your way back to each other.</p>
-<p class="sign">Merry Christmas, my loves.<br>Love, Jackie</p>
+<button id="muteBtn" aria-label="Mute sound">🔊 Sound</button>
+<div id="prompt" class="hidden"></div>
+<div id="titleScreen" class="overlay">
+  <div class="panel">
+    <img id="titleImg" src="header.jpg" alt="A cottage door at dawn, the start of the quest">
+    <h1>A Quest for Three</h1>
+    <p>Every great adventure begins at a cottage door, with the people you love best beside you.</p>
+    <p>This one was made for three of my favorite adventurers in all the world. Nick, Kelcey, and Kyrian: your quest is inside. Walk it together.</p>
+    <div class="controls">
+      <span><b>Move</b> Arrow keys or A / D</span>
+      <span><b>Jump</b> Space, W, or Up</span>
+      <span><b>Switch leader</b> 1 Nick · 2 Kelcey · 3 Kyrian, or Tab</span>
+      <span><b>Ability / interact</b> E</span>
+      <span><b>On a phone</b> on-screen buttons</span>
+      <span><b>Good to know</b> nothing here can be failed</span>
+    </div>
+    <p><b>Nick</b> reveals hidden paths. <b>Kelcey</b> lights the dark and calms spirits. <b>Kyrian</b> runs faster, jumps higher, and vaults with his staff.</p>
+    <button id="startBtn">⚔️ Start Quest</button>
+  </div>
 </div>
-<section class="soundboard" aria-label="Trail soundboard"><h2>Trail Soundboard</h2>
-<p>Gentle sounds, made by your browser. Tap once to start, tap again to stop.</p>
-<div class="sound-row">
-<button id="snd-river" aria-pressed="false">🌊 River Stream</button>
-<button id="snd-fire" aria-pressed="false">🔥 Crackling Campfire</button>
-<button id="snd-dice">🎲 Roll d20</button>
-<button id="snd-fanfare">🎺 Victory Fanfare</button>
-<button class="mute" id="snd-mute">🔇 Mute All</button>
-</div></section>
-<div class="reset-wrap"><p>Want to walk the road again?</p><button id="reset-btn" type="button">↺ Play Again / Reset Quest</button></div>
-</div></main>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="diceBox" class="overlay hidden">
+  <div class="panel">
+    <h2>🎲 Wisdom / Perception Check</h2>
+    <p>The rune pillar hums. Stop the needle in the green or gold to roll well.<br>Nick's Wisdom modifier: <b>+5</b> · Difficulty: <b>12</b></p>
+    <div class="die" id="dieFace">⚄</div>
+    <div id="timingBar"><div id="timingNeedle"></div></div>
+    <p id="diceResult">Listening to the river…</p>
+    <button id="rollBtn">Stop the Roll!</button>
+  </div>
+</div>
+<div id="dialogue" class="hidden">
+  <div class="panel">
+    <div id="dlgName">The Quest</div>
+    <p id="dlgText"></p>
+    <button id="dlgBtn">Continue ▸</button>
+  </div>
+</div>
+<div id="blessing" class="overlay hidden">
+  <div class="panel">
+    <h2>The Blessing at the End of the Road</h2>
+    <p class="bless-line">May your road be soft under your feet.</p>
+    <p class="bless-line">May your lantern never go out.</p>
+    <p class="bless-line">May your table always have one more chair than you think you need.</p>
+    <p class="bless-line">And may you always, always find your way back to each other.</p>
+    <p class="signoff">Merry Christmas, my loves.<br>Love, Jackie</p>
+    <button id="replayBtn">↺ Replay Quest</button>
+  </div>
+</div>
+<div id="touch">
+  <div class="tgroup">
+    <button class="tbtn" id="tLeft" aria-label="Move left">◀</button>
+    <button class="tbtn" id="tRight" aria-label="Move right">▶</button>
+  </div>
+  <div class="tgroup">
+    <button class="tbtn" id="tSwitch" aria-label="Switch leader">⇄<small>SWITCH</small></button>
+    <button class="tbtn" id="tAbility" aria-label="Use ability">✦<small>ABILITY</small></button>
+    <button class="tbtn" id="tJump" aria-label="Jump">▲<small>JUMP</small></button>
+  </div>
+</div>
+</div>
 <script>
-(function(){
-"use strict";
-var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-var muted=false,ctx=null,master=null,loops={};
-function audio(){if(!ctx){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ctx=new AC();master=ctx.createGain();master.gain.value=muted?0:0.5;master.connect(ctx.destination);}if(ctx.state==="suspended")ctx.resume();return ctx;}
-function tone(freq,dur,type,vol,when){if(muted||!audio())return;var t=ctx.currentTime+(when||0),o=ctx.createOscillator(),g=ctx.createGain();o.type=type||"sine";o.frequency.value=freq;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||0.16,t+0.03);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+0.05);}
-function chime(){tone(880,0.5,"sine",0.12);tone(1318,0.7,"sine",0.09,0.09);}
-function diceSound(){for(var i=0;i<6;i++)tone(180+Math.random()*260,0.07,"square",0.05,i*0.09);tone(1046,0.5,"sine",0.1,0.6);}
-function fanfare(){[523,659,784,1046].forEach(function(f,i){tone(f,0.55,"triangle",0.16,i*0.16);});tone(1318,0.9,"triangle",0.14,0.68);}
-function noiseBuffer(){var b=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),d=b.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b;}
-function startLoop(kind){if(!audio())return;stopLoop(kind);var src=ctx.createBufferSource();src.buffer=noiseBuffer();src.loop=true;var f=ctx.createBiquadFilter(),g=ctx.createGain();if(kind==="river"){f.type="lowpass";f.frequency.value=650;g.gain.value=0.10;}else{f.type="bandpass";f.frequency.value=1800;f.Q.value=0.6;g.gain.value=0.035;}src.connect(f);f.connect(g);g.connect(master);src.start();var crackle=null;if(kind==="fire"){crackle=setInterval(function(){if(!muted&&Math.random()<0.75)tone(900+Math.random()*1600,0.035,"square",0.025);},140);}loops[kind]={src:src,gain:g,crackle:crackle};}
-function stopLoop(kind){if(loops[kind]){try{loops[kind].src.stop();}catch(e){}if(loops[kind].crackle)clearInterval(loops[kind].crackle);delete loops[kind];}}
-var toast=document.getElementById("toast"),toastTimer=null;
-function showToast(msg){toast.textContent=msg;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove("show");},3200);}
-var stars=0,pies=0,morale=0,stick=false,pieParty=false,pieExtra=false;
-function setText(id,v){document.getElementById(id).textContent=v;}
-document.querySelectorAll("[data-toast]").forEach(function(btn){btn.addEventListener("click",function(){showToast(btn.getAttribute("data-toast"));chime();});});
-document.getElementById("lantern-btn").addEventListener("click",function(){morale+=10;setText("inv-morale",morale);});
-document.getElementById("stick-btn").addEventListener("click",function(){if(!stick){stick=true;setText("inv-stick","equipped +3");}});
-function unlock(id,lockId){var s=document.getElementById(id);s.classList.remove("locked");var l=document.getElementById(lockId);if(l)l.hidden=true;var b=s.querySelector(".stop-body");if(b){b.hidden=false;b.removeAttribute("aria-hidden");}s.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});}
-var rollBtn=document.getElementById("roll-btn"),die=document.getElementById("die"),dieNum=document.getElementById("die-num");
-rollBtn.addEventListener("click",function(){rollBtn.disabled=true;diceSound();var final=15+Math.floor(Math.random()*6),ticks=0;die.classList.remove("rolling");void die.getBoundingClientRect();if(!reduced)die.classList.add("rolling");var iv=setInterval(function(){dieNum.textContent=1+Math.floor(Math.random()*20);ticks++;if(ticks>=9){clearInterval(iv);dieNum.textContent=final;stars=Math.max(stars,1);setText("inv-stars",stars);document.getElementById("roll-result").textContent="You rolled "+final+". The bridge listened back. Stop Two is open.";showToast("Bridge crossed! ⭐ Quest Star earned.");chime();setTimeout(function(){unlock("stop2","lock2");},reduced?50:650);}},reduced?10:75);});
-function pieDone(){setText("inv-pies",pies);if(pieParty&&pieExtra){stars=Math.max(stars,2);setText("inv-stars",stars);document.getElementById("pie-result").textContent="Full hands, fuller hearts. Stop Three is open.";showToast("Orchard complete! ⭐ Quest Star earned.");chime();setTimeout(function(){unlock("stop3","lock3");},reduced?50:650);}else{document.getElementById("pie-result").textContent=pieParty?"One for the party. Now one more for somebody else.":"One for somebody else. Now one for the party.";}}
-document.getElementById("pie-party").addEventListener("click",function(){if(!pieParty){pieParty=true;pies++;this.disabled=true;chime();pieDone();}});
-document.getElementById("pie-extra").addEventListener("click",function(){if(!pieExtra){pieExtra=true;pies++;this.disabled=true;chime();pieDone();}});
-function sparkles(fromEl){if(reduced)return;var r=fromEl.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;for(var i=0;i<36;i++){var s=document.createElement("span");s.className="sparkle";s.textContent=["✦","★","✧"][i%3];s.style.left=cx+"px";s.style.top=cy+"px";s.style.setProperty("--dx",(Math.random()*420-210)+"px");s.style.setProperty("--dy",(Math.random()*-320-30)+"px");document.body.appendChild(s);setTimeout(function(el){el.remove();},1700,s);}}
-document.getElementById("chest-btn").addEventListener("click",function(){this.disabled=true;this.classList.remove("glow");stars=3;setText("inv-stars",stars);sparkles(this);fanfare();var b=document.getElementById("blessing");b.classList.add("revealed");b.removeAttribute("aria-hidden");showToast("Treasure found. It was the day, carried together.");setTimeout(function(){b.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});},reduced?50:700);});
-function toggleLoop(kind,id){var btn=document.getElementById(id);btn.addEventListener("click",function(){if(loops[kind]){stopLoop(kind);btn.setAttribute("aria-pressed","false");}else{muted=false;if(master)master.gain.value=0.5;startLoop(kind);btn.setAttribute("aria-pressed","true");}});}
-toggleLoop("river","snd-river");toggleLoop("fire","snd-fire");
-document.getElementById("snd-dice").addEventListener("click",function(){muted=false;if(master)master.gain.value=0.5;diceSound();showToast("Rolled "+(15+Math.floor(Math.random()*6))+" on the trail d20.");});
-document.getElementById("snd-fanfare").addEventListener("click",function(){muted=false;if(master)master.gain.value=0.5;fanfare();});
-document.getElementById("snd-mute").addEventListener("click",function(){muted=true;stopLoop("river");stopLoop("fire");document.getElementById("snd-river").setAttribute("aria-pressed","false");document.getElementById("snd-fire").setAttribute("aria-pressed","false");if(master)master.gain.value=0;showToast("All sounds muted.");});
-
-document.getElementById("reset-btn").addEventListener("click",function(){
-stars=0;pies=0;morale=0;stick=false;pieParty=false;pieExtra=false;
-setText("inv-stars",0);setText("inv-pies",0);setText("inv-morale",0);setText("inv-stick","not yet");
-rollBtn.disabled=false;dieNum.textContent="20";die.classList.remove("rolling");
-document.getElementById("roll-result").textContent="";
-["pie-party","pie-extra"].forEach(function(id){document.getElementById(id).disabled=false;});
-document.getElementById("pie-result").textContent="";
-var chest=document.getElementById("chest-btn");chest.disabled=false;chest.classList.add("glow");
-[["stop2","lock2"],["stop3","lock3"]].forEach(function(pair){var sec=document.getElementById(pair[0]);sec.classList.add("locked");var body=sec.querySelector(".stop-body");body.hidden=true;body.setAttribute("aria-hidden","true");document.getElementById(pair[1]).hidden=false;});
-var blessing=document.getElementById("blessing");blessing.classList.remove("revealed");blessing.setAttribute("aria-hidden","true");
-showToast("Quest reset. The cottage door is open again.");chime();
-document.getElementById("stop1").scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});
+'use strict';
+const cv=document.getElementById('game'),ctx=cv.getContext('2d');
+const W=960,H=540,GRAV=1800;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const TEXT={
+ bridge:{name:'Stop One: The Bridge of Echoes',body:'A troll-free bridge, but it only opens for travelers who stop and listen first. The party stood quiet, heard the river, heard each other, and the bridge let them pass. It usually does, for listeners.'},
+ orchard:{name:'Stop Two: The Orchard of Second Helpings',body:"The trees here grow pies. The rule of the orchard is simple: take what you need, and take one more for somebody else. The party left with full hands and fuller hearts, which is the orchard's favorite kind of math."},
+ hill:{name:'Stop Three: The Hill of the Long View',body:'From the top, they could see the whole road behind them and their own cottage door, small and warm in the distance. That is when they understood what the quest was for. The treasure was the day, and they had been carrying it together the whole time.'}
+};
+let AC=null,muted=false,lanternOsc=null;
+function audio(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC;}
+function tone(f,d,type,vol,slide){if(muted||!audio())return;const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);g.gain.setValueAtTime(vol||.12,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02);}
+function noiseBurst(d,vol,fc){if(muted||!audio())return;const t=AC.currentTime,len=AC.sampleRate*d,buf=AC.createBuffer(1,len,AC.sampleRate),ch=buf.getChannelData(0);for(let i=0;i<len;i++)ch[i]=(Math.random()*2-1)*(1-i/len);const s=AC.createBufferSource();s.buffer=buf;const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=fc||900;const g=AC.createGain();g.gain.value=vol||.15;s.connect(f).connect(g).connect(AC.destination);s.start(t);}
+const sfx={
+ jump:()=>tone(320,.18,'square',.05,640),
+ step:()=>noiseBurst(.05,.03,500),
+ chime:()=>{tone(880,.35,'sine',.1);setTimeout(()=>tone(1318,.4,'sine',.08),90);},
+ pie:()=>{tone(659,.15,'triangle',.12);setTimeout(()=>tone(988,.25,'triangle',.12),110);},
+ dice:()=>{for(let i=0;i<6;i++)setTimeout(()=>noiseBurst(.05,.14,1800+Math.random()*1200),i*90);},
+ bridge:()=>{noiseBurst(.7,.1,300);tone(98,.8,'triangle',.14,65);},
+ vault:()=>tone(240,.3,'square',.06,720),
+ spirit:()=>tone(520,.5,'sine',.06,380),
+ fanfare:()=>{[523,659,784,1046].forEach((f,i)=>setTimeout(()=>tone(f,.5,'triangle',.14),i*170));}
+};
+function lanternHum(on){if(on&&!muted&&audio()&&!lanternOsc){lanternOsc=AC.createOscillator();const g=AC.createGain();lanternOsc.type='sine';lanternOsc.frequency.value=196;g.gain.value=.025;lanternOsc.connect(g).connect(AC.destination);lanternOsc.start();}else if(!on&&lanternOsc){try{lanternOsc.stop();}catch(e){}lanternOsc=null;}}
+$('muteBtn').addEventListener('click',()=>{muted=!muted;$('muteBtn').textContent=muted?'🔇 Muted':'🔊 Sound';if(muted)lanternHum(false);else if(G.lantern)lanternHum(true);});
+const HEROES=[
+ {name:'Nick',title:'the Mapkeeper',color:'#2b4fae',cloak:'#1e3578',skin:'#eec39a',hair:'#1c1a20',speed:265,jump:800,ability:'E: Pathfinder Sight'},
+ {name:'Kelcey',title:'the Lanternbearer',color:'#c9852b',cloak:'#2e4a5e',skin:'#f4cfa8',hair:'#2a2019',speed:255,jump:800,ability:'E: Radiant Lantern'},
+ {name:'Kyrian',title:'the Young Adventurer',color:'#26222a',cloak:'#3a3442',skin:'#f0c8a2',hair:'#3a2c22',speed:330,jump:950,ability:'E: Quarterstaff Vault'}
+];
+function buildWorld(){return{
+ platforms:[
+  {x:-200,y:470,w:1120,h:110,k:'ground'},
+  {x:900,y:462,w:350,h:18,k:'bridge'},
+  {x:1240,y:470,w:1460,h:110,k:'ground'},
+  {x:1540,y:382,w:190,h:16,k:'branch'},
+  {x:1790,y:300,w:190,h:16,k:'branch'},
+  {x:1930,y:212,w:180,h:16,k:'hidden'},
+  {x:2040,y:382,w:190,h:16,k:'branch'},
+  {x:2240,y:292,w:210,h:16,k:'branch'},
+  {x:2390,y:378,w:180,h:16,k:'branch'},
+  {x:2700,y:470,w:330,h:110,k:'ground'},
+  {x:3030,y:428,w:270,h:150,k:'ground'},
+  {x:3300,y:392,w:110,h:14,k:'hidden'},
+  {x:3410,y:388,w:270,h:190,k:'ground'},
+  {x:3680,y:348,w:560,h:230,k:'ground'}
+ ],
+ pies:[{x:1625,y:344,taken:false},{x:1875,y:262,taken:false},{x:2335,y:254,taken:false},{x:2015,y:174,taken:false,extra:true}],
+ spirits:[{x:2140,y:420,home:2140,ph:0},{x:2460,y:330,home:2460,ph:2},{x:3520,y:320,home:3520,ph:4}],
+ snacks:[]
+};}
+let world=buildWorld();
+const G={};
+function reset(){
+ world=buildWorld();
+ Object.assign(G,{started:false,over:false,paused:true,leader:0,
+  x:120,y:400,vx:0,vy:0,face:1,grounded:false,walkPh:0,cam:0,time:0,
+  stars:0,pies:0,extraPie:false,deposited:false,bridgeDown:false,bridgeAnim:0,
+  gateOpen:false,pathfinder:false,lantern:false,snackCd:0,checkpoint:{x:120,y:400},
+  trail:[],objective:'Walk right, toward the Bridge of Echoes.',dlgQueue:[],dlgCb:null,
+  diceOpen:false,finished:false,stepT:0,spiritMsgT:0});
+ for(let i=0;i<90;i++)G.trail.push({x:120-i*2,y:470,f:1});
+ updateHUD();
+}
+const keys={};
+function hero(){return HEROES[G.leader];}
+function updateHUD(){
+ $('hudStars').textContent=G.stars+'/3';
+ $('hudPies').textContent=(G.pies+(G.extraPie?1:0))+'/4';
+ $('hudLeader').textContent=hero().name+', '+hero().title;
+ $('hudAbility').textContent=hero().ability;
+ $('objective').textContent=G.objective;
+}
+function setObjective(t){G.objective=t;updateHUD();}
+function dialogue(entry,cb){G.dlgQueue.push({entry,cb});if(G.dlgQueue.length===1)showDlg();}
+function showDlg(){const d=G.dlgQueue[0];if(!d){$('dialogue').classList.add('hidden');G.paused=false;return;}
+ G.paused=true;$('dlgName').textContent=d.entry.name;$('dlgText').textContent=d.entry.body;$('dialogue').classList.remove('hidden');}
+$('dlgBtn').addEventListener('click',()=>{const d=G.dlgQueue.shift();$('dialogue').classList.add('hidden');G.paused=false;if(d&&d.cb)d.cb();if(G.dlgQueue.length)showDlg();sfx.chime();});
+function switchLeader(i){if(i===G.leader)return;G.leader=((i%3)+3)%3;sfx.chime();updateHUD();flashPrompt(hero().name+', '+hero().title+' leads now. '+hero().ability);}
+let promptTimer=null;
+function flashPrompt(t,ms){const p=$('prompt');p.textContent=t;p.dataset.flash='1';p.classList.remove('hidden');clearTimeout(promptTimer);promptTimer=setTimeout(()=>{p.dataset.flash='';p.classList.add('hidden');},ms||2600);}
+function near(x,r){return Math.abs(G.x-x)<(r||70);}
+function interact(){
+ if(!G.started||G.paused||G.diceOpen||G.finished)return;
+ if(!G.bridgeDown&&near(845,85)){openDice();return;}
+ if(G.pies>=3&&G.extraPie&&!G.deposited&&near(2595,85)){depositPie();return;}
+ if(G.gateOpen&&near(3985,95)){openChest();return;}
+ if(G.leader===0){G.pathfinder=!G.pathfinder;sfx.chime();flashPrompt(G.pathfinder?'🗺️ Pathfinder Sight: hidden paths glow gold.':'Pathfinder Sight rests.');}
+ else if(G.leader===1){G.lantern=!G.lantern;lanternHum(G.lantern);sfx.chime();flashPrompt(G.lantern?'🏮 Radiant Lantern raised. Spirits calm in its light.':'Lantern lowered.');
+   if(G.lantern&&G.snackCd<=0){world.snacks.push({x:G.x+46*G.face,y:G.y-14,taken:false});G.snackCd=14;}}
+ else{
+   if(G.grounded){G.vy=-1080;G.vx=430*G.face;G.grounded=false;sfx.vault();flashPrompt('🦯 Quarterstaff Vault!');}
+   else flashPrompt('Kyrian vaults from the ground. Land first!');
+ }
+ updateHUD();
+}
+function depositPie(){G.deposited=true;G.gateOpen=true;G.stars=Math.max(G.stars,2);sfx.fanfare();
+ setObjective('The orchard gate is open. Climb the Hill of the Long View.');
+ dialogue(TEXT.orchard);updateHUD();}
+function openChest(){G.finished=true;G.stars=3;updateHUD();sfx.fanfare();
+ dialogue(TEXT.hill,()=>{G.paused=true;$('blessing').classList.remove('hidden');spawnConfetti();});}
+let diceT=0,diceDir=1,diceRAF=null;
+function openDice(){G.diceOpen=true;G.paused=true;$('diceBox').classList.remove('hidden');$('diceResult').textContent='Listening to the river…';sfx.dice();
+ diceT=0;diceDir=1;const faces=['⚀','⚁','⚂','⚃','⚄','⚅'];let n=0;
+ const tick=()=>{if(!G.diceOpen)return;diceT+=diceDir*0.016;if(diceT>1){diceT=1;diceDir=-1;}if(diceT<0){diceT=0;diceDir=1;}
+  $('timingNeedle').style.left='calc('+(diceT*100)+'% - 3px)';
+  if(++n%4===0)$('dieFace').textContent=faces[Math.floor(Math.random()*6)];
+  diceRAF=requestAnimationFrame(tick);};
+ tick();}
+function stopRoll(){if(!G.diceOpen)return;G.diceOpen=false;cancelAnimationFrame(diceRAF);
+ const quality=1-Math.abs(diceT-0.72)/0.72;
+ const roll=12+Math.round(clamp(quality,0,1)*8);
+ $('dieFace').textContent='🎲';$('diceResult').textContent='Rolled '+roll+' + 5 Wisdom = '+(roll+5)+'. Success! The bridge lowers…';
+ sfx.bridge();
+ setTimeout(()=>{$('diceBox').classList.add('hidden');G.paused=false;G.bridgeDown=true;G.stars=Math.max(G.stars,1);
+  G.checkpoint={x:1300,y:400};setObjective('Cross the bridge. In the orchard, gather 3 pies for the party and 1 extra for someone else.');
+  dialogue(TEXT.bridge);updateHUD();},1100);}
+$('rollBtn').addEventListener('click',stopRoll);
+let confetti=[];
+function spawnConfetti(){for(let i=0;i<130;i++)confetti.push({x:G.x-200+Math.random()*400,y:G.y-260-Math.random()*160,vx:(Math.random()-.5)*60,vy:40+Math.random()*90,r:Math.random()*6.28,c:['#c59b27','#f2d98c','#7fae6d','#e8e3d5'][i%4]});}
+addEventListener('keydown',e=>{
+ if(['ArrowLeft','ArrowRight','ArrowUp','Space','Tab'].includes(e.code))e.preventDefault();
+ if(e.repeat)return;keys[e.code]=true;
+ if(!G.started)return;
+ if(e.code==='Digit1')switchLeader(0);else if(e.code==='Digit2')switchLeader(1);else if(e.code==='Digit3')switchLeader(2);
+ else if(e.code==='Tab')switchLeader(G.leader+1);
+ else if(e.code==='KeyE'){if(G.diceOpen)stopRoll();else interact();}
+ else if(e.code==='Enter'||e.code==='Space'){if(G.diceOpen)stopRoll();}
 });
-})();
+addEventListener('keyup',e=>keys[e.code]=false);
+function bindTouch(id,down,up){const el=$(id);const on=e=>{e.preventDefault();audio();down();};const off=e=>{e.preventDefault();if(up)up();};
+ el.addEventListener('pointerdown',on);el.addEventListener('pointerup',off);el.addEventListener('pointerleave',off);el.addEventListener('pointercancel',off);}
+bindTouch('tLeft',()=>keys.ArrowLeft=true,()=>keys.ArrowLeft=false);
+bindTouch('tRight',()=>keys.ArrowRight=true,()=>keys.ArrowRight=false);
+bindTouch('tJump',()=>keys.Space=true,()=>keys.Space=false);
+bindTouch('tSwitch',()=>switchLeader(G.leader+1));
+bindTouch('tAbility',()=>{if(G.diceOpen)stopRoll();else interact();});
+$('startBtn').addEventListener('click',startGame);
+$('replayBtn').addEventListener('click',()=>{$('blessing').classList.add('hidden');reset();startGame();});
+function startGame(){audio();G.started=true;G.paused=false;$('titleScreen').classList.add('hidden');$('hud').classList.remove('hidden');sfx.chime();updateHUD();}
+function solid(p){if(p.k==='bridge')return G.bridgeDown&&G.bridgeAnim>0.85;if(p.k==='hidden')return G.pathfinder;return true;}
+function update(dt){
+ G.time+=dt;
+ if(G.bridgeDown&&G.bridgeAnim<1)G.bridgeAnim=Math.min(1,G.bridgeAnim+dt*0.7);
+ if(G.snackCd>0)G.snackCd-=dt;
+ for(const s of world.spirits){s.ph+=dt*1.4;const d=Math.hypot(G.x-s.x,(G.y-30)-s.y);
+  const calm=G.lantern&&d<230;s.calm=calm;
+  if(!calm)s.x=s.home+Math.sin(s.ph)*46;else s.x+=(s.home-s.x)*dt*2;
+  if(G.started&&!G.paused&&d<44&&!calm){G.vx=(G.x<s.x?-1:1)*300;G.vy=-260;sfx.spirit();
+   if(G.time>G.spiritMsgT){flashPrompt('👻 A forest spirit bumps you back. Kelcey\'s lantern calms them: press 2, then E.');G.spiritMsgT=G.time+5;}}}
+ if(!G.started||G.paused)return;
+ const h=hero();
+ const left=keys.ArrowLeft||keys.KeyA,right=keys.ArrowRight||keys.KeyD;
+ const want=(right?1:0)-(left?1:0);
+ if(want!==0){G.face=want;G.vx=lerp(G.vx,want*h.speed,G.grounded?0.35:0.12);}
+ else G.vx=lerp(G.vx,0,G.grounded?0.4:0.05);
+ if((keys.Space||keys.ArrowUp||keys.KeyW)&&G.grounded){G.vy=-h.jump;G.grounded=false;sfx.jump();}
+ G.vy+=GRAV*dt;G.vy=Math.min(G.vy,1100);
+ const prevFeet=G.y;G.x+=G.vx*dt;G.y+=G.vy*dt;
+ G.x=clamp(G.x,30,4160);
+ if(!G.gateOpen&&G.x>2648&&G.x<2720&&G.y>300){G.x=2648;if(G.time>G.spiritMsgT){flashPrompt('🌿 The orchard gate is shut. 3 pies for the party, 1 extra for the shrine basket.');G.spiritMsgT=G.time+5;}}
+ G.grounded=false;
+ for(const p of world.platforms){if(!solid(p))continue;
+  if(G.x>p.x-14&&G.x<p.x+p.w+14&&G.vy>=0&&prevFeet<=p.y+10&&G.y>=p.y){G.y=p.y;G.vy=0;G.grounded=true;}}
+ if(G.grounded&&Math.abs(G.vx)>40){G.walkPh+=dt*Math.abs(G.vx)*0.045;G.stepT-=dt;if(G.stepT<=0){sfx.step();G.stepT=0.34;}}
+ if(G.grounded&&G.y>=460&&G.x<880)G.checkpoint={x:Math.max(120,G.x-40),y:400};
+ if(G.grounded&&G.x>1280&&G.x<2600)G.checkpoint={x:G.x,y:400};
+ if(G.grounded&&G.x>=2700)G.checkpoint={x:G.x,y:G.y-70};
+ if(G.y>640){G.x=G.checkpoint.x;G.y=G.checkpoint.y;G.vx=0;G.vy=0;flashPrompt('The path catches you. No harm done, try again.');}
+ G.trail.unshift({x:G.x,y:G.y,f:G.face});if(G.trail.length>140)G.trail.pop();
+ for(const pie of world.pies){if(!pie.taken&&Math.hypot(G.x-pie.x,(G.y-34)-pie.y)<52){pie.taken=true;sfx.pie();
+   if(pie.extra){G.extraPie=true;flashPrompt('🥧 The extra pie, for somebody else. Take it to the shrine basket by the gate.');}
+   else{G.pies++;flashPrompt('🥧 Pie for the party! '+G.pies+' of 3.');}
+   if(G.pies>=3&&G.extraPie&&!G.deposited)setObjective('All 4 pies gathered. Press E at the shrine basket by the orchard gate.');
+   updateHUD();}}
+ for(const sn of world.snacks){if(!sn.taken&&Math.hypot(G.x-sn.x,(G.y-30)-sn.y)<46){sn.taken=true;sfx.pie();flashPrompt('🧁 A warm snack. Party morale restored.');}}
+ let pr='';
+ if(!G.bridgeDown&&near(845,85))pr='Press E: Wisdom / Perception check at the rune pillar 🎲';
+ else if(G.pies>=3&&G.extraPie&&!G.deposited&&near(2595,85))pr='Press E: place the extra pie in the shrine basket 🧺';
+ else if(G.gateOpen&&!G.finished&&near(3985,95))pr='Press E: open the final treasure 🧰';
+ const pe=$('prompt');
+ if(pr){pe.textContent=pr;pe.classList.remove('hidden');}
+ else if(pe.dataset.flash!=='1')pe.classList.add('hidden');
+ G.cam=lerp(G.cam,clamp(G.x-W*0.42,0,4240-W),0.08);
+ for(const c of confetti){c.x+=c.vx*dt;c.y+=c.vy*dt;c.r+=dt*3;}
+ confetti=confetti.filter(c=>c.y<G.y+80);
+}
+function skyColor(){const t=clamp(G.x/4000,0,1);
+ const stops=[[0,'#f7c98b','#fdeed3'],[.35,'#a8c8e8','#e8f2e4'],[.65,'#f2b880','#fdeeda'],[1,'#e88a5a','#f7d9b0']];
+ for(let i=0;i<stops.length-1;i++){if(t<=stops[i+1][0]){const f=(t-stops[i][0])/(stops[i+1][0]-stops[i][0]);return[mix(stops[i][1],stops[i+1][1],f),mix(stops[i][2],stops[i+1][2],f)];}}
+ return['#e88a5a','#f7d9b0'];}
+function mix(a,b,f){const pa=[1,3,5].map(i=>parseInt(a.substr(i,2),16)),pb=[1,3,5].map(i=>parseInt(b.substr(i,2),16));
+ return 'rgb('+pa.map((v,i)=>Math.round(lerp(v,pb[i],f))).join(',')+')';}
+function rr(x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h);}
+function draw(){
+ const cam=G.cam,t=G.time;
+ const sc=skyColor();const gr=ctx.createLinearGradient(0,0,0,H);gr.addColorStop(0,sc[0]);gr.addColorStop(1,sc[1]);
+ ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='rgba(255,236,180,.95)';ctx.beginPath();ctx.arc(W-170-cam*0.02,92,34,0,7);ctx.fill();
+ ctx.fillStyle='rgba(255,236,180,.25)';ctx.beginPath();ctx.arc(W-170-cam*0.02,92,58,0,7);ctx.fill();
+ const layers=[{f:.18,c:'rgba(90,110,130,.55)',base:360,amp:90},{f:.35,c:'rgba(70,100,80,.65)',base:410,amp:70}];
+ for(const layer of layers){
+  ctx.fillStyle=layer.c;ctx.beginPath();ctx.moveTo(0,H);
+  for(let sx=0;sx<=W;sx+=24){const wx=sx+cam*layer.f;ctx.lineTo(sx,layer.base-Math.abs(Math.sin(wx*0.004))*layer.amp-Math.sin(wx*0.011)*18);}
+  ctx.lineTo(W,H);ctx.fill();}
+ ctx.fillStyle='rgba(44,80,52,.8)';
+ for(let i=0;i<40;i++){const wx=i*130+((i*53)%40),sx=wx-cam*.55;if(sx<-60||sx>W+60)continue;
+  ctx.beginPath();ctx.moveTo(sx,470);ctx.lineTo(sx+20,470-95-((i*29)%50));ctx.lineTo(sx+40,470);ctx.fill();}
+ drawCottage(150-cam,470,1);
+ if(G.x>3000)drawCottage(330-cam*0.12,452,0.42);
+ const rx=900-cam;if(rx<W&&rx+350>0){const wg=ctx.createLinearGradient(0,478,0,540);wg.addColorStop(0,'#5aa7c7');wg.addColorStop(1,'#2c6a8a');
+  ctx.fillStyle=wg;ctx.fillRect(rx,478,350,62);
+  ctx.strokeStyle='rgba(255,255,255,.65)';ctx.lineWidth=2;
+  for(let i=0;i<7;i++){ctx.beginPath();for(let sx=0;sx<=350;sx+=14){const y=488+i*7+Math.sin((sx+t*90+i*40)*0.05)*2.4;if(sx===0)ctx.moveTo(rx+sx,y);else ctx.lineTo(rx+sx,y);}ctx.stroke();}}
+ for(const p of world.platforms){const sx=p.x-cam;if(sx+p.w<-40||sx>W+40)continue;
+  if(p.k==='bridge'){drawBridge(sx,p);continue;}
+  if(p.k==='hidden'){if(G.pathfinder){ctx.fillStyle='rgba(197,155,39,.9)';rr(sx,p.y,p.w,p.h,7);ctx.fill();
+    ctx.fillStyle='rgba(255,244,200,.95)';for(let i=0;i<p.w;i+=26){ctx.beginPath();ctx.arc(sx+i+12,p.y-6-Math.sin(t*3+i)*3,3,0,7);ctx.fill();}}
+   else{ctx.strokeStyle='rgba(255,255,255,.28)';ctx.setLineDash([5,7]);rr(sx,p.y,p.w,p.h,7);ctx.stroke();ctx.setLineDash([]);}continue;}
+  if(p.k==='branch'){ctx.fillStyle='#6b4a2a';rr(sx,p.y,p.w,p.h,8);ctx.fill();
+   ctx.fillStyle='rgba(74,130,64,.92)';for(let i=0;i<p.w;i+=30){ctx.beginPath();ctx.arc(sx+i+15,p.y-6,17,0,7);ctx.fill();}
+   ctx.fillStyle='rgba(216,120,50,.9)';for(let i=8;i<p.w;i+=42){ctx.beginPath();ctx.arc(sx+i,p.y-14,4.5,0,7);ctx.fill();}continue;}
+  ctx.fillStyle='#7a5a38';ctx.fillRect(sx,p.y,p.w,p.h);
+  ctx.fillStyle='#5d8a4a';ctx.fillRect(sx,p.y,p.w,16);
+  ctx.fillStyle='rgba(255,255,255,.16)';for(let i=0;i<p.w;i+=46)ctx.fillRect(sx+i+((i*7)%20),p.y+34+((i*13)%40),22,5);
+  ctx.strokeStyle='#4c7a3c';ctx.lineWidth=2;for(let i=4;i<p.w;i+=26){ctx.beginPath();ctx.moveTo(sx+i,p.y+2);ctx.lineTo(sx+i+3,p.y-7-((i*11)%6));ctx.stroke();}}
+ const treeXs=[1560,1820,2060,2270,2420];for(const tx of treeXs)drawTree(tx-cam,470,t);
+ drawShrine(2595-cam,470);
+ if(!G.gateOpen){const gx=2662-cam;ctx.fillStyle='#5a4026';ctx.fillRect(gx,340,16,130);ctx.fillRect(gx+44,340,16,130);
+  ctx.strokeStyle='#7a5a38';ctx.lineWidth=9;for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(gx,362+i*28);ctx.lineTo(gx+60,362+i*28);ctx.stroke();}
+  ctx.fillStyle='rgba(74,130,64,.95)';for(let i=0;i<6;i++){ctx.beginPath();ctx.arc(gx+8+i*10,338-Math.sin(t*2+i)*3,15,0,7);ctx.fill();}}
+ const px=845-cam;ctx.fillStyle='#8d8d94';rr(px-17,372,34,98,6);ctx.fill();ctx.fillStyle='#6f6f76';rr(px-24,360,48,16,5);ctx.fill();
+ ctx.fillStyle=G.bridgeDown?'#9fd48a':'#f2d98c';ctx.font='22px serif';ctx.textAlign='center';
+ ctx.fillText('ᚱ',px,408+Math.sin(t*2.4)*2);ctx.fillText('ᛖ',px,440);
+ for(const pie of world.pies){if(pie.taken)continue;const sx=pie.x-cam,sy=pie.y+Math.sin(t*2.6+pie.x)*3;
+  ctx.fillStyle='rgba(255,220,130,.35)';ctx.beginPath();ctx.arc(sx,sy,25,0,7);ctx.fill();
+  ctx.fillStyle='#c9852b';ctx.beginPath();ctx.ellipse(sx,sy,17,10,0,0,7);ctx.fill();
+  ctx.fillStyle='#e8a94e';ctx.beginPath();ctx.ellipse(sx,sy-4,15,8,0,0,7);ctx.fill();
+  ctx.strokeStyle='#9a5f1a';ctx.lineWidth=2.4;for(let i=-1;i<2;i++){ctx.beginPath();ctx.moveTo(sx+i*8-5,sy-9);ctx.lineTo(sx+i*8+5,sy+1);ctx.stroke();}}
+ for(const sn of world.snacks){if(sn.taken)continue;ctx.font='24px serif';ctx.textAlign='center';ctx.fillText('🧁',sn.x-cam,sn.y+8+Math.sin(t*3)*2);}
+ for(const s of world.spirits){const sx=s.x-cam,sy=s.y+Math.sin(s.ph*1.7)*9;if(sx<-50||sx>W+50)continue;
+  ctx.fillStyle=s.calm?'rgba(190,230,190,.85)':'rgba(200,215,240,.8)';
+  ctx.beginPath();ctx.arc(sx,sy,17,Math.PI,0);ctx.lineTo(sx+17,sy+20);
+  for(let i=0;i<4;i++)ctx.lineTo(sx+17-(i+.5)*8.5,sy+13);ctx.lineTo(sx-17,sy+20);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#2e3a4a';ctx.beginPath();ctx.arc(sx-6,sy-2,2.6,0,7);ctx.arc(sx+6,sy-2,2.6,0,7);ctx.fill();
+  ctx.strokeStyle='#2e3a4a';ctx.lineWidth=2;ctx.beginPath();
+  if(s.calm)ctx.arc(sx,sy+4,5,0.15*Math.PI,0.85*Math.PI);else ctx.arc(sx,sy+11,5,1.15*Math.PI,1.85*Math.PI);ctx.stroke();}
+ const cx=3985-cam,cy=348;ctx.fillStyle='rgba(255,220,130,'+(0.25+0.15*Math.sin(t*3))+')';ctx.beginPath();ctx.arc(cx,cy-24,52,0,7);ctx.fill();
+ ctx.fillStyle='#7a4a22';rr(cx-34,cy-38,68,38,6);ctx.fill();ctx.fillStyle='#96602e';rr(cx-34,cy-56,68,24,10);ctx.fill();
+ ctx.fillStyle='#c59b27';ctx.fillRect(cx-5,cy-56,10,56);rr(cx-9,cy-34,18,18,4);ctx.fill();
+ ctx.fillStyle='#3d2c07';ctx.beginPath();ctx.arc(cx,cy-26,4,0,7);ctx.fill();
+ const darkA=G.lantern?0.16:0.34;
+ const zones=[[2050,2750],[3350,3950]];
+ for(const zone of zones){const zx=zone[0]-cam,zw=zone[1]-zone[0];
+  if(zx+zw>0&&zx<W){ctx.fillStyle='rgba(18,24,44,'+darkA+')';ctx.fillRect(Math.max(0,zx),0,Math.min(W,zx+zw)-Math.max(0,zx),H);}}
+ const order=[0,1,2].filter(i=>i!==G.leader);
+ drawHero(order[1],G.trail[64]||{x:G.x,y:G.y,f:G.face},false);
+ drawHero(order[0],G.trail[34]||{x:G.x,y:G.y,f:G.face},false);
+ drawHero(G.leader,{x:G.x,y:G.y,f:G.face},true);
+ if(G.lantern){const lx=G.x-cam+20*G.face,ly=G.y-46;
+  const lg=ctx.createRadialGradient(lx,ly,10,lx,ly,240);lg.addColorStop(0,'rgba(255,214,120,.5)');lg.addColorStop(1,'rgba(255,214,120,0)');
+  ctx.fillStyle=lg;ctx.beginPath();ctx.arc(lx,ly,240,0,7);ctx.fill();}
+ ctx.fillStyle='rgba(255,240,170,.9)';
+ for(let i=0;i<26;i++){const fx=((i*173+t*(9+i%5))%(W+80))-40,fy=300+((i*67)%180)+Math.sin(t*1.6+i*2)*14;
+  ctx.globalAlpha=.35+.55*Math.abs(Math.sin(t*2+i));ctx.beginPath();ctx.arc(fx,fy,2.2,0,7);ctx.fill();}
+ ctx.globalAlpha=1;
+ for(const c of confetti){ctx.save();ctx.translate(c.x-cam,c.y);ctx.rotate(c.r);ctx.fillStyle=c.c;ctx.fillRect(-4,-2,8,4);ctx.restore();}
+ const vg=ctx.createRadialGradient(W/2,H/2,H*0.55,W/2,H/2,H*1.05);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(20,14,6,.35)');
+ ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
+}
+function drawBridge(sx,p){
+ const a=G.bridgeAnim;
+ ctx.save();ctx.translate(sx+6,p.y+8);ctx.rotate(-(1-a)*1.12);
+ ctx.fillStyle='#8a6a44';ctx.fillRect(0,-8,p.w,16);
+ ctx.strokeStyle='#5f4526';ctx.lineWidth=3;for(let i=0;i<p.w;i+=34){ctx.beginPath();ctx.moveTo(i,-8);ctx.lineTo(i,8);ctx.stroke();}
+ ctx.strokeStyle='#c59b27';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(0,-16);ctx.lineTo(p.w,-16);ctx.stroke();
+ for(let i=0;i<=p.w;i+=57){ctx.beginPath();ctx.moveTo(i,-16);ctx.lineTo(i,-6);ctx.stroke();}
+ ctx.restore();
+ ctx.fillStyle='#7d7d84';rr(sx-16,p.y-34,32,104,6);ctx.fill();rr(sx+p.w-16,p.y-34,32,104,6);ctx.fill();
+}
+function drawCottage(cx,base,s){ctx.save();ctx.translate(cx,base);ctx.scale(s,s);
+ ctx.fillStyle='#e8dcc0';ctx.fillRect(-62,-92,124,92);
+ ctx.fillStyle='#8a4a34';ctx.beginPath();ctx.moveTo(-76,-92);ctx.lineTo(0,-148);ctx.lineTo(76,-92);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#6b4a2a';rr(-15,-58,30,58,12);ctx.fill();
+ ctx.fillStyle='#ffd98a';ctx.fillRect(-48,-74,24,24);ctx.fillRect(26,-74,24,24);
+ ctx.strokeStyle='#6b4a2a';ctx.lineWidth=3;ctx.strokeRect(-48,-74,24,24);ctx.strokeRect(26,-74,24,24);
+ ctx.fillStyle='rgba(255,255,255,.75)';for(let i=0;i<3;i++){ctx.beginPath();ctx.arc(44+Math.sin(G.time*1.4+i)*5,-152-i*17,8+i*3.5,0,7);ctx.fill();}
+ ctx.restore();}
+function drawTree(cx,base,t){if(cx<-90||cx>W+90)return;
+ ctx.fillStyle='#6b4a2a';ctx.beginPath();ctx.moveTo(cx-9,base);ctx.quadraticCurveTo(cx-4,base-90,cx-16,base-140);ctx.lineTo(cx+2,base-140);ctx.quadraticCurveTo(cx+6,base-80,cx+10,base);ctx.fill();
+ ctx.strokeStyle='#6b4a2a';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(cx,base-110);ctx.quadraticCurveTo(cx-44,base-140,cx-62,base-168);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(cx,base-122);ctx.quadraticCurveTo(cx+42,base-150,cx+58,base-180);ctx.stroke();
+ const sway=Math.sin(t*1.3+cx*0.02)*3;
+ const blobs=[[-46,-178,42],[0,-205,52],[48,-182,44],[-14,-160,40],[26,-152,36]];
+ for(const b of blobs){
+  ctx.fillStyle='rgba(196,110,44,.94)';ctx.beginPath();ctx.arc(cx+b[0]+sway,base+b[1],b[2],0,7);ctx.fill();
+  ctx.fillStyle='rgba(224,150,60,.9)';ctx.beginPath();ctx.arc(cx+b[0]+sway-9,base+b[1]-10,b[2]*.62,0,7);ctx.fill();}}
+function drawShrine(sx,base){if(sx<-70||sx>W+70)return;
+ ctx.fillStyle='#8d8d94';rr(sx-30,base-66,60,66,6);ctx.fill();ctx.fillStyle='#6f6f76';rr(sx-38,base-82,76,18,6);ctx.fill();
+ ctx.fillStyle='#a9743a';ctx.beginPath();ctx.moveTo(sx-22,base-34);ctx.lineTo(sx+22,base-34);ctx.lineTo(sx+15,base-10);ctx.lineTo(sx-15,base-10);ctx.closePath();ctx.fill();
+ ctx.strokeStyle='#7a5226';ctx.lineWidth=3;ctx.beginPath();ctx.arc(sx,base-34,17,Math.PI,0);ctx.stroke();
+ if(G.deposited){ctx.fillStyle='#e8a94e';ctx.beginPath();ctx.ellipse(sx,base-36,15,8,0,0,7);ctx.fill();}
+ ctx.font='17px serif';ctx.textAlign='center';ctx.fillText('🕯️',sx,base-92+Math.sin(G.time*2.6)*2);}
+function drawHero(idx,pos,isLeader){
+ const h=HEROES[idx],sx=pos.x-G.cam,sy=pos.y,f=pos.f||1;
+ const moving=isLeader&&Math.abs(G.vx)>40&&G.grounded;
+ const ph=moving?G.walkPh:G.time*2+idx;
+ const bob=moving?Math.abs(Math.sin(ph))*3:Math.sin(ph)*1.2;
+ const air=isLeader&&!G.grounded;
+ ctx.save();ctx.translate(sx,sy-bob);ctx.scale(f,1);
+ ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(0,bob+2,17,4.5,0,0,7);ctx.fill();
+ ctx.strokeStyle='#3a2e22';ctx.lineWidth=6;ctx.lineCap='round';
+ const sw=moving?Math.sin(ph)*11:(air?7:3);
+ ctx.beginPath();ctx.moveTo(0,-26);ctx.lineTo(sw,-2);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(0,-26);ctx.lineTo(-sw,-2);ctx.stroke();
+ ctx.fillStyle=h.cloak;ctx.beginPath();ctx.moveTo(-13,-24);ctx.quadraticCurveTo(-17,-58,-8,-66);ctx.lineTo(10,-66);ctx.quadraticCurveTo(16,-44,13,-24);ctx.quadraticCurveTo(0,-18,-13,-24);ctx.fill();
+ ctx.fillStyle=h.color;rr(-9,-64,19,34,7);ctx.fill();
+ ctx.fillStyle='#c59b27';ctx.fillRect(-9,-38,19,4);
+ if(idx===2){ctx.fillStyle='#e8872b';ctx.beginPath();ctx.moveTo(-6,-58);ctx.quadraticCurveTo(6,-62,9,-52);ctx.quadraticCurveTo(4,-46,-3,-47);ctx.quadraticCurveTo(-8,-50,-6,-58);ctx.fill();
+  ctx.fillStyle='#fff3d6';ctx.beginPath();ctx.moveTo(3,-49);ctx.lineTo(5,-45);ctx.lineTo(7,-49);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#26222a';ctx.beginPath();ctx.arc(4,-55,1.5,0,7);ctx.fill();
+  ctx.fillStyle='#f2a03d';ctx.beginPath();ctx.moveTo(9,-54);ctx.quadraticCurveTo(15,-56,14,-50);ctx.quadraticCurveTo(11,-52,9,-50);ctx.fill();}
+ ctx.strokeStyle=h.skin;ctx.lineWidth=5.5;ctx.beginPath();ctx.moveTo(7,-58);ctx.lineTo(17,-42+(moving?Math.sin(ph)*4:0));ctx.stroke();
+ if(idx===0){ctx.fillStyle='#f4ebd9';rr(13,-52,17,13,2);ctx.fill();ctx.strokeStyle='#8a6a14';ctx.lineWidth=1.6;ctx.strokeRect(13,-52,17,13);
+  ctx.beginPath();ctx.moveTo(16,-46);ctx.quadraticCurveTo(21,-50,27,-44);ctx.stroke();}
+ if(idx===1){const lx=21,ly=-36;ctx.strokeStyle='#5a4026';ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(16,-44);ctx.lineTo(lx,ly-8);ctx.stroke();
+  ctx.fillStyle=G.lantern?'#ffd98a':'#b8a888';rr(lx-7,ly-8,14,17,3);ctx.fill();ctx.strokeStyle='#5a4026';ctx.strokeRect(lx-7,ly-8,14,17);
+  if(G.lantern){ctx.fillStyle='rgba(255,220,140,.4)';ctx.beginPath();ctx.arc(lx,ly,24+Math.sin(G.time*5)*3,0,7);ctx.fill();}}
+ if(idx===2){ctx.strokeStyle='#7a5226';ctx.lineWidth=4.4;ctx.beginPath();ctx.moveTo(19,-78);ctx.lineTo(13,-6);ctx.stroke();}
+ // long hair behind shoulders (Kelcey, Kyrian)
+ if(idx===1){ctx.fillStyle=h.hair;rr(-13,-88,9,34,5);ctx.fill();rr(5,-88,8,30,5);ctx.fill();}
+ if(idx===2){ctx.fillStyle=h.hair;for(const c of[[-11,-84],[-13,-72],[-11,-60],[11,-84],[13,-72],[11,-60]]){ctx.beginPath();ctx.arc(c[0],c[1],6.4,0,7);ctx.fill();}}
+ ctx.fillStyle=h.skin;ctx.beginPath();ctx.arc(1,-76,11.5,0,7);ctx.fill();
+ ctx.fillStyle=h.hair;ctx.beginPath();ctx.arc(0,-80,11.5,Math.PI*0.95,Math.PI*2.05);ctx.quadraticCurveTo(12,-70,9,-68);ctx.quadraticCurveTo(0,-76,-10,-68);ctx.closePath();ctx.fill();
+ if(idx===2){ctx.fillStyle=h.hair;for(const c of[[-7,-86],[0,-89],[7,-86],[-11,-78],[11,-78]]){ctx.beginPath();ctx.arc(c[0],c[1],5.6,0,7);ctx.fill();}}
+ if(idx===0){ctx.fillStyle='rgba(40,34,30,.55)';for(let i=0;i<9;i++){ctx.beginPath();ctx.arc(-4+i*1.6,-66.5+Math.sin(i*1.2)*1.1,0.85,0,7);ctx.fill();}}
+ if(idx===1){ctx.strokeStyle='#c22e2e';ctx.lineWidth=2.6;rr(-9,-95,10,7,3);ctx.stroke();rr(3,-95,10,7,3);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(1,-92);ctx.lineTo(3,-92);ctx.stroke();
+  ctx.strokeStyle='#d9d9d9';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(8,-69.5,2.1,0,Math.PI);ctx.stroke();
+  ctx.strokeStyle='#e8c96a';ctx.lineWidth=1.8;ctx.beginPath();ctx.arc(-9,-64,3.6,0,7);ctx.stroke();}
+ ctx.fillStyle='#2e2415';ctx.beginPath();ctx.arc(6,-75,1.7,0,7);ctx.fill();
+ ctx.strokeStyle='#8a5a3a';ctx.lineWidth=1.8;ctx.beginPath();ctx.arc(5,-70,3.4,0.2,2.4);ctx.stroke();
+ ctx.restore();
+ if(isLeader){ctx.fillStyle='#f2d98c';ctx.font='bold 13px Georgia';ctx.textAlign='center';
+  ctx.fillText('▼ '+h.name,sx,sy-102+Math.sin(G.time*3)*2.5);}
+}
+let last=performance.now();
+function frame(now){const dt=Math.min(0.033,(now-last)/1000);last=now;update(dt);draw();requestAnimationFrame(frame);}
+reset();draw();requestAnimationFrame(frame);
+window.__quest={G,world:()=>world,start:startGame,switchLeader,interact,openDice,stopRoll,reset,draw,
+ teleport:(x,y)=>{G.x=x;G.y=y;G.vx=0;G.vy=0;},
+ step:(n,dt)=>{for(let i=0;i<n;i++)update(dt||1/60);},
+ keys,dialogueNext:()=>$('dlgBtn').click()};
 </script>
 </body>
 </html>
