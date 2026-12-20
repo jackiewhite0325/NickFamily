@@ -6,123 +6,145 @@
 <title>A Quest for Nick, Kelcey, and Kyrian</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --cream: #faf5e6;
-    --paper: #fffdf6;
-    --walnut: #6f4e37;
-    --ink: #2e2a26;
-    --gold: #c9a227;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--cream);
-    color: var(--ink);
-    font-family: "Nunito", sans-serif;
-    line-height: 1.65;
-  }
-  .hero img { width: 100%; display: block; }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 28px 20px 56px; }
-  h1 {
-    font-family: "Fraunces", serif;
-    font-weight: 600;
-    color: var(--walnut);
-    font-size: 2.4rem;
-    line-height: 1.2;
-    text-align: center;
-    margin: 18px 0 6px;
-  }
-  h2 {
-    font-family: "Fraunces", serif;
-    font-weight: 600;
-    color: var(--walnut);
-    font-size: 1.6rem;
-    margin: 36px 0 10px;
-    text-align: center;
-  }
-  .rule { width: 84px; height: 3px; background: var(--gold); border-radius: 2px; margin: 14px auto 24px; }
-  p { font-size: 1.1rem; margin: 0 0 14px; }
-  .intro { text-align: center; font-size: 1.16rem; }
-  .party, .stop {
-    background: var(--paper);
-    border: 1px solid #eadfc6;
-    border-radius: 16px;
-    padding: 20px 24px;
-    margin-bottom: 18px;
-    box-shadow: 0 4px 18px rgba(111, 78, 55, 0.08);
-  }
-  .party h3, .stop h3 {
-    font-family: "Fraunces", serif;
-    font-weight: 600;
-    color: var(--walnut);
-    font-size: 1.3rem;
-    margin: 0 0 6px;
-  }
-  .party p, .stop p { margin: 0; }
-  .blessing {
-    text-align: center;
-    font-family: "Fraunces", serif;
-    font-size: 1.3rem;
-    line-height: 1.6;
-    color: var(--walnut);
-    margin: 30px 0 8px;
-  }
-  .sign {
-    text-align: center;
-    margin-top: 28px;
-    font-family: "Fraunces", serif;
-    font-size: 1.25rem;
-    color: var(--walnut);
-  }
+:root{--forest:#1a261d;--wood:#2b1d12;--parchment:#f4ebd9;--parchment2:#efe0c3;--gold:#c59b27;--gold2:#8a6a14;--ink:#2e2415;--green:#35543c;--red:#7a2e22}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at top,#31493a 0,var(--forest) 45%,var(--wood) 115%);color:var(--ink);font-family:Lora,Georgia,serif;line-height:1.65;min-height:100vh}
+.inventory{position:sticky;top:0;z-index:50;background:rgba(26,38,29,.96);color:var(--parchment);border-bottom:3px double var(--gold);padding:10px 14px;text-align:center;font-family:Cinzel,serif;font-size:.92rem}
+.inventory b{color:#f2d98c}.inventory span{white-space:nowrap;margin:0 6px}
+.wrap{max-width:980px;margin:0 auto;padding:26px 18px 60px}
+.frame{border:6px double var(--gold);outline:2px solid var(--gold2);border-radius:10px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.frame img{width:100%;display:block}
+.scroll{background:linear-gradient(180deg,var(--parchment),var(--parchment2));border:3px double var(--gold);border-radius:12px;padding:30px clamp(18px,5vw,52px);margin-top:26px;box-shadow:0 14px 44px rgba(0,0,0,.45)}
+h1,h2,h3{font-family:Cinzel,serif;color:var(--green);text-align:center;line-height:1.25}
+h1{font-size:clamp(2rem,6vw,3.2rem);margin:6px 0}h2{font-size:clamp(1.45rem,4vw,2rem);margin:40px 0 16px;border-bottom:1px solid var(--gold);padding-bottom:8px}h3{margin:4px 0 8px;font-size:1.25rem}
+.rule{width:110px;height:3px;background:var(--gold);margin:14px auto 22px;border-radius:2px}
+p{font-size:1.08rem;margin:0 0 14px}.intro{text-align:center;font-size:1.16rem}.hint{text-align:center;font-style:italic;color:#5b4a2c;font-size:.98rem}
+.party-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card,.stop{background:rgba(255,251,238,.72);border:2px solid var(--gold);border-radius:12px;padding:18px;box-shadow:inset 0 0 0 3px rgba(197,155,39,.15)}
+.card p{text-align:center}.stats{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0}
+.badge{background:var(--green);color:var(--parchment);border:1px solid var(--gold);border-radius:999px;padding:3px 10px;font-size:.85rem;font-family:Cinzel,serif}
+.actions{display:grid;gap:8px;margin-top:12px}
+button{font-family:Cinzel,serif;font-weight:700;font-size:.95rem;cursor:pointer;border:2px solid var(--gold2);border-radius:10px;padding:11px 14px;background:linear-gradient(180deg,#f7e7bd,#e4c97e);color:#3d2c07;box-shadow:0 3px 0 var(--gold2);transition:transform .15s,filter .15s}
+button:hover:not(:disabled){filter:brightness(1.06);transform:translateY(-1px)}button:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--gold2)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}button:disabled{opacity:.45;cursor:not-allowed}
+.stop{margin-bottom:18px}.stop.locked{opacity:.68}.lock{text-align:center;font-family:Cinzel,serif;color:var(--red);font-weight:700}
+.stop .play{text-align:center;margin-top:14px}.die-wrap{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.die{width:76px;height:76px}.die polygon{fill:var(--green);stroke:var(--gold);stroke-width:3}.die text{fill:var(--parchment);font-family:Cinzel,serif;font-weight:700;font-size:26px;text-anchor:middle}
+.rolling{animation:roll .7s ease-in-out}@keyframes roll{0%{transform:rotate(0) scale(1)}35%{transform:rotate(140deg) scale(1.12)}70%{transform:rotate(280deg) scale(.94)}100%{transform:rotate(360deg) scale(1)}}
+.result{font-family:Cinzel,serif;font-weight:700;color:var(--green);min-height:1.5em;text-align:center}
+.pie-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.chest{font-size:1.15rem;padding:16px 26px;background:linear-gradient(180deg,#ffe9a8,#d9a93b)}
+.glow{animation:glow 2s ease-in-out infinite}@keyframes glow{0%,100%{box-shadow:0 0 6px rgba(197,155,39,.5)}50%{box-shadow:0 0 26px rgba(197,155,39,.95)}}
+.blessing-wrap{display:none}.blessing-wrap.revealed{display:block;animation:reveal .9s ease both}
+@keyframes reveal{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.blessing{text-align:center;font-size:1.28rem;line-height:1.7;color:var(--green)}
+.sign{text-align:center;margin-top:26px;font-family:Cinzel,serif;font-size:1.25rem;color:var(--green)}
+.soundboard{margin-top:36px;background:rgba(26,38,29,.92);border:2px solid var(--gold);border-radius:12px;padding:18px;color:var(--parchment)}
+.soundboard h2{color:#f2d98c;border:none;margin:0 0 6px}.soundboard p{text-align:center;font-size:.95rem}
+.sound-row{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}
+.sound-row button[aria-pressed="true"]{background:linear-gradient(180deg,#bcd8ae,#7fae72)}.mute{background:linear-gradient(180deg,#f0b7a8,#d98a72)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:100;background:var(--forest);color:var(--parchment);border:2px solid var(--gold);border-radius:12px;padding:13px 20px;font-family:Cinzel,serif;font-weight:700;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;max-width:92vw;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.5)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.sparkle{position:fixed;z-index:99;pointer-events:none;font-size:22px;color:var(--gold);animation:spark 1.6s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) rotate(220deg) scale(.2);opacity:0}}
+@media(max-width:760px){.party-grid{grid-template-columns:1fr}.inventory{font-size:.8rem}.inventory span{margin:0 3px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-  <div class="hero">
-    <img src="header.jpg" alt="Three adventurers, a man with a map, a woman with a lantern, and a young boy with a walking stick, setting out from a cottage door at dawn toward a stone bridge and green hills.">
-  </div>
-  <main class="wrap">
-    <h1>A Quest for Three</h1>
-    <div class="rule"></div>
-    <p class="intro">Every great adventure begins at a cottage door, with the people you love best beside you.</p>
-    <p class="intro">This one was made for three of my favorite adventurers in all the world. Nick, Kelcey, and Kyrian: your quest is inside. Walk it together.</p>
-
-    <h2>The Party</h2>
-    <div class="party">
-      <h3>Nick, the Mapkeeper</h3>
-      <p>He reads the road like a letter from an old friend, and he always knows which way is home.</p>
-    </div>
-    <div class="party">
-      <h3>Kelcey, the Lanternbearer</h3>
-      <p>Where she walks, the path gets lighter. Monsters reconsider. Snacks appear.</p>
-    </div>
-    <div class="party">
-      <h3>Kyrian, the Young Adventurer</h3>
-      <p>He asks the best questions, finds the best sticks, and is braver than he knows.</p>
-    </div>
-
-    <h2>The Quest, in Three Stops</h2>
-    <div class="stop">
-      <h3>Stop One: The Bridge of Echoes</h3>
-      <p>A troll-free bridge, but it only opens for travelers who stop and listen first. The party stood quiet, heard the river, heard each other, and the bridge let them pass. It usually does, for listeners.</p>
-    </div>
-    <div class="stop">
-      <h3>Stop Two: The Orchard of Second Helpings</h3>
-      <p>The trees here grow pies. The rule of the orchard is simple: take what you need, and take one more for somebody else. The party left with full hands and fuller hearts, which is the orchard's favorite kind of math.</p>
-    </div>
-    <div class="stop">
-      <h3>Stop Three: The Hill of the Long View</h3>
-      <p>From the top, they could see the whole road behind them and their own cottage door, small and warm in the distance. That is when they understood what the quest was for. The treasure was the day, and they had been carrying it together the whole time.</p>
-    </div>
-
-    <h2>The Blessing at the End of the Road</h2>
-    <p class="blessing">May your road be soft under your feet.<br>
-    May your lantern never go out.<br>
-    May your table always have one more chair than you think you need.<br>
-    And may you always, always find your way back to each other.</p>
-
-    <p class="sign">Merry Christmas, my loves.<br>Love, Jackie</p>
-  </main>
+<div class="inventory" aria-label="Party inventory and progress"><b>Party Inventory &amp; Progress</b>
+<span>⭐ Quest Stars: <b id="inv-stars">0</b>/3</span><span>🦯 Walking Stick: <b id="inv-stick">not yet</b></span><span>🥧 Warm Pies: <b id="inv-pies">0</b></span><span>🏮 Morale: <b id="inv-morale">0</b></span></div>
+<main class="wrap">
+<div class="frame"><img src="header.jpg" alt="Three adventurers, a man with a map, a woman with a lantern, and a young boy with a walking stick, setting out from a cottage door at dawn toward a stone bridge and green hills."></div>
+<div class="scroll">
+<h1>A Quest for Three</h1><div class="rule"></div>
+<p class="intro">Every great adventure begins at a cottage door, with the people you love best beside you.</p>
+<p class="intro">This one was made for three of my favorite adventurers in all the world. Nick, Kelcey, and Kyrian: your quest is inside. Walk it together.</p>
+<p class="hint">Tap the party buttons, then play the quest one stop at a time. Sounds only play when you tap. Nothing here can be failed.</p>
+<h2>The Party</h2>
+<div class="party-grid">
+<section class="card"><h3>Nick, the Mapkeeper</h3><p>He reads the road like a letter from an old friend, and he always knows which way is home.</p>
+<div class="stats"><span class="badge">Navigation +5</span><span class="badge">Wisdom 18</span></div>
+<div class="actions"><button data-toast="Nick spots a hidden shortcut!">🗺️ Consult the Map</button><button data-toast="The path home is clear.">🧭 Find True North</button></div></section>
+<section class="card"><h3>Kelcey, the Lanternbearer</h3><p>Where she walks, the path gets lighter. Monsters reconsider. Snacks appear.</p>
+<div class="stats"><span class="badge">Warmth +5</span><span class="badge">Snack Summoning 20</span></div>
+<div class="actions"><button id="lantern-btn" data-toast="Shadows retreat! +10 Party Morale.">🏮 Shine Lantern</button><button data-toast="Fresh warm treats appear in the party bag!">🧁 Summon Snacks</button></div></section>
+<section class="card"><h3>Kyrian, the Young Adventurer</h3><p>He asks the best questions, finds the best sticks, and is braver than he knows.</p>
+<div class="stats"><span class="badge">Curiosity +6</span><span class="badge">Bravery 20</span></div>
+<div class="actions"><button id="stick-btn" data-toast="Equipped: +3 Legendary Walking Stick!">🦯 Find Cool Stick</button><button data-toast="Inspiration gained! Advantage on next roll.">❓ Ask Great Question</button></div></section>
+</div>
+<h2>The Quest, in Three Stops</h2>
+<section class="stop" id="stop1"><h3>Stop One: The Bridge of Echoes</h3>
+<p>A troll-free bridge, but it only opens for travelers who stop and listen first. The party stood quiet, heard the river, heard each other, and the bridge let them pass. It usually does, for listeners.</p>
+<div class="play die-wrap"><svg class="die" id="die" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 92,27 92,73 50,96 8,73 8,27"/><text id="die-num" x="50" y="60">20</text></svg>
+<button id="roll-btn">🎲 Listen Quietly &amp; Roll d20</button></div>
+<p class="result" id="roll-result" aria-live="polite"></p></section>
+<section class="stop locked" id="stop2"><h3>Stop Two: The Orchard of Second Helpings</h3>
+<p class="lock" id="lock2">🔒 Locked. Finish Stop One first.</p>
+<div class="stop-body" hidden>
+<p>The trees here grow pies. The rule of the orchard is simple: take what you need, and take one more for somebody else. The party left with full hands and fuller hearts, which is the orchard's favorite kind of math.</p>
+<div class="pie-row"><button id="pie-party">🥧 Pick Pie for the Party</button><button id="pie-extra">🥧 Pick Extra Pie for Someone Else</button></div>
+<p class="result" id="pie-result" aria-live="polite"></p></div></section>
+<section class="stop locked" id="stop3"><h3>Stop Three: The Hill of the Long View</h3>
+<p class="lock" id="lock3">🔒 Locked. Finish Stop Two first.</p>
+<div class="stop-body" hidden>
+<p>From the top, they could see the whole road behind them and their own cottage door, small and warm in the distance. That is when they understood what the quest was for. The treasure was the day, and they had been carrying it together the whole time.</p>
+<div class="play"><button class="chest glow" id="chest-btn">🧰 Open the Final Treasure</button></div></div></section>
+<div class="blessing-wrap" id="blessing">
+<h2>The Blessing at the End of the Road</h2>
+<p class="blessing">May your road be soft under your feet.<br>
+May your lantern never go out.<br>
+May your table always have one more chair than you think you need.<br>
+And may you always, always find your way back to each other.</p>
+<p class="sign">Merry Christmas, my loves.<br>Love, Jackie</p>
+</div>
+<section class="soundboard" aria-label="Trail soundboard"><h2>Trail Soundboard</h2>
+<p>Gentle sounds, made by your browser. Tap once to start, tap again to stop.</p>
+<div class="sound-row">
+<button id="snd-river" aria-pressed="false">🌊 River Stream</button>
+<button id="snd-fire" aria-pressed="false">🔥 Crackling Campfire</button>
+<button id="snd-dice">🎲 Roll d20</button>
+<button id="snd-fanfare">🎺 Victory Fanfare</button>
+<button class="mute" id="snd-mute">🔇 Mute All</button>
+</div></section>
+</div></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+"use strict";
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var muted=false,ctx=null,master=null,loops={};
+function audio(){if(!ctx){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ctx=new AC();master=ctx.createGain();master.gain.value=muted?0:0.5;master.connect(ctx.destination);}if(ctx.state==="suspended")ctx.resume();return ctx;}
+function tone(freq,dur,type,vol,when){if(muted||!audio())return;var t=ctx.currentTime+(when||0),o=ctx.createOscillator(),g=ctx.createGain();o.type=type||"sine";o.frequency.value=freq;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||0.16,t+0.03);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+0.05);}
+function chime(){tone(880,0.5,"sine",0.12);tone(1318,0.7,"sine",0.09,0.09);}
+function diceSound(){for(var i=0;i<6;i++)tone(180+Math.random()*260,0.07,"square",0.05,i*0.09);tone(1046,0.5,"sine",0.1,0.6);}
+function fanfare(){[523,659,784,1046].forEach(function(f,i){tone(f,0.55,"triangle",0.16,i*0.16);});tone(1318,0.9,"triangle",0.14,0.68);}
+function noiseBuffer(){var b=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),d=b.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b;}
+function startLoop(kind){if(!audio())return;stopLoop(kind);var src=ctx.createBufferSource();src.buffer=noiseBuffer();src.loop=true;var f=ctx.createBiquadFilter(),g=ctx.createGain();if(kind==="river"){f.type="lowpass";f.frequency.value=650;g.gain.value=0.10;}else{f.type="bandpass";f.frequency.value=1800;f.Q.value=0.6;g.gain.value=0.035;}src.connect(f);f.connect(g);g.connect(master);src.start();var crackle=null;if(kind==="fire"){crackle=setInterval(function(){if(!muted&&Math.random()<0.75)tone(900+Math.random()*1600,0.035,"square",0.025);},140);}loops[kind]={src:src,gain:g,crackle:crackle};}
+function stopLoop(kind){if(loops[kind]){try{loops[kind].src.stop();}catch(e){}if(loops[kind].crackle)clearInterval(loops[kind].crackle);delete loops[kind];}}
+var toast=document.getElementById("toast"),toastTimer=null;
+function showToast(msg){toast.textContent=msg;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove("show");},3200);}
+var stars=0,pies=0,morale=0,stick=false,pieParty=false,pieExtra=false;
+function setText(id,v){document.getElementById(id).textContent=v;}
+document.querySelectorAll("[data-toast]").forEach(function(btn){btn.addEventListener("click",function(){showToast(btn.getAttribute("data-toast"));chime();});});
+document.getElementById("lantern-btn").addEventListener("click",function(){morale+=10;setText("inv-morale",morale);});
+document.getElementById("stick-btn").addEventListener("click",function(){if(!stick){stick=true;setText("inv-stick","equipped +3");}});
+function unlock(id,lockId){var s=document.getElementById(id);s.classList.remove("locked");var l=document.getElementById(lockId);if(l)l.remove();var b=s.querySelector(".stop-body");if(b)b.hidden=false;s.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});}
+var rollBtn=document.getElementById("roll-btn"),die=document.getElementById("die"),dieNum=document.getElementById("die-num");
+rollBtn.addEventListener("click",function(){rollBtn.disabled=true;diceSound();var final=15+Math.floor(Math.random()*6),ticks=0;die.classList.remove("rolling");void die.getBoundingClientRect();if(!reduced)die.classList.add("rolling");var iv=setInterval(function(){dieNum.textContent=1+Math.floor(Math.random()*20);ticks++;if(ticks>=9){clearInterval(iv);dieNum.textContent=final;stars=Math.max(stars,1);setText("inv-stars",stars);document.getElementById("roll-result").textContent="You rolled "+final+". The bridge listened back. Stop Two is open.";showToast("Bridge crossed! ⭐ Quest Star earned.");chime();setTimeout(function(){unlock("stop2","lock2");},reduced?50:650);}},reduced?10:75);});
+function pieDone(){setText("inv-pies",pies);if(pieParty&&pieExtra){stars=Math.max(stars,2);setText("inv-stars",stars);document.getElementById("pie-result").textContent="Full hands, fuller hearts. Stop Three is open.";showToast("Orchard complete! ⭐ Quest Star earned.");chime();setTimeout(function(){unlock("stop3","lock3");},reduced?50:650);}else{document.getElementById("pie-result").textContent=pieParty?"One for the party. Now one more for somebody else.":"One for somebody else. Now one for the party.";}}
+document.getElementById("pie-party").addEventListener("click",function(){if(!pieParty){pieParty=true;pies++;this.disabled=true;chime();pieDone();}});
+document.getElementById("pie-extra").addEventListener("click",function(){if(!pieExtra){pieExtra=true;pies++;this.disabled=true;chime();pieDone();}});
+function sparkles(fromEl){if(reduced)return;var r=fromEl.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;for(var i=0;i<36;i++){var s=document.createElement("span");s.className="sparkle";s.textContent=["✦","★","✧"][i%3];s.style.left=cx+"px";s.style.top=cy+"px";s.style.setProperty("--dx",(Math.random()*420-210)+"px");s.style.setProperty("--dy",(Math.random()*-320-30)+"px");document.body.appendChild(s);setTimeout(function(el){el.remove();},1700,s);}}
+document.getElementById("chest-btn").addEventListener("click",function(){this.disabled=true;this.classList.remove("glow");stars=3;setText("inv-stars",stars);sparkles(this);fanfare();var b=document.getElementById("blessing");b.classList.add("revealed");showToast("Treasure found. It was the day, carried together.");setTimeout(function(){b.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});},reduced?50:700);});
+function toggleLoop(kind,id){var btn=document.getElementById(id);btn.addEventListener("click",function(){if(loops[kind]){stopLoop(kind);btn.setAttribute("aria-pressed","false");}else{muted=false;if(master)master.gain.value=0.5;startLoop(kind);btn.setAttribute("aria-pressed","true");}});}
+toggleLoop("river","snd-river");toggleLoop("fire","snd-fire");
+document.getElementById("snd-dice").addEventListener("click",function(){muted=false;if(master)master.gain.value=0.5;diceSound();showToast("Rolled "+(15+Math.floor(Math.random()*6))+" on the trail d20.");});
+document.getElementById("snd-fanfare").addEventListener("click",function(){muted=false;if(master)master.gain.value=0.5;fanfare();});
+document.getElementById("snd-mute").addEventListener("click",function(){muted=true;stopLoop("river");stopLoop("fire");document.getElementById("snd-river").setAttribute("aria-pressed","false");document.getElementById("snd-fire").setAttribute("aria-pressed","false");if(master)master.gain.value=0;showToast("All sounds muted.");});
+})();
+</script>
 </body>
 </html>
