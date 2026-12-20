@@ -29,7 +29,7 @@ p{font-size:1.08rem;margin:0 0 14px}.intro{text-align:center;font-size:1.16rem}.
 button{font-family:Cinzel,serif;font-weight:700;font-size:.95rem;cursor:pointer;border:2px solid var(--gold2);border-radius:10px;padding:11px 14px;background:linear-gradient(180deg,#f7e7bd,#e4c97e);color:#3d2c07;box-shadow:0 3px 0 var(--gold2);transition:transform .15s,filter .15s}
 button:hover:not(:disabled){filter:brightness(1.06);transform:translateY(-1px)}button:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--gold2)}
 button:focus-visible{outline:3px solid var(--red);outline-offset:2px}button:disabled{opacity:.45;cursor:not-allowed}
-.stop{margin-bottom:18px}.stop.locked{opacity:.68}.lock{text-align:center;font-family:Cinzel,serif;color:var(--red);font-weight:700}
+.stop{margin-bottom:18px}.stop.locked{opacity:.68}[hidden]{display:none!important}.stop.locked .stop-body{display:none!important}.lock{text-align:center;font-family:Cinzel,serif;color:var(--red);font-weight:700}
 .stop .play{text-align:center;margin-top:14px}.die-wrap{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
 .die{width:76px;height:76px}.die polygon{fill:var(--green);stroke:var(--gold);stroke-width:3}.die text{fill:var(--parchment);font-family:Cinzel,serif;font-weight:700;font-size:26px;text-anchor:middle}
 .rolling{animation:roll .7s ease-in-out}@keyframes roll{0%{transform:rotate(0) scale(1)}35%{transform:rotate(140deg) scale(1.12)}70%{transform:rotate(280deg) scale(.94)}100%{transform:rotate(360deg) scale(1)}}
@@ -37,7 +37,7 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}button:disa
 .pie-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 .chest{font-size:1.15rem;padding:16px 26px;background:linear-gradient(180deg,#ffe9a8,#d9a93b)}
 .glow{animation:glow 2s ease-in-out infinite}@keyframes glow{0%,100%{box-shadow:0 0 6px rgba(197,155,39,.5)}50%{box-shadow:0 0 26px rgba(197,155,39,.95)}}
-.blessing-wrap{display:none}.blessing-wrap.revealed{display:block;animation:reveal .9s ease both}
+.blessing-wrap{display:none!important}.blessing-wrap.revealed{display:block!important;animation:reveal .9s ease both}.reset-wrap{text-align:center;margin-top:26px}.reset-wrap p{font-style:italic;color:#5b4a2c;font-size:.98rem}
 @keyframes reveal{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .blessing{text-align:center;font-size:1.28rem;line-height:1.7;color:var(--green)}
 .sign{text-align:center;margin-top:26px;font-family:Cinzel,serif;font-size:1.25rem;color:var(--green)}
@@ -83,16 +83,16 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}button:disa
 <p class="result" id="roll-result" aria-live="polite"></p></section>
 <section class="stop locked" id="stop2"><h3>Stop Two: The Orchard of Second Helpings</h3>
 <p class="lock" id="lock2">🔒 Locked. Finish Stop One first.</p>
-<div class="stop-body" hidden>
+<div class="stop-body" hidden aria-hidden="true">
 <p>The trees here grow pies. The rule of the orchard is simple: take what you need, and take one more for somebody else. The party left with full hands and fuller hearts, which is the orchard's favorite kind of math.</p>
 <div class="pie-row"><button id="pie-party">🥧 Pick Pie for the Party</button><button id="pie-extra">🥧 Pick Extra Pie for Someone Else</button></div>
 <p class="result" id="pie-result" aria-live="polite"></p></div></section>
 <section class="stop locked" id="stop3"><h3>Stop Three: The Hill of the Long View</h3>
 <p class="lock" id="lock3">🔒 Locked. Finish Stop Two first.</p>
-<div class="stop-body" hidden>
+<div class="stop-body" hidden aria-hidden="true">
 <p>From the top, they could see the whole road behind them and their own cottage door, small and warm in the distance. That is when they understood what the quest was for. The treasure was the day, and they had been carrying it together the whole time.</p>
 <div class="play"><button class="chest glow" id="chest-btn">🧰 Open the Final Treasure</button></div></div></section>
-<div class="blessing-wrap" id="blessing">
+<div class="blessing-wrap" id="blessing" aria-hidden="true">
 <h2>The Blessing at the End of the Road</h2>
 <p class="blessing">May your road be soft under your feet.<br>
 May your lantern never go out.<br>
@@ -109,6 +109,7 @@ And may you always, always find your way back to each other.</p>
 <button id="snd-fanfare">🎺 Victory Fanfare</button>
 <button class="mute" id="snd-mute">🔇 Mute All</button>
 </div></section>
+<div class="reset-wrap"><p>Want to walk the road again?</p><button id="reset-btn" type="button">↺ Play Again / Reset Quest</button></div>
 </div></main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -131,19 +132,33 @@ function setText(id,v){document.getElementById(id).textContent=v;}
 document.querySelectorAll("[data-toast]").forEach(function(btn){btn.addEventListener("click",function(){showToast(btn.getAttribute("data-toast"));chime();});});
 document.getElementById("lantern-btn").addEventListener("click",function(){morale+=10;setText("inv-morale",morale);});
 document.getElementById("stick-btn").addEventListener("click",function(){if(!stick){stick=true;setText("inv-stick","equipped +3");}});
-function unlock(id,lockId){var s=document.getElementById(id);s.classList.remove("locked");var l=document.getElementById(lockId);if(l)l.remove();var b=s.querySelector(".stop-body");if(b)b.hidden=false;s.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});}
+function unlock(id,lockId){var s=document.getElementById(id);s.classList.remove("locked");var l=document.getElementById(lockId);if(l)l.hidden=true;var b=s.querySelector(".stop-body");if(b){b.hidden=false;b.removeAttribute("aria-hidden");}s.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});}
 var rollBtn=document.getElementById("roll-btn"),die=document.getElementById("die"),dieNum=document.getElementById("die-num");
 rollBtn.addEventListener("click",function(){rollBtn.disabled=true;diceSound();var final=15+Math.floor(Math.random()*6),ticks=0;die.classList.remove("rolling");void die.getBoundingClientRect();if(!reduced)die.classList.add("rolling");var iv=setInterval(function(){dieNum.textContent=1+Math.floor(Math.random()*20);ticks++;if(ticks>=9){clearInterval(iv);dieNum.textContent=final;stars=Math.max(stars,1);setText("inv-stars",stars);document.getElementById("roll-result").textContent="You rolled "+final+". The bridge listened back. Stop Two is open.";showToast("Bridge crossed! ⭐ Quest Star earned.");chime();setTimeout(function(){unlock("stop2","lock2");},reduced?50:650);}},reduced?10:75);});
 function pieDone(){setText("inv-pies",pies);if(pieParty&&pieExtra){stars=Math.max(stars,2);setText("inv-stars",stars);document.getElementById("pie-result").textContent="Full hands, fuller hearts. Stop Three is open.";showToast("Orchard complete! ⭐ Quest Star earned.");chime();setTimeout(function(){unlock("stop3","lock3");},reduced?50:650);}else{document.getElementById("pie-result").textContent=pieParty?"One for the party. Now one more for somebody else.":"One for somebody else. Now one for the party.";}}
 document.getElementById("pie-party").addEventListener("click",function(){if(!pieParty){pieParty=true;pies++;this.disabled=true;chime();pieDone();}});
 document.getElementById("pie-extra").addEventListener("click",function(){if(!pieExtra){pieExtra=true;pies++;this.disabled=true;chime();pieDone();}});
 function sparkles(fromEl){if(reduced)return;var r=fromEl.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;for(var i=0;i<36;i++){var s=document.createElement("span");s.className="sparkle";s.textContent=["✦","★","✧"][i%3];s.style.left=cx+"px";s.style.top=cy+"px";s.style.setProperty("--dx",(Math.random()*420-210)+"px");s.style.setProperty("--dy",(Math.random()*-320-30)+"px");document.body.appendChild(s);setTimeout(function(el){el.remove();},1700,s);}}
-document.getElementById("chest-btn").addEventListener("click",function(){this.disabled=true;this.classList.remove("glow");stars=3;setText("inv-stars",stars);sparkles(this);fanfare();var b=document.getElementById("blessing");b.classList.add("revealed");showToast("Treasure found. It was the day, carried together.");setTimeout(function(){b.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});},reduced?50:700);});
+document.getElementById("chest-btn").addEventListener("click",function(){this.disabled=true;this.classList.remove("glow");stars=3;setText("inv-stars",stars);sparkles(this);fanfare();var b=document.getElementById("blessing");b.classList.add("revealed");b.removeAttribute("aria-hidden");showToast("Treasure found. It was the day, carried together.");setTimeout(function(){b.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});},reduced?50:700);});
 function toggleLoop(kind,id){var btn=document.getElementById(id);btn.addEventListener("click",function(){if(loops[kind]){stopLoop(kind);btn.setAttribute("aria-pressed","false");}else{muted=false;if(master)master.gain.value=0.5;startLoop(kind);btn.setAttribute("aria-pressed","true");}});}
 toggleLoop("river","snd-river");toggleLoop("fire","snd-fire");
 document.getElementById("snd-dice").addEventListener("click",function(){muted=false;if(master)master.gain.value=0.5;diceSound();showToast("Rolled "+(15+Math.floor(Math.random()*6))+" on the trail d20.");});
 document.getElementById("snd-fanfare").addEventListener("click",function(){muted=false;if(master)master.gain.value=0.5;fanfare();});
 document.getElementById("snd-mute").addEventListener("click",function(){muted=true;stopLoop("river");stopLoop("fire");document.getElementById("snd-river").setAttribute("aria-pressed","false");document.getElementById("snd-fire").setAttribute("aria-pressed","false");if(master)master.gain.value=0;showToast("All sounds muted.");});
+
+document.getElementById("reset-btn").addEventListener("click",function(){
+stars=0;pies=0;morale=0;stick=false;pieParty=false;pieExtra=false;
+setText("inv-stars",0);setText("inv-pies",0);setText("inv-morale",0);setText("inv-stick","not yet");
+rollBtn.disabled=false;dieNum.textContent="20";die.classList.remove("rolling");
+document.getElementById("roll-result").textContent="";
+["pie-party","pie-extra"].forEach(function(id){document.getElementById(id).disabled=false;});
+document.getElementById("pie-result").textContent="";
+var chest=document.getElementById("chest-btn");chest.disabled=false;chest.classList.add("glow");
+[["stop2","lock2"],["stop3","lock3"]].forEach(function(pair){var sec=document.getElementById(pair[0]);sec.classList.add("locked");var body=sec.querySelector(".stop-body");body.hidden=true;body.setAttribute("aria-hidden","true");document.getElementById(pair[1]).hidden=false;});
+var blessing=document.getElementById("blessing");blessing.classList.remove("revealed");blessing.setAttribute("aria-hidden","true");
+showToast("Quest reset. The cottage door is open again.");chime();
+document.getElementById("stop1").scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});
+});
 })();
 </script>
 </body>
