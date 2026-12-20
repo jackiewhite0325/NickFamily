@@ -139,8 +139,8 @@ function C(id,type,x,y,hidden){return{id,type,x,y,hidden:!!hidden};}
 const COLLECT=[
  ...[420,620,820,1040,1260].map((x,i)=>C('herb'+i,'herb',x,430)),
  ...[300,760,1320].map((x,i)=>C('spark1_'+i,'spark',x,330-i*35,i===2)),
- ...[1850,1980,2110,2240,2860,3060].map((x,i)=>C('echo'+i,'echo',x,420-(i%3)*55)),
- ...[1900,2050,2200,2920].map((x,i)=>C('plank'+i,'plank',x,432)),
+ ...[1820,1920,2020,2120,2180,2240].map((x,i)=>C('echo'+i,'echo',x,420-(i%3)*55)),
+ ...[1860,1980,2100,2200].map((x,i)=>C('plank'+i,'plank',x,432)),
  ...[1800,2600,3200].map((x,i)=>C('spark2_'+i,'spark',x,320,i===1)),
  ...[3750,4050,4550,4800].map((x,i)=>C('pie'+i,'pie',x,[344,262,344,254][i],i===3)),
  ...[3550,3720,3900,4080,4380,4580,4780,4950].map((x,i)=>C('apple'+i,'apple',x,430-(i%2)*70)),
@@ -168,14 +168,14 @@ const INTERACT=[
  I('fork',7050,470,'Mountain Fork','🧭'),I('marker1',7420,428,'Trail Marker One','🚩'),I('marker2',7800,388,'Trail Marker Two','🚩'),I('marker3',8100,348,'Trail Marker Three','🚩'),
  I('rope',8360,312,'Anchor the Rope','🪢'),I('goat',7920,348,'Lost Goat Kid','🐐'),I('campsite',7580,392,'Old Campsite','⛺'),
  I('festTable',8780,470,'Festival Table','🍽️'),I('festLantern1',8980,470,'Hang Lantern One','🏮'),I('festLantern2',9280,470,'Hang Lantern Two','🏮'),I('festLantern3',9580,470,'Hang Lantern Three','🏮'),
- I('dance',9020,470,'Festival Dance','💃'),I('chair',9460,470,'One Extra Chair','🪑'),I('highRibbon',9845,300,'Highest Ribbon Pole','🎀'),
+ I('dance',9130,470,'Festival Dance','💃'),I('chair',9460,470,'One Extra Chair','🪑'),I('highRibbon',9845,300,'Highest Ribbon Pole','🎀'),
  I('chest',10120,470,'Summit Chest','🧰')];
 const SPIRITS=[{x:5450,y:420,home:5450},{x:5750,y:400,home:5750},{x:6050,y:420,home:6050},{x:6350,y:400,home:6350},{x:6600,y:420,home:6600},
  {x:4600,y:420,home:4600},{x:8000,y:290,home:8000}];
 const SAVE_KEY='questForThreeSaveV2';
 const G={};let confetti=[],keys={},promptTimer=null,mini=null,dlgCb=null;
 function freshState(){return{started:false,paused:true,finished:false,leader:0,x:175,y:400,vx:0,vy:0,face:1,grounded:false,walkPh:0,cam:0,time:0,
- chapter:1,stars:0,pathfinder:false,lantern:false,checkpoint:{x:175,y:400},trail:[],objective:'',flags:{},collected:[],done:[],inventory:{},morale:0,choices:{},stepT:0,msgT:0,saveT:0};}
+ chapter:1,stars:0,pathfinder:false,lantern:false,checkpoint:{x:175,y:400},trail:[],objective:'',flags:{},collected:[],done:[],inventory:{},morale:0,choices:{},stepT:0,msgT:0,saveT:0,moraleCd:0};}
 function reset(keepSave){const s=freshState();Object.assign(G,s);for(let i=0;i<90;i++)G.trail.push({x:175-i*1.6,y:470,f:1});
  if(!keepSave)try{localStorage.removeItem(SAVE_KEY);}catch(e){}refreshObjective();updateHUD();}
 function count(type){return COLLECT.filter(c=>c.type===type&&G.collected.includes(c.id)).length;}
@@ -232,7 +232,12 @@ function flashPrompt(t,ms){const p=$('prompt');p.textContent=t;p.dataset.flash='
  promptTimer=setTimeout(()=>{p.dataset.flash='';p.classList.add('hidden');},ms||3200);}
 function saveGame(){if(!G.started)return;try{localStorage.setItem(SAVE_KEY,JSON.stringify({x:G.x,y:G.y,leader:G.leader,chapter:G.chapter,stars:G.stars,
  flags:G.flags,collected:G.collected,done:G.done,inventory:G.inventory,morale:G.morale,choices:G.choices,checkpoint:G.checkpoint,finished:G.finished}));}catch(e){}}
-function loadSave(){try{const s=JSON.parse(localStorage.getItem(SAVE_KEY));if(!s)return false;
+function loadSave(){try{const s=JSON.parse(localStorage.getItem(SAVE_KEY));if(!s||typeof s!=='object')return false;
+ s.leader=[0,1,2].includes(s.leader)?s.leader:0;s.x=clamp(+s.x||175,30,WORLD_W-80);s.y=clamp(+s.y||400,80,560);
+ s.flags=s.flags&&typeof s.flags==='object'?s.flags:{};s.collected=Array.isArray(s.collected)?s.collected:[];
+ s.done=Array.isArray(s.done)?s.done:[];s.inventory=s.inventory&&typeof s.inventory==='object'?s.inventory:{};
+ s.choices=s.choices&&typeof s.choices==='object'?s.choices:{};s.morale=+s.morale||0;
+ s.checkpoint=s.checkpoint&&isFinite(s.checkpoint.x)?s.checkpoint:{x:175,y:400};
  Object.assign(G,freshState(),s,{started:false,paused:true,vx:0,vy:0,trail:[]});
  for(let i=0;i<90;i++)G.trail.push({x:G.x-i*1.6,y:G.y,f:1});refreshObjective();return true;}catch(e){return false;}}
 function hasSave(){try{return !!localStorage.getItem(SAVE_KEY);}catch(e){return false;}}
@@ -283,7 +288,7 @@ $('miniClose').addEventListener('click',()=>{closeMini();flashPrompt('Mini game 
 $('miniBox').addEventListener('pointerdown',e=>{if(mini&&mini.kind==='timing'&&!e.target.closest('#miniClose')){e.preventDefault();stopTiming();}});
 function switchLeader(i){i=((i%3)+3)%3;if(i===G.leader)return;G.leader=i;sfx.chime();updateHUD();
  flashPrompt('⚔️ '+hero().name+', '+hero().title+', takes point. Tap ABILITY for their gift.');saveGame();}
-function nearestInteract(){let best=null,bd=125;for(const it of INTERACT){const d=Math.hypot(G.x-it.x,(G.y-35)-it.y);
+function nearestInteract(){let best=null,bd=112;for(const it of INTERACT){const d=Math.hypot(G.x-it.x,(G.y-35)-it.y);
  if(d<bd){bd=d;best=it;}}return best;}
 function needLeader(n,msg){if(G.leader!==n){flashPrompt(msg);return true;}return false;}
 function interact(){
@@ -293,7 +298,7 @@ function interact(){
  if(G.leader===0){G.pathfinder=!G.pathfinder;sfx.chime();flashPrompt(G.pathfinder?'🗺️ Pathfinder Sight: secret routes and sparks flare gold.':'The wilds keep their secrets, for now.');}
  else if(G.leader===1){G.lantern=!G.lantern;lanternHum(G.lantern);sfx.chime();
   flashPrompt(G.lantern?'🏮 Radiant Lantern raised. Spirits settle and rations are ready.':'Lantern lowered. Shadows creep closer.');
-  if(G.lantern)G.morale++;}
+  if(G.lantern&&G.time>G.moraleCd){G.morale++;G.moraleCd=G.time+20;}}
  else{if(G.grounded){G.vy=-1090;G.vx=440*G.face;G.grounded=false;sfx.vault();flashPrompt('🦯 Staff-Vault! Kyrian takes the high road!');}
   else flashPrompt('Even Kyrian needs solid ground. Land, then vault!');}
  refreshObjective();saveGame();}
@@ -379,6 +384,7 @@ function handleInteract(it){const id=it.id;
  if(id==='goldApple'){if(needLeader(2,'🦯 Kyrian should lead on the high branch. Press 3 or SWITCH.'))return true;
   awardSide('goldApple','Golden Apple');return say('Golden Apple','Kyrian reaches the golden apple without bruising a single leaf. The orchard applauds in rustles.');}
  if(id==='shrine'){
+  if(count('apple')<8)return say('Traveler Shrine','The keeper basket wants eight orchard apples first: '+count('apple')+'/8.');
   if(count('pie')<4)return say('Traveler Shrine','The shrine basket waits for the extra pie. Pies gathered: '+count('pie')+'/4.');
   if(!has('shrineDone')){setFlag('shrineDone');G.inventory.honey=1;
    return say('Orchard of Second Helpings','Full Packs, Full Hearts. The shrine lantern flares gold. Choose the note left with the pie.',
@@ -392,6 +398,7 @@ function handleInteract(it){const id=it.id;
    [{label:'Finding the way',response:'Yes. And sometimes the way finds you.'},
     {label:'Keeping company',response:'Yes. A lantern is a promise with a handle.'},
     {label:'Both',response:'Both. Kelcey, the grove already likes you.'}]);}
+  if(count('moon')<7)return say('Grove Elder','Moonberries still needed: '+count('moon')+'/7. Fireflies mark the sweet ones.');
   if(has('lanternSeq')&&['groveLamp1','groveLamp2','groveLamp3'].every(has)&&!has('groveDone')){
    setFlag('groveDone');G.inventory.spiritRibbon=1;G.inventory.moonwater=1;
    say('Spirit Grove','Five spirits settle like snow finding branches. Chapter 4 complete. The mountain rises ahead, and the cottage light waits far below.',null,()=>completeChapter(4,'Spirit Ribbon and Moonwater earned.'));return true;}
@@ -664,7 +671,7 @@ async function beginPlay(){const fsP=enterFullscreen(),wait=ms=>new Promise(r=>s
  await Promise.race([unlockAudio(),wait(600)]);try{await Promise.race([fsP,wait(700)]);}catch(e){}
  resizeView();G.started=true;G.paused=false;document.body.classList.add('playing');
  $('titleScreen').classList.add('hidden');$('hud').classList.remove('hidden');
- if(!muted)sfx.chime();refreshObjective();saveGame();
+ if(!muted)sfx.chime();refreshObjective();saveGame();if(G.finished){G.paused=true;openBlessing();return;}
  flashPrompt('📖 Chapter '+G.chapter+': '+CHAPTERS[G.chapter-1].name+'. '+G.objective,4600);}
 $('startBtn').addEventListener('click',async()=>{reset(false);await beginPlay();});
 $('continueBtn').addEventListener('click',async()=>{loadSave();await beginPlay();});
@@ -672,7 +679,7 @@ $('resetSaveBtn').addEventListener('click',()=>{reset(false);refreshTitleButtons
 $('replayBtn').addEventListener('click',async()=>{$('blessing').classList.add('hidden');reset(false);await beginPlay();});
 function refreshTitleButtons(){const s=hasSave();$('continueBtn').classList.toggle('hidden',!s);$('resetSaveBtn').classList.toggle('hidden',!s);
  $('startBtn').textContent=s?'⚔️ Start New Quest':'⚔️ Start Quest';}
-function openJournal(){if(!G.started)return;G.paused=true;
+function openJournal(){if(!G.started||mini||!$('dialogue').classList.contains('hidden'))return;G.journalPaused=true;G.paused=true;
  const inv=Object.entries(G.inventory).map(([k,v])=>k+': '+v).join(', ')||'empty';
  const sideNames={mapCorner:'Lost Map Corner',elderRation:'Warm Ration',kite:'Festival Kite',lure:'Fisher Lure',keeperPicnic:'Orchard Picnic',goldApple:'Golden Apple',scarf:'Spirit Scarf',picnic:'Forgotten Picnic',goat:'Goat Kid',campsite:'Old Campsite',chair:'One Extra Chair',highRibbon:'Highest Ribbon'};
  const doneSide=Object.keys(sideNames).filter(id=>G.done.includes('side_'+id)).map(id=>'✓ '+sideNames[id]);
@@ -683,7 +690,7 @@ function openJournal(){if(!G.started)return;G.paused=true;
   '\n\nSide quests done:\n'+(doneSide.join('\n')||'none yet')+'\n\nSide quests waiting:\n'+openSide.join('\n')+
   '\n\nProgress saves automatically. Close the tab and Continue Quest resumes here.';
  $('journalBox').classList.remove('hidden');}
-function closeJournal(){$('journalBox').classList.add('hidden');if(G.started&&!G.finished&&!mini)G.paused=false;}
+function closeJournal(){$('journalBox').classList.add('hidden');if(G.journalPaused&&G.started&&!G.finished&&!mini)G.paused=false;G.journalPaused=false;}
 $('journalBtn').addEventListener('click',openJournal);$('journalClose').addEventListener('click',closeJournal);
 $('journalReset').addEventListener('click',async()=>{closeJournal();reset(false);await beginPlay();});
 let last=performance.now();
