@@ -40,7 +40,13 @@ body.fs #fsBtn{display:block}
 #dlgText{font-size:clamp(1rem,2.7vw,1.22rem);min-height:3.2em}
 #dlgBtn{float:right;padding:8px 18px}
 #prompt{position:absolute;left:50%;transform:translateX(-50%);bottom:24%;z-index:15;background:rgba(26,38,29,.92);border:1px solid var(--gold);border-radius:999px;padding:7px 18px;font-size:clamp(.85rem,2.4vw,1.05rem);pointer-events:none;text-align:center;max-width:94%}
-#diceBox .die{font-size:clamp(4rem,14vw,7rem);line-height:1;color:#35543c;text-shadow:2px 3px 0 rgba(197,155,39,.5)}
+#diceBox{z-index:26;cursor:pointer}
+#diceBox .panel{max-width:720px}
+#diceBox .die{font-size:clamp(2.6rem,9vw,4.6rem);line-height:1;color:#35543c;text-shadow:2px 3px 0 rgba(197,155,39,.5)}
+#diceBox .diceBtns{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:6px}
+#rollBtn{font-size:clamp(1.15rem,3.4vw,1.45rem);padding:16px 34px;border-radius:14px;min-width:min(340px,78vw)}
+#diceCloseBtn{font-size:.85rem;padding:10px 14px;opacity:.92}
+#diceHint{font-size:.85rem;font-style:italic;margin:.2em 0 0}
 #timingBar{position:relative;height:22px;border:2px solid var(--gold2);border-radius:999px;background:linear-gradient(90deg,#b8a888 0 45%,#7fae6d 45% 80%,#c59b27 80% 100%);margin:16px 0;overflow:hidden}
 #timingNeedle{position:absolute;top:-2px;width:6px;height:26px;background:#7a2e22;border-radius:3px}
 #touch{position:absolute;inset:auto 0 0 0;z-index:18;display:none;justify-content:space-between;padding:10px 12px;pointer-events:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -78,6 +84,15 @@ body.fs #fsBtn{display:block}
  #objective{font-size:.86rem}
  #titleScreen .party{gap:6px;margin:5px auto}#titleScreen .party span{font-size:.7rem;padding:5px 7px;line-height:1.26}
  #muteBtn{top:6px;padding:6px 10px;font-size:.84rem}
+ #diceBox{padding:6px}
+ #diceBox .panel{padding:8px 18px 10px;max-height:calc(100dvh - 12px);overflow:hidden}
+ #diceBox h2{font-size:1.32rem;margin:.05em 0}
+ #diceBox p{font-size:.88rem;line-height:1.3;margin:.22em 0}
+ #diceBox .die{font-size:2.35rem}
+ #timingBar{margin:8px 0;height:20px}
+ #rollBtn{padding:12px 30px;font-size:1.18rem}
+ #diceCloseBtn{padding:9px 12px}
+ #diceResult{font-weight:700}
 }
 #blessing .panel{background:linear-gradient(180deg,#fff8e6,#f0dfae)}
 .bless-line{font-size:clamp(1.05rem,3vw,1.4rem);font-style:italic;margin:.45em 0}
@@ -127,7 +142,11 @@ body.fs #fsBtn{display:block}
     <div class="die" id="dieFace">⚄</div>
     <div id="timingBar"><div id="timingNeedle"></div></div>
     <p id="diceResult">The river holds its breath…</p>
-    <button id="rollBtn">🎲 Lock the Roll!</button>
+    <div class="diceBtns">
+      <button id="rollBtn">🎲 STOP THE NEEDLE</button>
+      <button id="diceCloseBtn" aria-label="Close this check and try again">✕ Close</button>
+    </div>
+    <p id="diceHint">Tap anywhere here, or press Space / E, to stop the needle.</p>
   </div>
 </div>
 <div id="dialogue" class="hidden">
@@ -144,7 +163,7 @@ body.fs #fsBtn{display:block}
     <p class="bless-line">May your lantern never go out.</p>
     <p class="bless-line">May your table always have one more chair than you think you need.</p>
     <p class="bless-line">And may you always, always find your way back to each other.</p>
-    <p class="signoff">Merry Christmas, my loves.<br>Love, Jackie</p>
+    <p class="signoff">Merry Christmas, my loves.<br>Love, Brent and Jackie</p>
     <button id="replayBtn">↺ Replay Quest</button>
   </div>
 </div>
@@ -286,23 +305,36 @@ function depositPie(){G.deposited=true;G.gateOpen=true;G.stars=Math.max(G.stars,
  dialogue(TEXT.orchard);updateHUD();}
 function openChest(){G.finished=true;G.stars=3;updateHUD();sfx.fanfare();
  dialogue(TEXT.hill,()=>{G.paused=true;$('blessing').classList.remove('hidden');spawnConfetti();});}
-let diceT=0,diceDir=1,diceRAF=null;
-function openDice(){G.diceOpen=true;G.paused=true;$('diceBox').classList.remove('hidden');$('diceResult').textContent='The river holds its breath…';sfx.dice();
+let diceT=0,diceDir=1,diceRAF=null,diceOpenedAt=0,diceSuccessTimer=null,diceSuccessPending=false;
+function openDice(){G.diceOpen=true;G.paused=true;diceOpenedAt=performance.now();diceSuccessPending=false;clearTimeout(diceSuccessTimer);$('diceBox').classList.remove('hidden');$('diceResult').textContent='The river holds its breath…';$('rollBtn').textContent='🎲 STOP THE NEEDLE';sfx.dice();
  diceT=0;diceDir=1;const faces=['⚀','⚁','⚂','⚃','⚄','⚅'];let n=0;
  const tick=()=>{if(!G.diceOpen)return;diceT+=diceDir*0.016;if(diceT>1){diceT=1;diceDir=-1;}if(diceT<0){diceT=0;diceDir=1;}
   $('timingNeedle').style.left='calc('+(diceT*100)+'% - 3px)';
   if(++n%4===0)$('dieFace').textContent=faces[Math.floor(Math.random()*6)];
   diceRAF=requestAnimationFrame(tick);};
  tick();}
-function stopRoll(){if(!G.diceOpen)return;G.diceOpen=false;cancelAnimationFrame(diceRAF);
+function finishRoll(){if(!diceSuccessPending)return;diceSuccessPending=false;clearTimeout(diceSuccessTimer);
+ $('diceBox').classList.add('hidden');G.paused=false;G.bridgeDown=true;G.stars=Math.max(G.stars,1);
+ G.checkpoint={x:1300,y:400};setObjective('The Orchard of Second Helpings: three warm pies for your pack, and one extra for the traveler\'s shrine before the gate unseals.');
+ dialogue(TEXT.bridge);updateHUD();}
+function closeDice(){if(diceSuccessPending){finishRoll();return;}
+ if(!G.diceOpen)return;G.diceOpen=false;cancelAnimationFrame(diceRAF);
+ $('diceBox').classList.add('hidden');G.paused=false;
+ flashPrompt('🎲 Check closed. Tap ABILITY (or press E) at the rune pillar to try again.');}
+function stopRoll(fromPointer){if(diceSuccessPending){finishRoll();return;}
+ if(!G.diceOpen)return;
+ if(fromPointer&&performance.now()-diceOpenedAt<350)return;
+ G.diceOpen=false;cancelAnimationFrame(diceRAF);
  const quality=1-Math.abs(diceT-0.72)/0.72;
  const roll=12+Math.round(clamp(quality,0,1)*8);
  $('dieFace').textContent='🎲';$('diceResult').textContent='Natural Success! Rolled '+roll+' + 5 Wisdom = '+(roll+5)+'. The river answers back…';
- sfx.bridge();
- setTimeout(()=>{$('diceBox').classList.add('hidden');G.paused=false;G.bridgeDown=true;G.stars=Math.max(G.stars,1);
-  G.checkpoint={x:1300,y:400};setObjective('The Orchard of Second Helpings: three warm pies for your pack, and one extra for the traveler\'s shrine before the gate unseals.');
-  dialogue(TEXT.bridge);updateHUD();},1100);}
-$('rollBtn').addEventListener('click',stopRoll);
+ $('rollBtn').textContent='✓ Continue';
+ sfx.bridge();diceSuccessPending=true;
+ diceSuccessTimer=setTimeout(finishRoll,1000);}
+$('rollBtn').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();stopRoll(true);});
+$('diceCloseBtn').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();closeDice();});
+$('diceCloseBtn').addEventListener('click',e=>{e.stopPropagation();});
+$('diceBox').addEventListener('pointerdown',e=>{if(e.target.closest('#diceCloseBtn'))return;e.preventDefault();stopRoll(true);});
 let confetti=[];
 function spawnConfetti(){for(let i=0;i<130;i++)confetti.push({x:G.x-200+Math.random()*400,y:G.y-260-Math.random()*160,vx:(Math.random()-.5)*60,vy:40+Math.random()*90,r:Math.random()*6.28,c:['#c59b27','#f2d98c','#7fae6d','#e8e3d5'][i%4]});}
 addEventListener('keydown',e=>{
@@ -311,12 +343,13 @@ addEventListener('keydown',e=>{
  if(!G.started)return;
  if(e.code==='Digit1')switchLeader(0);else if(e.code==='Digit2')switchLeader(1);else if(e.code==='Digit3')switchLeader(2);
  else if(e.code==='Tab')switchLeader(G.leader+1);
- else if(e.code==='KeyE'){if(G.diceOpen)stopRoll();else interact();}
- else if(e.code==='Enter'||e.code==='Space'){if(G.diceOpen)stopRoll();}
+ else if(e.code==='KeyE'){if(G.diceOpen||diceSuccessPending)stopRoll();else interact();}
+ else if(e.code==='Enter'||e.code==='Space'){if(G.diceOpen||diceSuccessPending)stopRoll();}
+ else if(e.code==='Escape'){if(G.diceOpen||diceSuccessPending)closeDice();}
 });
 addEventListener('keyup',e=>keys[e.code]=false);
 for(const ev of['contextmenu','selectstart','dragstart'])document.addEventListener(ev,e=>e.preventDefault());
-document.addEventListener('touchstart',e=>{if(e.target.closest('#stage')&&!e.target.closest('.panel'))e.preventDefault();},{passive:false});
+document.addEventListener('touchstart',e=>{if(e.target.closest('#stage')&&!e.target.closest('.panel')&&!e.target.closest('button'))e.preventDefault();},{passive:false});
 cv.addEventListener('pointerdown',e=>e.preventDefault());
 function bindTouch(id,down,up){const el=$(id);const on=e=>{e.preventDefault();audio();down();};const off=e=>{e.preventDefault();if(up)up();};
  el.addEventListener('pointerdown',on);el.addEventListener('pointerup',off);el.addEventListener('pointerleave',off);el.addEventListener('pointercancel',off);}
@@ -324,7 +357,7 @@ bindTouch('tLeft',()=>keys.ArrowLeft=true,()=>keys.ArrowLeft=false);
 bindTouch('tRight',()=>keys.ArrowRight=true,()=>keys.ArrowRight=false);
 bindTouch('tJump',()=>keys.Space=true,()=>keys.Space=false);
 bindTouch('tSwitch',()=>switchLeader(G.leader+1));
-bindTouch('tAbility',()=>{if(G.diceOpen)stopRoll();else interact();});
+bindTouch('tAbility',()=>{if(G.diceOpen||diceSuccessPending)stopRoll(true);else interact();});
 $('startBtn').addEventListener('click',startGame);
 $('replayBtn').addEventListener('click',()=>{$('blessing').classList.add('hidden');reset();startGame();});
 function isFullscreen(){return !!(document.fullscreenElement||document.webkitFullscreenElement);}
@@ -340,7 +373,16 @@ function onFullscreenChange(){document.body.classList.toggle('fs',isFullscreen()
  setTimeout(resizeView,50);setTimeout(resizeView,320);}
 document.addEventListener('fullscreenchange',onFullscreenChange);
 document.addEventListener('webkitfullscreenchange',onFullscreenChange);
-$('fsBtn').addEventListener('click',async()=>{try{if(document.exitFullscreen)await document.exitFullscreen();else if(document.webkitExitFullscreen)document.webkitExitFullscreen();}catch(e){}});
+let fsExitBusy=false;
+async function exitFullscreenGame(){if(fsExitBusy)return;fsExitBusy=true;
+ try{if(document.exitFullscreen)await document.exitFullscreen();
+  else if(document.webkitExitFullscreen)document.webkitExitFullscreen();
+  else if(document.mozCancelFullScreen)document.mozCancelFullScreen();}
+ catch(e){try{if(document.webkitExitFullscreen)document.webkitExitFullscreen();}catch(e2){}}
+ fsExitBusy=false;onFullscreenChange();setTimeout(resizeView,60);
+ if(isFullscreen())flashPrompt('Fullscreen is holding on. Swipe down, or press Esc, to leave it. The quest keeps going either way.');}
+$('fsBtn').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();exitFullscreenGame();});
+$('fsBtn').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();});
 async function startGame(){const fsP=enterFullscreen();
  const wait=ms=>new Promise(r=>setTimeout(r,ms));
  await Promise.race([unlockAudio(),wait(600)]);
@@ -557,7 +599,7 @@ let last=performance.now();
 function frame(now){const dt=Math.min(0.033,(now-last)/1000);last=now;update(dt);draw();requestAnimationFrame(frame);}
 resizeView();reset();resizeView();draw();requestAnimationFrame(frame);
 window.__quest={G,view:()=>({...VIEW}),resizeView,enterFullscreen,isFullscreen,world:()=>world,start:startGame,switchLeader,interact,openDice,stopRoll,reset,draw,
- audioState:()=>AC?AC.state:'none',unlockAudio,
+ audioState:()=>AC?AC.state:'none',unlockAudio,closeDice,exitFullscreenGame,diceState:()=>({open:G.diceOpen,pending:diceSuccessPending}),
  teleport:(x,y)=>{G.x=x;G.y=y;G.vx=0;G.vy=0;},
  step:(n,dt)=>{for(let i=0;i<n;i++)update(dt||1/60);},
  keys,dialogueNext:()=>$('dlgBtn').click()};
