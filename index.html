@@ -24,6 +24,7 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--gold2)}
 #titleImg{width:100%;max-height:34svh;object-fit:cover;border:5px double var(--gold);border-radius:10px;display:block}
 .controls{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;text-align:left;font-size:clamp(.85rem,2.2vw,1rem);margin:12px auto;max-width:620px}
 .controls b{color:#35543c}
+.party{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px auto;max-width:700px;text-align:left}.party span{background:rgba(53,84,60,.08);border:1px solid rgba(197,155,39,.65);border-radius:10px;padding:7px 9px;font-size:clamp(.78rem,2vw,.92rem);line-height:1.35}.party b{color:#35543c}
 #hud{position:absolute;top:0;left:0;right:0;z-index:10;display:flex;flex-wrap:wrap;gap:5px;align-items:center;padding:8px 140px 8px 10px;background:linear-gradient(180deg,rgba(16,26,18,.88),rgba(16,26,18,0));pointer-events:none;font-size:clamp(.78rem,2vw,.98rem)}
 .chip{background:rgba(26,38,29,.9);border:1px solid var(--gold);border-radius:999px;padding:3px 10px;white-space:nowrap}
 .chip b{color:#f2d98c}
@@ -47,17 +48,18 @@ body.fs #fsBtn{display:block}
 .tbtn{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;width:62px;height:62px;border-radius:50%;padding:0;font-size:1.25rem;background:rgba(247,231,189,.88)}
 .tbtn small{display:block;font-size:.58rem;letter-spacing:.03em}
 @media (pointer:coarse){body.playing #touch{display:flex}#dialogue{bottom:92px}}
-.rotateTip{display:none;font-size:.92rem;font-weight:700;color:#35543c;background:rgba(197,155,39,.22);border:1.5px solid var(--gold);border-radius:10px;padding:7px 10px;margin:8px auto 2px;max-width:430px}
+.rotateTip{display:block;font-size:.92rem;font-weight:700;color:#35543c;background:rgba(197,155,39,.22);border:1.5px solid var(--gold);border-radius:10px;padding:7px 10px;margin:8px auto 2px;max-width:430px}
 /* Portrait phones: compact title card, everything incl. Start on screen */
 @media (orientation:portrait) and (max-width:640px){
  #titleScreen{align-items:center;padding:8px}
  #titleScreen .panel{padding:10px 14px 12px;max-height:calc(100dvh - 16px)}
- #titleImg{height:19dvh;max-height:165px}
+ #titleImg{height:15dvh;max-height:132px}
  #titleScreen h1{font-size:1.55rem;margin:.12em 0}
  #titleScreen p{font-size:.86rem;line-height:1.38;margin:.3em 0}
  #titleScreen .controls{grid-template-columns:1fr 1fr;font-size:.72rem;gap:3px 10px;margin:8px auto}
  #startBtn{padding:11px 26px;font-size:1.05rem;margin-top:4px}
  .rotateTip{display:block}
+ #titleScreen .party{gap:5px;margin:6px auto}#titleScreen .party span{font-size:.68rem;padding:5px 6px;line-height:1.28}
  #hud{padding-right:136px;font-size:.8rem}
  .tbtn{width:58px;height:58px}
  #prompt{bottom:104px}
@@ -66,7 +68,7 @@ body.fs #fsBtn{display:block}
 @media (orientation:landscape) and (max-height:500px){
  #titleScreen{padding:6px}
  #titleScreen .panel{padding:8px 16px 10px;max-height:calc(100dvh - 12px)}
- #titleImg{height:20dvh;max-height:84px;width:min(600px,100%);margin:0 auto;object-position:center 26%}
+ #titleImg{height:14dvh;max-height:58px;width:min(600px,100%);margin:0 auto;object-position:center 26%}
  #titleScreen h1{font-size:1.4rem;margin:.1em 0}
  #titleScreen p{font-size:.82rem;line-height:1.32;margin:.25em 0}
  #titleScreen .controls{font-size:.74rem;gap:2px 14px;margin:6px auto}
@@ -74,6 +76,7 @@ body.fs #fsBtn{display:block}
  .tbtn{width:54px;height:54px}
  #hud{font-size:.82rem;padding:6px 138px 6px 8px}
  #objective{font-size:.86rem}
+ #titleScreen .party{gap:6px;margin:5px auto}#titleScreen .party span{font-size:.7rem;padding:5px 7px;line-height:1.26}
  #muteBtn{top:6px;padding:6px 10px;font-size:.84rem}
 }
 #blessing .panel{background:linear-gradient(180deg,#fff8e6,#f0dfae)}
@@ -88,8 +91,8 @@ body.fs #fsBtn{display:block}
   <span class="chip">⭐ Stars <b id="hudStars">0/3</b></span>
   <span class="chip">🥧 Pies <b id="hudPies">0/4</b></span>
   <span class="chip">Leader <b id="hudLeader">Nick</b></span>
-  <span class="chip" id="hudAbility">E: Pathfinder Sight</span>
-  <span id="objective">Walk right, toward the Bridge of Echoes.</span>
+  <span class="chip" id="hudAbility">Ability: Pathfinder</span>
+  <span id="objective">The road east leads to the Bridge of Echoes. Party, roll together.</span>
 </div>
 <button id="muteBtn" aria-label="Sound on. Tap to mute">🔊 Sound: On</button>
 <button id="fsBtn" aria-label="Exit fullscreen">⛶ Exit</button>
@@ -98,29 +101,33 @@ body.fs #fsBtn{display:block}
   <div class="panel">
     <img id="titleImg" src="header.jpg" alt="A cottage door at dawn, the start of the quest">
     <h1>A Quest for Three</h1>
-    <p>Every great adventure begins at a cottage door, with the people you love best beside you.</p>
-    <p>This one was made for three of my favorite adventurers in all the world. Nick, Kelcey, and Kyrian: your quest is inside. Walk it together.</p>
+    <p>Every great campaign begins at a cottage door, with the party you love best beside you.</p>
+    <p>Nick, Kelcey, and Kyrian: a three-part quest awaits beyond the threshold. Roll together, watch each other's backs, and follow the road home.</p>
     <div class="controls">
       <span><b>Move</b> Arrow keys or A / D</span>
       <span><b>Jump</b> Space, W, or Up</span>
       <span><b>Switch leader</b> 1 Nick · 2 Kelcey · 3 Kyrian, or Tab</span>
-      <span><b>Ability / interact</b> E</span>
+      <span><b>Ability</b> Tap ABILITY, or press E</span>
       <span><b>On a phone</b> on-screen buttons</span>
-      <span><b>Good to know</b> nothing here can be failed</span>
+      <span><b>Party rule</b> watch each other's backs</span>
     </div>
-    <p><b>Nick</b> reveals hidden paths. <b>Kelcey</b> lights the dark and calms spirits. <b>Kyrian</b> runs faster, jumps higher, and vaults with his staff.</p>
-    <p class="rotateTip">📱 Start Quest opens fullscreen, like a movie.<br>Turn your phone sideways for best play. Portrait works too.</p>
+    <div class="party">
+      <span><b>Nick, the Pathfinder:</b> Reads the wilds like an old map, reveals hidden ledges and secret routes.</span>
+      <span><b>Kelcey, the Lanternbearer:</b> Wards off the dark, calms restless spirits, and always keeps party rations stocked.</span>
+      <span><b>Kyrian, the Staff-Vaulter:</b> Quick on his feet, fearless on high branches, and sharper than any blade.</span>
+    </div>
+    <p class="rotateTip">📱 Best played in landscape on mobile. Start opens fullscreen. Nothing here can be failed.</p>
     <button id="startBtn">⚔️ Start Quest</button>
   </div>
 </div>
 <div id="diceBox" class="overlay hidden">
   <div class="panel">
-    <h2>🎲 Wisdom / Perception Check</h2>
-    <p>The rune pillar hums. Stop the needle in the green or gold to roll well.<br>Nick's Wisdom modifier: <b>+5</b> · Difficulty: <b>12</b></p>
+    <h2>🎲 Wisdom (Perception) Check · DC 12</h2>
+    <p>Ancient runes hum along the stone arch. Quiet your footsteps, listen to the current, and stop the needle in the green or gold.<br>Nick's Wisdom modifier: <b>+5</b> · Difficulty: <b>12</b></p>
     <div class="die" id="dieFace">⚄</div>
     <div id="timingBar"><div id="timingNeedle"></div></div>
-    <p id="diceResult">Listening to the river…</p>
-    <button id="rollBtn">Stop the Roll!</button>
+    <p id="diceResult">The river holds its breath…</p>
+    <button id="rollBtn">🎲 Lock the Roll!</button>
   </div>
 </div>
 <div id="dialogue" class="hidden">
@@ -174,9 +181,9 @@ const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const lerp=(a,b,t)=>a+(b-a)*t;
 const TEXT={
- bridge:{name:'Stop One: The Bridge of Echoes',body:'A troll-free bridge, but it only opens for travelers who stop and listen first. The party stood quiet, heard the river, heard each other, and the bridge let them pass. It usually does, for listeners.'},
- orchard:{name:'Stop Two: The Orchard of Second Helpings',body:"The trees here grow pies. The rule of the orchard is simple: take what you need, and take one more for somebody else. The party left with full hands and fuller hearts, which is the orchard's favorite kind of math."},
- hill:{name:'Stop Three: The Hill of the Long View',body:'From the top, they could see the whole road behind them and their own cottage door, small and warm in the distance. That is when they understood what the quest was for. The treasure was the day, and they had been carrying it together the whole time.'}
+ bridge:{name:'Stop One: The Bridge of Echoes',body:'Natural Success! The river answers back, and the heavy oak drawbridge lowers with a thunderous groan. The party stood quiet, heard the river and each other, and the bridge let the listeners pass.'},
+ orchard:{name:'Stop Two: The Orchard of Second Helpings',body:"Full Packs, Full Hearts. The shrine lantern flares gold, unlocking the trail to the summit. Take what you need and one more for somebody else: that is the orchard's favorite kind of math."},
+ hill:{name:'Stop Three: The Hill of the Long View',body:'Below lies the road you walked and your own cottage light glowing in the dusk. The treasure was the day itself, and you carried it together the whole way.'}
 };
 let AC=null,muted=false,lanternOsc=null;
 function audio(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(AC&&AC.state==='suspended'){const p=AC.resume();if(p&&p.catch)p.catch(()=>{});}return AC;}
@@ -203,9 +210,9 @@ $('muteBtn').addEventListener('click',async()=>{muted=!muted;
  $('muteBtn').setAttribute('aria-label',muted?'Sound off. Tap to turn sound on':'Sound on. Tap to mute');
  if(muted)lanternHum(false);else{await unlockAudio();sfx.chime();if(G.lantern)lanternHum(true);}});
 const HEROES=[
- {name:'Nick',title:'the Mapkeeper',color:'#2b4fae',cloak:'#1e3578',skin:'#eec39a',hair:'#1c1a20',speed:265,jump:800,ability:'E: Pathfinder Sight'},
- {name:'Kelcey',title:'the Lanternbearer',color:'#c9852b',cloak:'#2e4a5e',skin:'#f4cfa8',hair:'#2a2019',speed:255,jump:800,ability:'E: Radiant Lantern'},
- {name:'Kyrian',title:'the Young Adventurer',color:'#26222a',cloak:'#3a3442',skin:'#f0c8a2',hair:'#3a2c22',speed:330,jump:950,ability:'E: Quarterstaff Vault'}
+ {name:'Nick',title:'the Pathfinder',color:'#2b4fae',cloak:'#1e3578',skin:'#eec39a',hair:'#1c1a20',speed:265,jump:800,ability:'Ability: Pathfinder Sight'},
+ {name:'Kelcey',title:'the Lanternbearer',color:'#c9852b',cloak:'#2e4a5e',skin:'#f4cfa8',hair:'#2a2019',speed:255,jump:800,ability:'Ability: Radiant Lantern'},
+ {name:'Kyrian',title:'the Staff-Vaulter',color:'#26222a',cloak:'#3a3442',skin:'#f0c8a2',hair:'#3a2c22',speed:330,jump:950,ability:'Ability: Quarterstaff Vault'}
 ];
 function buildWorld(){return{
  platforms:[
@@ -236,7 +243,7 @@ function reset(){
   x:175,y:400,vx:0,vy:0,face:1,grounded:false,walkPh:0,cam:0,time:0,
   stars:0,pies:0,extraPie:false,deposited:false,bridgeDown:false,bridgeAnim:0,
   gateOpen:false,pathfinder:false,lantern:false,snackCd:0,checkpoint:{x:175,y:400},
-  trail:[],objective:'Walk right, toward the Bridge of Echoes.',dlgQueue:[],dlgCb:null,
+  trail:[],objective:'The road east leads to the Bridge of Echoes. Party, roll together.',dlgQueue:[],dlgCb:null,
   diceOpen:false,finished:false,stepT:0,spiritMsgT:0});
  for(let i=0;i<90;i++)G.trail.push({x:175-i*1.6,y:470,f:1});
  updateHUD();
@@ -256,7 +263,7 @@ function dialogue(entry,cb){G.dlgQueue.push({entry,cb});if(G.dlgQueue.length===1
 function showDlg(){const d=G.dlgQueue[0];if(!d){$('dialogue').classList.add('hidden');G.paused=false;return;}
  G.paused=true;$('dlgName').textContent=d.entry.name;$('dlgText').textContent=d.entry.body;$('dialogue').classList.remove('hidden');}
 $('dlgBtn').addEventListener('click',()=>{const d=G.dlgQueue.shift();$('dialogue').classList.add('hidden');G.paused=false;if(d&&d.cb)d.cb();if(G.dlgQueue.length)showDlg();sfx.chime();});
-function switchLeader(i){if(i===G.leader)return;G.leader=((i%3)+3)%3;sfx.chime();updateHUD();flashPrompt(hero().name+', '+hero().title+' leads now. '+hero().ability);}
+function switchLeader(i){if(i===G.leader)return;G.leader=((i%3)+3)%3;sfx.chime();updateHUD();flashPrompt('⚔️ '+hero().name+', '+hero().title+', takes point. '+hero().ability);}
 let promptTimer=null;
 function flashPrompt(t,ms){const p=$('prompt');p.textContent=t;p.dataset.flash='1';p.classList.remove('hidden');clearTimeout(promptTimer);promptTimer=setTimeout(()=>{p.dataset.flash='';p.classList.add('hidden');},ms||2600);}
 function near(x,r){return Math.abs(G.x-x)<(r||70);}
@@ -265,22 +272,22 @@ function interact(){
  if(!G.bridgeDown&&near(845,85)){openDice();return;}
  if(G.pies>=3&&G.extraPie&&!G.deposited&&near(2595,85)){depositPie();return;}
  if(G.gateOpen&&near(3985,95)){openChest();return;}
- if(G.leader===0){G.pathfinder=!G.pathfinder;sfx.chime();flashPrompt(G.pathfinder?'🗺️ Pathfinder Sight: hidden paths glow gold.':'Pathfinder Sight rests.');}
- else if(G.leader===1){G.lantern=!G.lantern;lanternHum(G.lantern);sfx.chime();flashPrompt(G.lantern?'🏮 Radiant Lantern raised. Spirits calm in its light.':'Lantern lowered.');
+ if(G.leader===0){G.pathfinder=!G.pathfinder;sfx.chime();flashPrompt(G.pathfinder?'🗺️ Pathfinder Sight: secret routes flare gold.':'The wilds keep their secrets, for now.');}
+ else if(G.leader===1){G.lantern=!G.lantern;lanternHum(G.lantern);sfx.chime();flashPrompt(G.lantern?'🏮 Radiant Lantern raised. Restless spirits settle, rations ready.':'Lantern lowered. Shadows creep closer.');
    if(G.lantern&&G.snackCd<=0){world.snacks.push({x:G.x+46*G.face,y:G.y-14,taken:false});G.snackCd=14;}}
  else{
-   if(G.grounded){G.vy=-1080;G.vx=430*G.face;G.grounded=false;sfx.vault();flashPrompt('🦯 Quarterstaff Vault!');}
-   else flashPrompt('Kyrian vaults from the ground. Land first!');
+   if(G.grounded){G.vy=-1080;G.vx=430*G.face;G.grounded=false;sfx.vault();flashPrompt('🦯 Staff-Vault! Kyrian takes the high road!');}
+   else flashPrompt('Even Kyrian needs solid ground. Land, then vault!');
  }
  updateHUD();
 }
 function depositPie(){G.deposited=true;G.gateOpen=true;G.stars=Math.max(G.stars,2);sfx.fanfare();
- setObjective('The orchard gate is open. Climb the Hill of the Long View.');
+ setObjective('The Hill of the Long View: below lies the road you walked and your cottage light in the dusk. Open the chest to claim your reward.');
  dialogue(TEXT.orchard);updateHUD();}
 function openChest(){G.finished=true;G.stars=3;updateHUD();sfx.fanfare();
  dialogue(TEXT.hill,()=>{G.paused=true;$('blessing').classList.remove('hidden');spawnConfetti();});}
 let diceT=0,diceDir=1,diceRAF=null;
-function openDice(){G.diceOpen=true;G.paused=true;$('diceBox').classList.remove('hidden');$('diceResult').textContent='Listening to the river…';sfx.dice();
+function openDice(){G.diceOpen=true;G.paused=true;$('diceBox').classList.remove('hidden');$('diceResult').textContent='The river holds its breath…';sfx.dice();
  diceT=0;diceDir=1;const faces=['⚀','⚁','⚂','⚃','⚄','⚅'];let n=0;
  const tick=()=>{if(!G.diceOpen)return;diceT+=diceDir*0.016;if(diceT>1){diceT=1;diceDir=-1;}if(diceT<0){diceT=0;diceDir=1;}
   $('timingNeedle').style.left='calc('+(diceT*100)+'% - 3px)';
@@ -290,10 +297,10 @@ function openDice(){G.diceOpen=true;G.paused=true;$('diceBox').classList.remove(
 function stopRoll(){if(!G.diceOpen)return;G.diceOpen=false;cancelAnimationFrame(diceRAF);
  const quality=1-Math.abs(diceT-0.72)/0.72;
  const roll=12+Math.round(clamp(quality,0,1)*8);
- $('dieFace').textContent='🎲';$('diceResult').textContent='Rolled '+roll+' + 5 Wisdom = '+(roll+5)+'. Success! The bridge lowers…';
+ $('dieFace').textContent='🎲';$('diceResult').textContent='Natural Success! Rolled '+roll+' + 5 Wisdom = '+(roll+5)+'. The river answers back…';
  sfx.bridge();
  setTimeout(()=>{$('diceBox').classList.add('hidden');G.paused=false;G.bridgeDown=true;G.stars=Math.max(G.stars,1);
-  G.checkpoint={x:1300,y:400};setObjective('Cross the bridge. In the orchard, gather 3 pies for the party and 1 extra for someone else.');
+  G.checkpoint={x:1300,y:400};setObjective('The Orchard of Second Helpings: three warm pies for your pack, and one extra for the traveler\'s shrine before the gate unseals.');
   dialogue(TEXT.bridge);updateHUD();},1100);}
 $('rollBtn').addEventListener('click',stopRoll);
 let confetti=[];
@@ -347,7 +354,7 @@ function update(dt){
   const calm=G.lantern&&d<230;s.calm=calm;
   if(!calm)s.x=s.home+Math.sin(s.ph)*46;else s.x+=(s.home-s.x)*dt*2;
   if(G.started&&!G.paused&&d<44&&!calm){G.vx=(G.x<s.x?-1:1)*300;G.vy=-260;sfx.spirit();
-   if(G.time>G.spiritMsgT){flashPrompt('👻 A forest spirit bumps you back. Kelcey\'s lantern calms them: press 2, then E.');G.spiritMsgT=G.time+5;}}}
+   if(G.time>G.spiritMsgT){flashPrompt('👻 A restless spirit shoves the party back! Switch to Kelcey, then tap ABILITY (or press 2, then E).');G.spiritMsgT=G.time+5;}}}
  if(!G.started||G.paused)return;
  const h=hero();
  const left=keys.ArrowLeft||keys.KeyA,right=keys.ArrowRight||keys.KeyD;
@@ -358,7 +365,7 @@ function update(dt){
  G.vy+=GRAV*dt;G.vy=Math.min(G.vy,1100);
  const prevFeet=G.y;G.x+=G.vx*dt;G.y+=G.vy*dt;
  G.x=clamp(G.x,30,4160);
- if(!G.gateOpen&&G.x>2648&&G.x<2720&&G.y>300){G.x=2648;if(G.time>G.spiritMsgT){flashPrompt('🌿 The orchard gate is shut. 3 pies for the party, 1 extra for the shrine basket.');G.spiritMsgT=G.time+5;}}
+ if(!G.gateOpen&&G.x>2648&&G.x<2720&&G.y>300){G.x=2648;if(G.time>G.spiritMsgT){flashPrompt('🌿 The gate stays sealed. Three pies for the pack, one extra for the shrine.');G.spiritMsgT=G.time+5;}}
  G.grounded=false;
  for(const p of world.platforms){if(!solid(p))continue;
   if(G.x>p.x-14&&G.x<p.x+p.w+14&&G.vy>=0&&prevFeet<=p.y+10&&G.y>=p.y){G.y=p.y;G.vy=0;G.grounded=true;}}
@@ -366,18 +373,18 @@ function update(dt){
  if(G.grounded&&G.y>=460&&G.x<880)G.checkpoint={x:Math.max(120,G.x-40),y:400};
  if(G.grounded&&G.x>1280&&G.x<2600)G.checkpoint={x:G.x,y:400};
  if(G.grounded&&G.x>=2700)G.checkpoint={x:G.x,y:G.y-70};
- if(G.y>640){G.x=G.checkpoint.x;G.y=G.checkpoint.y;G.vx=0;G.vy=0;flashPrompt('The path catches you. No harm done, try again.');}
+ if(G.y>640){G.x=G.checkpoint.x;G.y=G.checkpoint.y;G.vx=0;G.vy=0;flashPrompt('The road catches you. Shake it off, party, and roll on.');}
  G.trail.unshift({x:G.x,y:G.y,f:G.face});if(G.trail.length>140)G.trail.pop();
  for(const pie of world.pies){if(!pie.taken&&Math.hypot(G.x-pie.x,(G.y-34)-pie.y)<52){pie.taken=true;sfx.pie();
-   if(pie.extra){G.extraPie=true;flashPrompt('🥧 The extra pie, for somebody else. Take it to the shrine basket by the gate.');}
-   else{G.pies++;flashPrompt('🥧 Pie for the party! '+G.pies+' of 3.');}
-   if(G.pies>=3&&G.extraPie&&!G.deposited)setObjective('All 4 pies gathered. Press E at the shrine basket by the orchard gate.');
+   if(pie.extra){G.extraPie=true;flashPrompt('🥧 The extra pie, warm and promised. To the traveler\'s shrine by the gate!');}
+   else{G.pies++;flashPrompt('🥧 Pie secured for the pack! '+G.pies+' of 3.');}
+   if(G.pies>=3&&G.extraPie&&!G.deposited)setObjective('Full packs, full hearts in reach: tap ABILITY (or press E) at the traveler\'s shrine to unseal the gate.');
    updateHUD();}}
- for(const sn of world.snacks){if(!sn.taken&&Math.hypot(G.x-sn.x,(G.y-30)-sn.y)<46){sn.taken=true;sfx.pie();flashPrompt('🧁 A warm snack. Party morale restored.');}}
+ for(const sn of world.snacks){if(!sn.taken&&Math.hypot(G.x-sn.x,(G.y-30)-sn.y)<46){sn.taken=true;sfx.pie();flashPrompt('🧁 Party rations! Morale restored, spirits lifted.');}}
  let pr='';
- if(!G.bridgeDown&&near(845,85))pr='Press E: Wisdom / Perception check at the rune pillar 🎲';
- else if(G.pies>=3&&G.extraPie&&!G.deposited&&near(2595,85))pr='Press E: place the extra pie in the shrine basket 🧺';
- else if(G.gateOpen&&!G.finished&&near(3985,95))pr='Press E: open the final treasure 🧰';
+ if(!G.bridgeDown&&near(845,85))pr='🎲 Tap ABILITY (or press E): Wisdom (Perception) check, DC 12';
+ else if(G.pies>=3&&G.extraPie&&!G.deposited&&near(2595,85))pr='🧺 Tap ABILITY (or press E): leave the extra pie at the shrine';
+ else if(G.gateOpen&&!G.finished&&near(3985,95))pr='🧰 Tap ABILITY (or press E): open the chest, claim your reward';
  const pe=$('prompt');
  if(pr){pe.textContent=pr;pe.classList.remove('hidden');}
  else if(pe.dataset.flash!=='1')pe.classList.add('hidden');
