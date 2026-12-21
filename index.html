@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A Quest for Three: a six-chapter Christmas adventure for Nick, Kelcey, and Kyrian, from Brent and Jackie.">
+<meta name="theme-color" content="#1a261d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%AD%90%3C/text%3E%3C/svg%3E">
+<link rel="preload" as="image" href="header.jpg">
 <title>A Quest for Three: Nick, Kelcey, and Kyrian</title>
 <style>
 :root{--forest:#1a261d;--parchment:#f4ebd9;--gold:#c59b27;--gold2:#8a6a14;--ink:#2e2415}
@@ -16,6 +20,9 @@ h1{font-size:clamp(1.7rem,5.5vw,3.2rem)}h2{font-size:clamp(1.25rem,3.6vw,2rem)}
 p{font-size:clamp(.95rem,2.4vw,1.12rem);line-height:1.5;margin:.5em 0}
 button{touch-action:none;font-family:inherit;font-weight:700;cursor:pointer;border:2px solid var(--gold2);border-radius:10px;padding:11px 20px;background:linear-gradient(180deg,#f7e7bd,#dfc06f);color:#3d2c07;box-shadow:0 3px 0 var(--gold2);font-size:1rem}
 button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--gold2)}
+button:focus-visible{outline:3px solid #35543c;outline-offset:2px}
+.panel,.titleCard{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+@media(prefers-reduced-motion:reduce){#tAbility.glow{animation:none}button:active{transform:none}}
 #titleScreen{padding:0;align-items:flex-end;background:url('header.jpg') center 42%/cover no-repeat}
 #titleScreen::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(10,18,12,0) 42%,rgba(10,18,12,.55) 100%),linear-gradient(180deg,rgba(10,18,12,.18),rgba(10,18,12,0) 34%,rgba(10,18,12,.62) 100%)}
 .titleCard{position:relative;z-index:1;width:min(700px,94vw);margin:0 auto clamp(14px,4dvh,38px);text-align:center;color:var(--ink);background:linear-gradient(180deg,rgba(247,239,219,.9),rgba(236,217,174,.86));border:3px double var(--gold);border-radius:16px;box-shadow:0 18px 60px rgba(0,0,0,.55);padding:clamp(12px,2.6dvh,24px) clamp(16px,4vw,34px);backdrop-filter:blur(5px)}
@@ -58,13 +65,13 @@ body:has(#titleScreen:not(.hidden)) #muteBtn,body:has(#titleScreen:not(.hidden))
 body:has(#journalBox:not(.hidden)) #portraitFs,body:has(#blessing:not(.hidden)) #portraitFs,body:has(#infoBox:not(.hidden)) #portraitFs,body:has(#miniBox:not(.hidden)) #portraitFs{display:none!important}
 #portraitFs{display:none;position:absolute;left:50%;transform:translateX(-50%);top:104px;background:rgba(247,231,189,.78);backdrop-filter:blur(4px);z-index:39;width:min(92%,430px);padding:12px 16px;font-size:1rem;border-width:3px} @media(orientation:portrait){body.playing:not(.fs) #portraitFs{display:block}}
 </style></head><body><div id="stage">
-<canvas id="game" width="960" height="540" aria-label="A Quest for Three, a playable side-scrolling adventure"></canvas>
+<canvas id="game" width="960" height="540" role="img" aria-label="A Quest for Three, a playable side-scrolling adventure"></canvas>
 <div id="hud" class="hidden">
 <span class="chip">📖 <b id="hudChapter">Chapter 1/6</b></span><span class="chip">⭐ <b id="hudStars">0/6</b> · ✨ <b id="hudSparks">0/18</b> · 🎀 <b id="hudRibbons">0/12</b></span>
 <span class="chip"><b id="hudLeader">Nick · ✦ Pathfinder</b></span>
-<span id="objective">Chapter 1: Cottage Village Errands.</span></div>
+<span id="objective" aria-live="polite">Chapter 1: Cottage Village Errands.</span></div>
 <button id="muteBtn" aria-label="Sound on or off" title="Sound">🔊</button><button id="journalBtn" aria-label="Party Journal" title="Journal">📜</button><button id="fsBtn" aria-label="Fullscreen" title="Fullscreen">⛶</button><button id="portraitFs">📱 Portrait view: tap for fullscreen sideways play</button>
-<div id="prompt" class="hidden"></div>
+<div id="prompt" class="hidden" aria-live="polite"></div>
 <div id="titleScreen" class="overlay"><div class="titleCard">
 <h1>A Quest for Three</h1>
 <p class="titleIntro">Every great campaign begins at a cottage door, with the party you love best beside you.<br>Nick, Kelcey, and Kyrian: a six-chapter quest awaits beyond the threshold. Roll together, watch each other's backs, and follow the road home.</p>
@@ -72,7 +79,7 @@ body:has(#journalBox:not(.hidden)) #portraitFs,body:has(#blessing:not(.hidden)) 
 <div class="titleLinks"><button id="howBtn">How to Play</button><button id="partyBtn">Meet the Party</button></div>
 <div class="titleUtility" aria-label="Sound and fullscreen"><button id="titleMuteBtn">🔊 Sound: On</button><button id="titleFsBtn">⛶ Fullscreen</button></div>
 </div></div>
-<div id="infoBox" class="overlay hidden"><div class="panel"><button id="infoClose" aria-label="Close">✕</button>
+<div id="infoBox" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Game information"><div class="panel"><button id="infoClose" aria-label="Close">✕</button>
 <section id="howSection"><h2>How to Play</h2>
 <div class="controls"><span><b>Move</b> Arrow keys or A / D</span><span><b>Jump</b> Space, W, or Up</span>
 <span><b>Switch leader</b> 1 Nick · 2 Kelcey · 3 Kyrian, or Tab</span><span><b>Ability / Talk</b> Tap ABILITY, or press E</span>
@@ -85,16 +92,16 @@ body:has(#journalBox:not(.hidden)) #portraitFs,body:has(#blessing:not(.hidden)) 
 <span><b>Kelcey, the Lanternbearer:</b> Wards off the dark, calms restless spirits, and always keeps party rations stocked.</span>
 <span><b>Kyrian, the Staff-Vaulter:</b> Quick on his feet, fearless on high branches, and sharper than any blade.</span></div></section>
 </div></div>
-<div id="miniBox" class="overlay hidden"><div class="panel">
+<div id="miniBox" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="miniTitle"><div class="panel">
 <h2 id="miniTitle">Skill Check</h2><p id="miniText"></p><div class="die" id="miniDie">🎲</div>
 <div id="timingBar"><div id="timingNeedle"></div></div><div class="seqBtns hidden" id="seqBtns"></div>
-<p id="miniResult"></p><div class="miniBtns"><button id="miniMain" class="bigBtn">🎲 STOP THE NEEDLE</button><button id="miniClose">✕ Close</button></div>
+<p id="miniResult" aria-live="polite"></p><div class="miniBtns"><button id="miniMain" class="bigBtn">🎲 STOP THE NEEDLE</button><button id="miniClose">✕ Close</button></div>
 <p style="font-size:.85rem;font-style:italic">Nice try means try again. Unlimited lives, and the sequence restarts.</p>
 </div></div>
-<div id="journalBox" class="overlay hidden"><div class="panel"><button id="journalCloseX" aria-label="Close Journal" title="Close Journal">✕</button><h2>📜 Party Journal</h2><div id="journalText"></div>
+<div id="journalBox" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Party Journal"><div class="panel"><button id="journalCloseX" aria-label="Close Journal" title="Close Journal">✕</button><h2>📜 Party Journal</h2><div id="journalText"></div>
 <div class="miniBtns"><button id="journalClose">Close Journal</button><button id="journalReset">Restart Quest</button></div></div></div>
-<div id="dialogue" class="hidden"><div class="panel"><div id="dlgName">The Quest</div><p id="dlgText"></p><div id="dlgChoices"></div></div></div>
-<div id="blessing" class="overlay hidden"><div class="panel">
+<div id="dialogue" class="hidden" role="dialog" aria-live="polite"><div class="panel"><div id="dlgName">The Quest</div><p id="dlgText"></p><div id="dlgChoices"></div></div></div>
+<div id="blessing" class="overlay hidden" role="dialog" aria-modal="true" aria-label="The Blessing at the End of the Road"><div class="panel">
 <h2>The Blessing at the End of the Road</h2>
 <p class="bless-line">May your road be soft under your feet.</p>
 <p class="bless-line">May your lantern never go out.</p>
@@ -102,22 +109,23 @@ body:has(#journalBox:not(.hidden)) #portraitFs,body:has(#blessing:not(.hidden)) 
 <p class="bless-line">And may you always, always find your way back to each other.</p>
 <p class="signoff">Merry Christmas, my loves.<br>Love, Brent and Jackie</p>
 <p id="keepsake"></p><button id="replayBtn">↺ Replay Quest</button></div></div>
-<div id="touch"><div class="tgroup"><button class="tbtn" id="tLeft">◀</button><button class="tbtn" id="tRight">▶</button></div>
-<div class="tgroup"><button class="tbtn" id="tSwitch">⇄<small>SWITCH</small></button><button class="tbtn" id="tAbility">✦<small>ABILITY</small></button><button class="tbtn" id="tJump">▲<small>JUMP</small></button></div></div>
+<div id="touch"><div class="tgroup"><button class="tbtn" id="tLeft" aria-label="Move left">◀</button><button class="tbtn" id="tRight" aria-label="Move right">▶</button></div>
+<div class="tgroup"><button class="tbtn" id="tSwitch" aria-label="Switch leader">⇄<small>SWITCH</small></button><button class="tbtn" id="tAbility" aria-label="Ability or talk">✦<small>ABILITY</small></button><button class="tbtn" id="tJump" aria-label="Jump">▲<small>JUMP</small></button></div></div>
 </div>
 <script>
 'use strict';
 const cv=document.getElementById('game'),ctx=cv.getContext('2d'),$=id=>document.getElementById(id);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
 let W=960;const H=540,GRAV=1800,WORLD_W=10400;
-let VIEW={w:960,h:540,yOff:0,scale:1,cssW:960,cssH:540};
+let VIEW={w:960,h:540,yOff:0};
 function resizeView(){const r=cv.getBoundingClientRect(),cssW=Math.max(280,r.width),cssH=Math.max(280,r.height),aspect=cssW/cssH;
  W=Math.round(clamp(H*aspect,400,1280));const hLogical=W/aspect,coarse=matchMedia('(pointer:coarse)').matches,reserve=coarse?64/(cssW/W):0;
- VIEW={w:W,h:hLogical,yOff:hLogical-H-reserve,scale:cssW/W,cssW,cssH};
+ VIEW={w:W,h:hLogical,yOff:hLogical-H-reserve};
  const dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(cssW*dpr);cv.height=Math.round(cssH*dpr);
  if(typeof G!=='undefined'&&G.x!==undefined)G.cam=clamp(G.x-W*.42,0,Math.max(0,WORLD_W-W));}
-addEventListener('resize',resizeView);addEventListener('orientationchange',()=>setTimeout(resizeView,60));
-if(window.visualViewport)visualViewport.addEventListener('resize',resizeView);
+let resizeQueued=false;function scheduleResize(){if(resizeQueued)return;resizeQueued=true;requestAnimationFrame(()=>{resizeQueued=false;resizeView();});}
+addEventListener('resize',scheduleResize);addEventListener('orientationchange',()=>setTimeout(scheduleResize,60));
+if(window.visualViewport)visualViewport.addEventListener('resize',scheduleResize);
 let AC=null,muted=false,lanternOsc=null;
 function audio(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(AC&&AC.state==='suspended'){const p=AC.resume();if(p&&p.catch)p.catch(()=>{});}return AC;}
 async function unlockAudio(){const ac=audio();if(!ac)return null;try{if(ac.state!=='running')await ac.resume();}catch(e){}
@@ -132,7 +140,7 @@ const sfx={jump:()=>tone(320,.18,'square',.05,640),step:()=>noiseBurst(.05,.025,
  vault:()=>tone(240,.3,'square',.06,720),spirit:()=>tone(520,.5,'sine',.06,380),
  fanfare:()=>{[523,659,784,1046].forEach((f,i)=>setTimeout(()=>tone(f,.5,'triangle',.14),i*170));}};
 function lanternHum(on){if(on&&!muted&&audio()&&!lanternOsc){lanternOsc=AC.createOscillator();const g=AC.createGain();lanternOsc.type='sine';lanternOsc.frequency.value=196;g.gain.value=.022;lanternOsc.connect(g).connect(AC.destination);lanternOsc.start();}else if(!on&&lanternOsc){try{lanternOsc.stop();}catch(e){}lanternOsc=null;}}
-function refreshMuteBtns(){$('muteBtn').textContent=muted?'🔇':'🔊';$('muteBtn').title=muted?'Sound off':'Sound on';const t=$('titleMuteBtn');if(t)t.textContent=muted?'🔇 Sound: Off':'🔊 Sound: On';}
+function refreshMuteBtns(){$('muteBtn').textContent=muted?'🔇':'🔊';$('muteBtn').title=muted?'Sound off':'Sound on';$('muteBtn').setAttribute('aria-pressed',String(!muted));$('muteBtn').setAttribute('aria-label',muted?'Sound off, tap to turn on':'Sound on, tap to turn off');const t=$('titleMuteBtn');if(t)t.textContent=muted?'🔇 Sound: Off':'🔊 Sound: On';}
 async function toggleMute(){muted=!muted;refreshMuteBtns();
  if(muted)lanternHum(false);else{await unlockAudio();sfx.chime();if(typeof G!=='undefined'&&G.lantern)lanternHum(true);}}
 $('muteBtn').addEventListener('click',toggleMute);$('titleMuteBtn').addEventListener('click',toggleMute);
@@ -196,10 +204,15 @@ const SAVE_KEY='questForThreeSaveV2';
 const G={};let confetti=[],keys={},promptTimer=null,mini=null,dlgCb=null;
 function freshState(){return{started:false,paused:true,finished:false,leader:0,x:175,y:400,vx:0,vy:0,face:1,grounded:false,walkPh:0,cam:0,time:0,
  chapter:1,stars:0,pathfinder:false,lantern:false,checkpoint:{x:175,y:400},trail:[],objective:'',flags:{},collected:[],done:[],inventory:{},morale:0,choices:{},stepT:0,msgT:0,saveT:0,moraleCd:0,spiritHits:0};}
-function reset(keepSave){const s=freshState();Object.assign(G,s);for(let i=0;i<90;i++)G.trail.push({x:175-i*1.6,y:470,f:1});
+function reset(keepSave){const s=freshState();Object.assign(G,s);confetti=[];for(const k in keys)delete keys[k];lanternHum(false);for(let i=0;i<90;i++)G.trail.push({x:175-i*1.6,y:470,f:1});
  if(!keepSave)try{localStorage.removeItem(SAVE_KEY);}catch(e){}refreshObjective();updateHUD();}
 function count(type){return COLLECT.filter(c=>c.type===type&&G.collected.includes(c.id)).length;}
 function has(id){return !!G.flags[id];}
+const SECRET_URL='secret.html?k=hearthlight-extra-chair-2026';
+function hiddenProgress(){return{sparks:count('spark'),acorns:count('acorn'),ribbons:G.done.filter(id=>id.startsWith('side_')).length};}
+function secretUnlocked(){const h=hiddenProgress();return h.sparks>=18&&h.acorns>=6&&h.ribbons>=12;}
+function secretLinkEl(){const a=document.createElement('a');a.href=SECRET_URL;a.textContent='✨ Open the secret Brent and Jackie left for you ✨';
+ a.style.cssText='display:inline-block;margin:10px 0;padding:12px 20px;border:2px solid var(--gold2);border-radius:12px;background:linear-gradient(180deg,#fff3c4,#f2c94c);color:#3d2c07;font-weight:700;text-decoration:none';return a;}
 function setFlag(id){G.flags[id]=true;saveGame();}
 function hero(){return HEROES[G.leader];}
 function chapterOf(x){for(let i=0;i<6;i++)if(x<CHAPTERS[i].x1)return i+1;return 6;}
@@ -251,17 +264,21 @@ function updateHUD(){if(!$('hudChapter'))return;$('hudChapter').textContent=(inn
 function flashPrompt(t,ms){const p=$('prompt');p.textContent=t;p.dataset.flash='1';p.classList.remove('hidden');clearTimeout(promptTimer);
  promptTimer=setTimeout(()=>{p.dataset.flash='';p.classList.add('hidden');},ms||3200);}
 function saveGame(){if(!G.started)return;const sx=G.grounded?G.x:G.checkpoint.x,sy=G.grounded?G.y:G.checkpoint.y;
- try{localStorage.setItem(SAVE_KEY,JSON.stringify({x:sx,y:sy,leader:G.leader,chapter:G.chapter,stars:G.stars,pathfinder:!!G.pathfinder,lantern:!!G.lantern,
+ try{localStorage.setItem(SAVE_KEY,JSON.stringify({v:2,savedAt:Date.now(),x:sx,y:sy,leader:G.leader,chapter:G.chapter,stars:G.stars,pathfinder:!!G.pathfinder,lantern:!!G.lantern,
  flags:G.flags,collected:G.collected,done:G.done,inventory:G.inventory,morale:G.morale,choices:G.choices,checkpoint:G.checkpoint,finished:G.finished}));}catch(e){}}
 function loadSave(){try{const s=JSON.parse(localStorage.getItem(SAVE_KEY));if(!s||typeof s!=='object'||Array.isArray(s))return false;
  s.leader=[0,1,2].includes(s.leader)?s.leader:0;s.x=clamp(+s.x||175,30,WORLD_W-80);s.y=clamp(+s.y||400,80,560);
- s.flags=s.flags&&typeof s.flags==='object'&&!Array.isArray(s.flags)?s.flags:{};
+ const flagIds=new Set(['mara','bread','tobin','pantry','wren','basketDelivered','keeper','diceDone','bridgeRepaired','bell1','bell2','bell3','bridgeDone','orchardKeeper','appleShake','shrineDone','elderSpirit','lanternSeq','groveLamp1','groveLamp2','groveLamp3','groveDone','fork','marker1','marker2','marker3','ropeDone','festTable','festLantern1','festLantern2','festLantern3','dance','secretAnnounced']);
+ s.flags=Object.fromEntries(Object.entries(s.flags&&typeof s.flags==='object'&&!Array.isArray(s.flags)?s.flags:{}).filter(([k,v])=>flagIds.has(k)&&v===true));
  const collectIds=new Set(COLLECT.map(c=>c.id));
  s.collected=Array.isArray(s.collected)?[...new Set(s.collected.filter(id=>collectIds.has(id)))]:[];
  const sideIds=new Set(['mapCorner','elderRation','kite','lure','keeperPicnic','goldApple','scarf','picnic','goat','campsite','chair','highRibbon'].map(id=>'side_'+id));
  s.done=Array.isArray(s.done)?[...new Set(s.done.filter(id=>sideIds.has(id)))]:[];
- s.inventory=s.inventory&&typeof s.inventory==='object'&&!Array.isArray(s.inventory)?s.inventory:{};
- s.choices=s.choices&&typeof s.choices==='object'&&!Array.isArray(s.choices)?s.choices:{};s.morale=+s.morale||0;
+ const itemIds=new Set(['bread','oil','ribbon','basket','echoBell','honey','spiritRibbon','moonwater','rope']);
+ s.inventory=Object.fromEntries(Object.entries(s.inventory&&typeof s.inventory==='object'&&!Array.isArray(s.inventory)?s.inventory:{}).filter(([k])=>itemIds.has(k)).map(([k,v])=>[k,clamp(Math.floor(+v)||0,0,99)]).filter(([,v])=>v>0));
+ const choiceIds=new Set(['ribbon','pieFlavor','shrineNote','route','toast']);
+ s.choices=Object.fromEntries(Object.entries(s.choices&&typeof s.choices==='object'&&!Array.isArray(s.choices)?s.choices:{}).filter(([k,v])=>choiceIds.has(k)&&typeof v==='string').map(([k,v])=>[k,v.slice(0,80)]));
+ s.morale=clamp(Math.floor(+s.morale)||0,0,999);
  s.pathfinder=!!s.pathfinder;s.lantern=!!s.lantern;s.finished=!!s.finished;
  s.checkpoint=s.checkpoint&&isFinite(s.checkpoint.x)?{x:clamp(+s.checkpoint.x,30,WORLD_W-80),y:clamp(+s.checkpoint.y||400,80,560)}:{x:175,y:400};
  Object.assign(G,freshState(),s,{started:false,paused:true,vx:0,vy:0,trail:[]});
@@ -269,44 +286,45 @@ function loadSave(){try{const s=JSON.parse(localStorage.getItem(SAVE_KEY));if(!s
  for(let i=0;i<90;i++)G.trail.push({x:G.x-i*1.6,y:G.y,f:1});refreshObjective();return true;}catch(e){return false;}}
 function hasSave(){try{const s=JSON.parse(localStorage.getItem(SAVE_KEY));return !!s&&typeof s==='object'&&!Array.isArray(s);}catch(e){return false;}}
 function dialogue(name,body,choices,cb){G.paused=true;$('tAbility').classList.remove('glow');saveGame();$('dlgName').textContent=name;$('dlgText').textContent=body;
- const box=$('dlgChoices');box.innerHTML='';dlgCb=cb||null;
+ const box=$('dlgChoices');box.replaceChildren();dlgCb=cb||null;
  const list=choices&&choices.length?choices:[{label:'Continue ▸'}];
  list.forEach(ch=>{const b=document.createElement('button');b.textContent=ch.label;
   b.addEventListener('click',()=>{sfx.chime();if(ch.flag)setFlag(ch.flag);if(ch.choice)G.choices[ch.choice]=ch.label;
    if(ch.item)G.inventory[ch.item]=(G.inventory[ch.item]||0)+1;if(ch.morale)G.morale+=ch.morale;saveGame();
    if(ch.response){dialogue(name,ch.response,null,dlgCb);}else{$('dialogue').classList.add('hidden');G.paused=false;const f=dlgCb;dlgCb=null;refreshObjective();saveGame();if(f)f();}});
   box.appendChild(b);});
- $('dialogue').classList.remove('hidden');}
-function awardSide(id,title){if(!G.done.includes('side_'+id)){G.done.push('side_'+id);sfx.fanfare();flashPrompt('🎀 Side quest complete: '+title);saveGame();refreshObjective();}}
+ $('dialogue').classList.remove('hidden');const first=box.querySelector('button');if(first)first.focus({preventScroll:true});}
+function awardSide(id,title){if(!G.done.includes('side_'+id)){G.done.push('side_'+id);sfx.fanfare();flashPrompt('🎀 Side quest complete: '+title);saveGame();refreshObjective();announceSecret();}}
+function announceSecret(){if(secretUnlocked()&&!has('secretAnnounced')){setFlag('secretAnnounced');setTimeout(()=>{sfx.fanfare();flashPrompt('✨ Every hidden objective complete! A secret link waits in your Party Journal and at the blessing.',6000);},900);}}
 function completeChapter(n,msg){sfx.fanfare();flashPrompt('⭐ Chapter '+n+' complete! '+msg,4200);G.checkpoint={x:CHAPTERS[n].x0+120,y:400};saveGame();refreshObjective();}
 let miniTimer=null,miniGen=0;
-function openTiming(title,text,onDone){const rope=title.includes('Rope');mini={gen:++miniGen,kind:'timing',t:0,dir:1,onDone,opened:performance.now(),stops:0,misses:0,attempt:1,need:rope?3:1,rope};
+function openTiming(title,text,onDone){const rope=title.includes('Rope');mini={gen:++miniGen,kind:'timing',t:0,dir:1,onDone,opened:performance.now(),stops:0,misses:0,attempt:1,need:rope?3:1,rope,done:false,lastTick:performance.now()};
  G.paused=true;$('miniTitle').textContent=title;$('miniText').textContent=text;$('miniDie').textContent=rope?'🪢':'🎲';
  $('timingBar').classList.remove('hidden');$('seqBtns').classList.add('hidden');$('miniMain').classList.remove('hidden');
  $('miniMain').textContent=(rope?'🪢 ANCHOR: ':'🎲 ROLL: ')+'STOP THE NEEDLE';$('miniResult').textContent='The road holds its breath…';$('miniBox').classList.remove('hidden');sfx.dice();
- cancelAnimationFrame(miniTimer);const tick=()=>{if(!mini||mini.kind!=='timing')return;mini.t+=mini.dir*.016;
+ cancelAnimationFrame(miniTimer);const tick=now=>{if(!mini||mini.kind!=='timing')return;const dt=Math.min(.05,((now||performance.now())-mini.lastTick)/1000);mini.lastTick=now||performance.now();if(!mini.done)mini.t+=mini.dir*dt/.96;
   if(mini.t>1){mini.t=1;mini.dir=-1;}if(mini.t<0){mini.t=0;mini.dir=1;}
-  $('timingNeedle').style.left='calc('+(mini.t*100)+'% - 3px)';miniTimer=requestAnimationFrame(tick);};tick();}
-function stopTiming(){if(!mini||mini.kind!=='timing')return;if(performance.now()-mini.opened<300)return;
+  $('timingNeedle').style.left='calc('+(mini.t*100)+'% - 3px)';miniTimer=requestAnimationFrame(tick);};miniTimer=requestAnimationFrame(tick);$('miniMain').focus({preventScroll:true});}
+function stopTiming(){if(!mini||mini.kind!=='timing'||mini.done)return;if(performance.now()-mini.opened<300)return;
  const gold=mini.t>.8,green=mini.t>.45;
  if(!green){mini.misses++;mini.attempt++;mini.opened=performance.now();mini.t=0;mini.dir=1;sfx.spirit();$('miniResult').textContent='Nice try! The needle slipped past. Try again, attempt '+mini.attempt+'. Unlimited lives'+(mini.need>1?', pitons already set stay set.':'.');return;}
  mini.stops++;$('miniResult').textContent=(gold?'Natural Success! Gold stop. ':'Success! Green stop. ')+'Stop '+mini.stops+' of '+mini.need+'.';sfx.bridge();
- if(mini.stops>=mini.need){const cb=mini.onDone,gen=mini.gen;setTimeout(()=>{if(!mini||mini.gen!==gen)return;closeMini();if(cb)cb(gold);},850);}
- else{mini.opened=performance.now();mini.t=0;mini.dir=1;}}
+ if(mini.stops>=mini.need){mini.done=true;const cb=mini.onDone,gen=mini.gen;setTimeout(()=>{if(!mini||mini.gen!==gen)return;closeMini();if(cb)cb(gold);},850);}
+ else{mini.opened=performance.now();mini.t=0;mini.dir=1;mini.lastTick=performance.now();}}
 const MINI_PROFILES={'Pantry Sort':{hero:'🧺',icons:[['🍞','Bread'],['🏮','Lantern'],['🎀','Ribbon'],['🔔','Bell']]},'Apple Shake':{hero:'🍎',icons:[['🍎','Apple'],['🌳','Branch'],['🧺','Basket'],['🥧','Pie']]},'Lantern Rhythm':{hero:'🏮',icons:[['🏮','Lantern'],['🌙','Moon'],['⭐','Star'],['🔔','Bell']]},'Festival Dance':{hero:'🥁',icons:[['🥁','Drum'],['🎀','Ribbon'],['🏮','Lantern'],['⭐','Star']]}};
 function miniProfile(title){for(const k in MINI_PROFILES)if(title.includes(k))return MINI_PROFILES[k];return MINI_PROFILES['Pantry Sort'];}
-function openSequence(title,text,seq,onDone){const prof=miniProfile(title);mini={gen:++miniGen,kind:'sequence',seq,idx:0,misses:0,attempt:1,onDone,showing:true,profile:prof};
+function openSequence(title,text,seq,onDone){const prof=miniProfile(title);mini={gen:++miniGen,kind:'sequence',seq,idx:0,misses:0,attempt:1,onDone,showing:true,profile:prof,done:false};
  G.paused=true;$('miniTitle').textContent=title;$('miniText').textContent=text+' Watch the sequence, then tap it back.';
  $('miniDie').textContent=prof.hero;$('timingBar').classList.add('hidden');$('miniMain').classList.add('hidden');
- const box=$('seqBtns');box.classList.remove('hidden');box.innerHTML='';
- prof.icons.forEach((pair,i)=>{const b=document.createElement('button');b.innerHTML=pair[0]+'<small>'+pair[1]+'</small>';b.setAttribute('aria-label',pair[1]);b.title=pair[1];b.dataset.i=i;
+ const box=$('seqBtns');box.classList.remove('hidden');box.replaceChildren();
+ prof.icons.forEach((pair,i)=>{const b=document.createElement('button');b.textContent=pair[0];const sm=document.createElement('small');sm.textContent=pair[1];b.appendChild(sm);b.setAttribute('aria-label',pair[1]);b.title=pair[1];b.dataset.i=i;
   b.addEventListener('click',()=>seqTap(i,b));box.appendChild(b);});
  $('miniResult').textContent='Watch closely…';$('miniBox').classList.remove('hidden');
  const gen=mini.gen,btns=[...box.children];seq.forEach((v,i)=>setTimeout(()=>{if(!mini||mini.gen!==gen)return;const b=btns[v];if(b){b.classList.add('lit');tone(520+v*130,.3,'triangle',.12);setTimeout(()=>b.classList.remove('lit'),420);}if(i===seq.length-1)setTimeout(()=>{if(mini&&mini.gen===gen){mini.showing=false;$('miniResult').textContent='Your turn, party.';}},650);},650+i*650));}
-function seqTap(i,b){if(!mini||mini.kind!=='sequence'||mini.showing)return;b.classList.add('lit');setTimeout(()=>b.classList.remove('lit'),220);
+function seqTap(i,b){if(!mini||mini.kind!=='sequence'||mini.showing||mini.done)return;b.classList.add('lit');setTimeout(()=>b.classList.remove('lit'),220);
  tone(520+i*130,.3,'triangle',.12);
  if(i===mini.seq[mini.idx]){mini.idx++;$('miniResult').textContent='Yes. '+mini.idx+' of '+mini.seq.length+'.';
-  if(mini.idx>=mini.seq.length){const cb=mini.onDone,gen=mini.gen;sfx.fanfare();setTimeout(()=>{if(!mini||mini.gen!==gen)return;closeMini();if(cb)cb();},600);}}
+  if(mini.idx>=mini.seq.length){mini.done=true;const cb=mini.onDone,gen=mini.gen;sfx.fanfare();setTimeout(()=>{if(!mini||mini.gen!==gen)return;closeMini();if(cb)cb();},600);}}
  else{mini.misses++;mini.attempt++;mini.idx=0;sfx.spirit();$('miniResult').textContent='Nice try! Try again, attempt '+mini.attempt+'. Unlimited lives, sequence restarted.';
   if(mini.misses>=2){const hint=$('seqBtns').children[mini.seq[0]];if(hint){hint.classList.add('lit');setTimeout(()=>hint.classList.remove('lit'),900);}}}}
 function closeMini(){miniGen++;mini=null;cancelAnimationFrame(miniTimer);$('miniBox').classList.add('hidden');if(G.started&&!G.finished)G.paused=false;refreshObjective();}
@@ -495,12 +513,17 @@ function handleInteract(it){const id=it.id;
     {label:'All three together',response:'Three hands, one flame. Of course. It was always all three.'}],openBlessing);}
  return false;}
 function openBlessing(){G.finished=true;G.stars=6;G.paused=true;sfx.fanfare();spawnConfetti();
- $('keepsake').textContent='Keepsakes: '+count('spark')+'/18 Hearth Sparks, '+G.done.filter(id=>id.startsWith('side_')).length+'/12 Side Quest Ribbons, morale '+G.morale+'.';
- $('blessing').classList.remove('hidden');refreshObjective();saveGame();}
+ const hp=hiddenProgress();
+ $('keepsake').textContent='Keepsakes: '+hp.sparks+'/18 Hearth Sparks, '+hp.acorns+'/6 Golden Acorns, '+hp.ribbons+'/12 Side Quest Ribbons, morale '+G.morale+'.';
+ let sr=$('secretReveal');if(sr)sr.remove();
+ if(secretUnlocked()){sr=document.createElement('p');sr.id='secretReveal';sr.appendChild(secretLinkEl());
+  $('replayBtn').parentNode.insertBefore(sr,$('replayBtn'));}
+ $('blessing').classList.remove('hidden');refreshObjective();saveGame();$('replayBtn').focus({preventScroll:true});}
 function solid(p){if(p.k==='bridge')return has('bridgeRepaired');if(p.k==='hidden')return G.pathfinder;return true;}
-function spawnConfetti(){for(let i=0;i<150;i++)confetti.push({x:G.x-260+Math.random()*520,y:G.y-320-Math.random()*180,vx:(Math.random()-.5)*70,vy:45+Math.random()*95,r:Math.random()*6.28,c:['#c59b27','#f2d98c','#7fae6d','#e8e3d5','#c22e2e'][i%5]});}
+function spawnConfetti(){confetti=[];for(let i=0;i<150;i++)confetti.push({x:G.x-260+Math.random()*520,y:G.y-320-Math.random()*180,vx:(Math.random()-.5)*70,vy:45+Math.random()*95,r:Math.random()*6.28,c:['#c59b27','#f2d98c','#7fae6d','#e8e3d5','#c22e2e'][i%5]});}
 function returnToChapterStart(reason){const ch=CHAPTERS[G.chapter-1];G.x=ch.x0+130;G.y=400;G.vx=0;G.vy=0;G.spiritHits=0;G.checkpoint={x:G.x,y:400};G.trail=[];for(let i=0;i<90;i++)G.trail.push({x:G.x-i*1.6,y:G.y,f:1});flashPrompt(reason+' Back to the start of Chapter '+G.chapter+': '+ch.name+'. Collectibles and progress stay yours. Unlimited lives.',5200);saveGame();}
 function update(dt){G.time+=dt;
+ for(const c of confetti){c.x+=c.vx*dt;c.y+=c.vy*dt;c.r+=dt*3;}confetti=confetti.filter(c=>c.y<G.y+100);
  for(const s of SPIRITS){const d=Math.hypot(G.x-s.x,(G.y-30)-s.y);s.calm=G.lantern&&d<240;
   s.x=s.calm?s.x+(s.home-s.x)*dt*2:s.home+Math.sin(G.time*1.4+s.home)*42;
   if(G.started&&!G.paused&&d<42&&!s.calm&&G.chapter>=3&&G.time>G.msgT){G.spiritHits=(G.spiritHits||0)+1;sfx.spirit();G.msgT=G.time+2.2;if(G.spiritHits>=3)returnToChapterStart('👻 Nice try! Three spirit shoves scatter the party.');else{G.vx=(G.x<s.x?-1:1)*290;G.vy=-250;flashPrompt('👻 Nice try! Spirit shove '+G.spiritHits+' of 3. Switch to Kelcey and raise the lantern, or the third shove loops this chapter.');}}}
@@ -517,7 +540,7 @@ function update(dt){G.time+=dt;
  for(const p of PLATFORMS){if(!solid(p))continue;
   if(G.x>p.x-14&&G.x<p.x+p.w+14&&G.vy>=0&&prev<=p.y+12&&G.y>=p.y){G.y=p.y;G.vy=0;G.grounded=true;}}
  if(G.grounded&&Math.abs(G.vx)>40){G.walkPh+=dt*Math.abs(G.vx)*.045;G.stepT-=dt;if(G.stepT<=0){sfx.step();G.stepT=.34;}}
- const ch=chapterOf(G.x);if(ch!==G.chapter){G.chapter=ch;G.checkpoint={x:CHAPTERS[ch-1].x0+130,y:400};
+ const ch=chapterOf(G.x);if(ch!==G.chapter){G.chapter=ch;G.spiritHits=0;G.checkpoint={x:CHAPTERS[ch-1].x0+130,y:400};
   flashPrompt('📖 Chapter '+ch+': '+CHAPTERS[ch-1].name,4200);saveGame();}
  if(G.grounded&&G.y>=460)G.checkpoint={x:Math.max(CHAPTERS[G.chapter-1].x0+80,G.x-30),y:400};
  if(G.y>650){returnToChapterStart('💨 Nice try! The party tumbles off the road.');}
@@ -525,13 +548,12 @@ function update(dt){G.time+=dt;
  for(const c of COLLECT){if(G.collected.includes(c.id))continue;if(c.hidden&&!G.pathfinder)continue;
   if(Math.hypot(G.x-c.x,(G.y-34)-c.y)<68){G.collected.push(c.id);sfx.pick();
    const names={herb:'🌿 Herb',echo:'🔔 Echo shard',plank:'🪵 Plank',pie:'🥧 Pie',apple:'🍎 Apple',moon:'🫐 Moonberry',flag:'🚩 Trail flag',spark:'✨ Hearth Spark',acorn:'🌰 Golden Acorn Secret'};
-   flashPrompt(names[c.type]+' gathered!');refreshObjective();saveGame();}}
+   flashPrompt(names[c.type]+' gathered!');refreshObjective();saveGame();announceSecret();}}
  const it=nearestInteract(),pe=$('prompt');
  $('tAbility').classList.toggle('glow',!!it);
  if(it&&pe.dataset.flash!=='1'){pe.textContent='✦ ABILITY · '+it.icon+' '+it.label;pe.classList.remove('hidden');}
  else if(pe.dataset.flash!=='1')pe.classList.add('hidden');
  G.cam=lerp(G.cam,clamp(G.x-W*.42,0,Math.max(0,WORLD_W-W)),.08);
- for(const c of confetti){c.x+=c.vx*dt;c.y+=c.vy*dt;c.r+=dt*3;}confetti=confetti.filter(c=>c.y<G.y+100);
  G.saveT+=dt;if(G.saveT>5){G.saveT=0;saveGame();refreshObjective();}}
 function rr(x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h);}
 
@@ -544,10 +566,11 @@ function partyPositions(){
    acc+=seg;}
   const last=tr[tr.length-1];return{x:last.x-G.face*Math.max(0,dist-acc),y:last.y,f:G.face};};
  pos[order[0]]=at(56);pos[order[1]]=at(112);return pos;}
+let skyCache={key:'',gr:null};
 function draw(){const cam=G.cam,t=G.time,ch=CHAPTERS[G.chapter-1],dprS=cv.width/VIEW.w;
  ctx.setTransform(dprS,0,0,dprS,0,VIEW.yOff*dprS);const top=-VIEW.yOff;
- const gr=ctx.createLinearGradient(0,top,0,top+VIEW.h);gr.addColorStop(0,ch.sky[0]);gr.addColorStop(1,ch.sky[1]);
- ctx.fillStyle=gr;ctx.fillRect(0,top,W,VIEW.h);
+ const skyKey=G.chapter+'|'+top+'|'+VIEW.h;if(skyCache.key!==skyKey){const gr=ctx.createLinearGradient(0,top,0,top+VIEW.h);gr.addColorStop(0,ch.sky[0]);gr.addColorStop(1,ch.sky[1]);skyCache={key:skyKey,gr};}
+ ctx.fillStyle=skyCache.gr;ctx.fillRect(0,top,W,VIEW.h);
  ctx.fillStyle=G.chapter>=4?'rgba(245,240,220,.95)':'rgba(255,236,180,.95)';ctx.beginPath();ctx.arc(W-110,top+82,G.chapter>=4?24:32,0,7);ctx.fill();
  if(G.chapter>=4){ctx.fillStyle='rgba(255,255,255,.9)';for(let i=0;i<70;i++){const sx=(i*137-cam*.05)%W;ctx.fillRect(sx<0?sx+W:sx,top+((i*53)%220),2,2);}}
  const layers=[{f:.16,c:'rgba(90,110,130,.5)',base:360,amp:95},{f:.34,c:'rgba(70,100,80,.62)',base:412,amp:72}];
@@ -748,7 +771,8 @@ function drawHero(idx,pos,isLeader,labelY){const h=HEROES[idx],sx=pos.x-G.cam,sy
   const tw=ctx.measureText(h.name).width+16;ctx.fillStyle=isLeader?'rgba(26,38,29,.78)':'rgba(26,38,29,.58)';
   rr(sx-tw/2,ly-15,tw,19,9);ctx.fill();ctx.strokeStyle='rgba(197,155,39,.65)';ctx.lineWidth=1;ctx.stroke();
   ctx.fillStyle='#fff3d0';ctx.fillText((isLeader?'▼ ':'')+h.name,sx,ly);}}
-addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','Space','Tab'].includes(e.code))e.preventDefault();
+addEventListener('keydown',e=>{if(e.target&&e.target.closest&&e.target.closest('button')&&['Tab','Space','Enter'].includes(e.code))return;
+ if(['ArrowLeft','ArrowRight','ArrowUp','Space','Tab'].includes(e.code))e.preventDefault();
  if(e.repeat)return;keys[e.code]=true;if(e.code==='Escape'&&!$('infoBox').classList.contains('hidden')){closeInfo();return;}if(!G.started)return;
  if(e.code==='Digit1')switchLeader(0);else if(e.code==='Digit2')switchLeader(1);else if(e.code==='Digit3')switchLeader(2);
  else if(e.code==='Tab')switchLeader(G.leader+1);
@@ -757,11 +781,14 @@ addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','Space','T
  else if(e.code==='Space'&&mini&&mini.kind==='timing')stopTiming();
  else if(e.code==='Escape'){if(mini)closeMini();else closeJournal();}});
 addEventListener('keyup',e=>keys[e.code]=false);
+addEventListener('blur',()=>{for(const k in keys)delete keys[k];});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){for(const k in keys)delete keys[k];saveGame();lanternHum(false);}else if(G.started&&G.lantern&&!muted)lanternHum(true);});
+addEventListener('pagehide',()=>saveGame());
 for(const ev of['contextmenu','selectstart','dragstart'])document.addEventListener(ev,e=>e.preventDefault());
 document.addEventListener('touchstart',e=>{if(e.target.closest('#stage')&&!e.target.closest('.panel')&&!e.target.closest('button'))e.preventDefault();},{passive:false});
 cv.addEventListener('pointerdown',e=>e.preventDefault());
-function bindTouch(id,down,up){const el=$(id),on=e=>{e.preventDefault();audio();down();},off=e=>{e.preventDefault();if(up)up();};
- el.addEventListener('pointerdown',on);el.addEventListener('pointerup',off);el.addEventListener('pointerleave',off);el.addEventListener('pointercancel',off);}
+function bindTouch(id,down,up){const el=$(id),on=e=>{e.preventDefault();try{el.setPointerCapture(e.pointerId);}catch(err){}audio();down();},off=e=>{e.preventDefault();if(up)up();};
+ el.addEventListener('pointerdown',on);el.addEventListener('pointerup',off);el.addEventListener('pointercancel',off);el.addEventListener('lostpointercapture',off);}
 bindTouch('tLeft',()=>keys.ArrowLeft=true,()=>keys.ArrowLeft=false);
 bindTouch('tRight',()=>keys.ArrowRight=true,()=>keys.ArrowRight=false);
 bindTouch('tJump',()=>keys.Space=true,()=>keys.Space=false);
@@ -771,9 +798,9 @@ function isFullscreen(){return !!(document.fullscreenElement||document.webkitFul
 function enterFullscreen(){if(isFullscreen())return Promise.resolve(true);const el=$('stage'),req=el.requestFullscreen||el.webkitRequestFullscreen;
  if(!req)return Promise.resolve(false);
  const lock=async()=>{try{if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape');}catch(e){}};
- try{return Promise.resolve(req.call(el,{navigationUI:'hide'})).then(async()=>{await lock();return true;})
-  .catch(async()=>{try{await req.call(el);await lock();return true;}catch(e){return false;}});}catch(e){return Promise.resolve(false);}}
-function refreshFsBtn(){$('fsBtn').textContent=isFullscreen()?'✕':'⛶';$('fsBtn').title=isFullscreen()?'Exit fullscreen':'Fullscreen';const t=$('titleFsBtn');if(t)t.textContent=isFullscreen()?'✕ Exit Fullscreen':'⛶ Fullscreen';} function onFullscreenChange(){document.body.classList.toggle('fs',isFullscreen());refreshFsBtn();
+ const plain=async()=>{try{await req.call(el);await lock();return true;}catch(e){return false;}};
+ try{return Promise.resolve(req.call(el,{navigationUI:'hide'})).then(async()=>{await lock();return true;}).catch(plain);}catch(e){return plain();}}
+function refreshFsBtn(){$('fsBtn').textContent=isFullscreen()?'✕':'⛶';$('fsBtn').title=isFullscreen()?'Exit fullscreen':'Fullscreen';$('fsBtn').setAttribute('aria-label',isFullscreen()?'Exit fullscreen':'Enter fullscreen');const t=$('titleFsBtn');if(t)t.textContent=isFullscreen()?'✕ Exit Fullscreen':'⛶ Fullscreen';} function onFullscreenChange(){document.body.classList.toggle('fs',isFullscreen());refreshFsBtn();
  if(!isFullscreen()){try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();}catch(e){}}
  setTimeout(resizeView,50);setTimeout(resizeView,320);}
 document.addEventListener('fullscreenchange',onFullscreenChange);document.addEventListener('webkitfullscreenchange',onFullscreenChange);
@@ -782,9 +809,10 @@ async function exitFullscreenGame(){if(fsExitBusy)return;fsExitBusy=true;
  try{if(document.exitFullscreen)await document.exitFullscreen();else if(document.webkitExitFullscreen)document.webkitExitFullscreen();}
  catch(e){try{if(document.webkitExitFullscreen)document.webkitExitFullscreen();}catch(e2){}}
  fsExitBusy=false;onFullscreenChange();setTimeout(resizeView,60);}
-$('fsBtn').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(isFullscreen())exitFullscreenGame();else enterFullscreen().then(()=>{refreshFsBtn();resizeView();});});
-$('titleFsBtn').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(isFullscreen())exitFullscreenGame();else enterFullscreen().then(()=>{refreshFsBtn();resizeView();});}); $('portraitFs').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();enterFullscreen().then(()=>{refreshFsBtn();resizeView();});});
-function openInfo(which){$('howSection').classList.toggle('hidden',which!=='how');$('partySection').classList.toggle('hidden',which!=='party');$('infoBox').classList.remove('hidden');}
+const fsToggle=()=>{if(isFullscreen())exitFullscreenGame();else enterFullscreen().then(()=>{refreshFsBtn();resizeView();});};
+$('fsBtn').addEventListener('click',fsToggle);$('titleFsBtn').addEventListener('click',fsToggle);
+$('portraitFs').addEventListener('click',()=>enterFullscreen().then(()=>{refreshFsBtn();resizeView();}));
+function openInfo(which){$('howSection').classList.toggle('hidden',which!=='how');$('partySection').classList.toggle('hidden',which!=='party');$('infoBox').classList.remove('hidden');$('infoClose').focus({preventScroll:true});}
 function closeInfo(){$('infoBox').classList.add('hidden');}
 $('howBtn').addEventListener('click',()=>openInfo('how'));$('partyBtn').addEventListener('click',()=>openInfo('party'));$('infoClose').addEventListener('click',closeInfo);
 $('infoBox').addEventListener('pointerdown',e=>{if(e.target===$('infoBox'))closeInfo();});
@@ -820,17 +848,22 @@ function openJournal(){if(!G.started||mini||!$('dialogue').classList.contains('h
  add('h3','📖 Story Choices');if(choices.length)list(choices);else add('p','No story choices yet. The road is waiting.','journalEmpty');
  add('h3','✓ Side Quests Done');if(doneSide.length)list(doneSide);else add('p','None yet.','journalEmpty');
  add('h3','○ Side Quests Waiting');list(openSide);
+ add('h3','✨ Hidden Objectives');
+ const hp=hiddenProgress();
+ list(['Hearth Sparks: '+hp.sparks+'/18','Golden Acorns (secret): '+hp.acorns+'/6','Side Quest Ribbons: '+hp.ribbons+'/12']);
+ if(secretUnlocked()){add('p','Every hidden objective complete. You found them all, party.');box.appendChild(secretLinkEl());}
+ else add('p','Complete all three hidden objectives to reveal a secret link here and at the blessing.','journalEmpty');
  add('p','Progress saves automatically. Close the tab and Continue Quest resumes here.');
- $('journalBox').classList.remove('hidden');$('journalBox').querySelector('.panel').scrollTop=0;}
+ $('journalBox').classList.remove('hidden');$('journalBox').querySelector('.panel').scrollTop=0;$('journalCloseX').focus({preventScroll:true});}
 function closeJournal(){$('journalBox').classList.add('hidden');if(G.journalPaused&&G.started&&!G.finished&&!mini)G.paused=false;G.journalPaused=false;}
 $('journalBtn').addEventListener('click',openJournal);$('journalClose').addEventListener('click',closeJournal);$('journalCloseX').addEventListener('click',closeJournal);
 $('journalReset').addEventListener('click',async()=>{closeJournal();reset(false);await beginPlay();});
 function syncModalUI(){const open=['titleScreen','journalBox','blessing','infoBox','miniBox'].some(id=>!$(id).classList.contains('hidden'));document.body.classList.toggle('modal-open',open);}
 ['titleScreen','journalBox','blessing','infoBox','miniBox'].forEach(id=>new MutationObserver(syncModalUI).observe($(id),{attributes:true,attributeFilter:['class']}));syncModalUI();
 let last=performance.now();
-function frame(now){const dt=Math.min(.033,(now-last)/1000);last=now;update(dt);draw();requestAnimationFrame(frame);}
+function frame(now){const dt=Math.min(.033,(now-last)/1000);last=now;if(G.started||$('titleScreen').classList.contains('hidden')){update(dt);draw();}requestAnimationFrame(frame);}
 refreshFsBtn();reset(true);if(hasSave())loadSave();refreshTitleButtons();resizeView();refreshObjective();draw();requestAnimationFrame(frame);
-window.__quest={G,CHAPTERS,COLLECT,INTERACT,view:()=>({...VIEW}),resizeView,enterFullscreen,isFullscreen,start:beginPlay,
+if(new URLSearchParams(location.search).has('test')||['localhost','127.0.0.1',''].includes(location.hostname))window.__quest={G,CHAPTERS,COLLECT,INTERACT,view:()=>({...VIEW}),resizeView,enterFullscreen,isFullscreen,start:beginPlay,
  switchLeader,interact,openJournal,closeJournal,saveGame,loadSave,hasSave,reset,draw,keys,chapterDone,objectiveText,count,
  audioState:()=>AC?AC.state:'none',openInfo,closeInfo,partyPositions,unlockAudio,exitFullscreenGame,miniState:()=>mini?{kind:mini.kind,idx:mini.idx,stops:mini.stops,misses:mini.misses,attempt:mini.attempt,profile:mini.profile?mini.profile.icons.map(x=>x[1]):null}:null,returnToChapterStart,refreshFsBtn,openSequence,openTiming,stopTiming,seqTap,
  teleport:(x,y)=>{G.x=x;G.y=y||400;G.vx=0;G.vy=0;G.chapter=chapterOf(x);refreshObjective();},
