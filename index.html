@@ -24,8 +24,8 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--gold2)}
 .chip{background:rgba(26,38,29,.92);border:1px solid var(--gold);border-radius:999px;padding:3px 10px;white-space:nowrap}.chip b{color:#f2d98c}
 #objective{flex-basis:100%;text-align:center;text-shadow:0 1px 3px #000;font-style:italic}
 #muteBtn{position:absolute;top:8px;right:10px;z-index:30;padding:7px 11px;font-size:.88rem;white-space:nowrap}
-#fsBtn{position:absolute;top:50px;right:10px;z-index:30;padding:6px 11px;font-size:.84rem;display:none}body.fs #fsBtn{display:block}
-#journalBtn{position:absolute;top:50px;right:92px;z-index:30;padding:6px 11px;font-size:.84rem;display:none}body.playing #journalBtn{display:block}
+#fsBtn{position:absolute;top:50px;right:10px;z-index:40;padding:7px 12px;font-size:.86rem;display:block;white-space:nowrap}body:not(.fs) #fsBtn{background:linear-gradient(180deg,#ffe9a8,#e8b93e);border-width:3px}
+#journalBtn{position:absolute;top:50px;right:150px;z-index:30;padding:6px 11px;font-size:.84rem;display:none}body.playing #journalBtn{display:block}
 #stage:fullscreen,#stage:-webkit-full-screen{width:100%;height:100%}
 #dialogue{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;width:min(94%,840px);z-index:25}#dialogue .panel{text-align:left;padding:15px 22px}
 #dlgName{font-weight:700;color:#7a2e22;letter-spacing:.06em;text-transform:uppercase;font-size:.85rem}#dlgText{font-size:clamp(1rem,2.7vw,1.2rem);min-height:2.6em}
@@ -34,7 +34,7 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--gold2)}
 #miniBox{z-index:26}#miniBox .panel{max-width:720px}.die{font-size:clamp(2.4rem,8vw,4rem);line-height:1;color:#35543c}
 #timingBar{position:relative;height:22px;border:2px solid var(--gold2);border-radius:999px;background:linear-gradient(90deg,#b8a888 0 45%,#7fae6d 45% 80%,#c59b27 80%);margin:14px 0;overflow:hidden}
 #timingNeedle{position:absolute;top:-2px;width:6px;height:26px;background:#7a2e22;border-radius:3px}
-.seqBtns{display:flex;gap:12px;justify-content:center;margin:14px 0}.seqBtns button{width:70px;height:70px;border-radius:50%;font-size:1.8rem;padding:0}.seqBtns button.lit{background:linear-gradient(180deg,#fff3c4,#f2c94c);transform:scale(1.12)}
+.seqBtns{display:flex;gap:12px;justify-content:center;margin:14px 0}.seqBtns button{width:76px;height:76px;border-radius:50%;font-size:1.75rem;padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}.seqBtns button small{font-size:.58rem;font-weight:700;margin-top:3px}.seqBtns button.lit{background:linear-gradient(180deg,#fff3c4,#f2c94c);transform:scale(1.12)}
 .miniBtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.bigBtn{font-size:clamp(1.1rem,3.2vw,1.4rem);padding:15px 30px;border-radius:14px}
 #journalBox{z-index:27;text-align:left}#journalBox .panel{text-align:left}#journalText{white-space:pre-line;font-size:.98rem;line-height:1.5}
 #touch{position:absolute;inset:auto 0 0;z-index:18;display:none;justify-content:space-between;padding:10px 12px;pointer-events:none;touch-action:none}
@@ -44,6 +44,7 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--gold2)}
 @media(orientation:portrait) and (max-width:640px){#titleScreen{padding:8px}#titleScreen .panel{padding:10px 14px;max-height:calc(100dvh - 16px)}#titleImg{height:10dvh}#titleScreen h1{font-size:1.5rem}#titleScreen p{font-size:.84rem;line-height:1.35;margin:.28em 0}#titleScreen .controls{font-size:.7rem;margin:7px auto}#titleScreen .party span{font-size:.66rem;padding:5px}.tbtn{width:58px;height:58px}#prompt{bottom:104px}#hud{padding-right:140px}}
 @media(orientation:landscape) and (max-height:500px){#titleScreen{padding:6px}#titleScreen .panel{padding:8px 16px;max-height:calc(100dvh - 12px)}#titleImg{height:8dvh;width:min(600px,100%);margin:auto;object-position:center 26%}#titleScreen h1{font-size:1.35rem}#titleScreen p{font-size:.8rem;line-height:1.3;margin:.22em 0}#titleScreen .controls{font-size:.68rem;margin:4px auto;gap:1px 12px}#titleScreen .rotateTip{font-size:.72rem;padding:4px 8px;margin:4px auto}.titleBtns button{padding:8px 16px}.party span{font-size:.68rem;padding:5px 7px}.tbtn{width:54px;height:54px}#hud{font-size:.8rem;padding:6px 145px 6px 8px}#miniBox .panel{padding:8px 18px;max-height:calc(100dvh - 12px);overflow:hidden}#miniBox h2{font-size:1.3rem}#miniBox p{font-size:.88rem;line-height:1.3}.die{font-size:2.2rem}#timingBar{margin:8px 0}.seqBtns{margin:8px 0}.seqBtns button{width:56px;height:56px}}
 #blessing .panel{background:linear-gradient(180deg,#fff8e6,#f0dfae)}.bless-line{font-size:clamp(1.05rem,3vw,1.4rem);font-style:italic;margin:.45em 0}.signoff{font-size:clamp(1.15rem,3.4vw,1.6rem);font-weight:700;color:#7a2e22}
+#portraitFs{display:none;position:absolute;left:50%;transform:translateX(-50%);top:118px;z-index:39;width:min(92%,430px);padding:12px 16px;font-size:1rem;border-width:3px} @media(orientation:portrait){body.playing:not(.fs) #portraitFs{display:block}}
 </style></head><body><div id="stage">
 <canvas id="game" width="960" height="540" aria-label="A Quest for Three, a playable side-scrolling adventure"></canvas>
 <div id="hud" class="hidden">
@@ -51,7 +52,7 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--gold2)}
 <span class="chip">✨ Sparks <b id="hudSparks">0/18</b></span><span class="chip">🎀 Ribbons <b id="hudRibbons">0/12</b></span>
 <span class="chip">Leader <b id="hudLeader">Nick</b></span><span class="chip" id="hudAbility">✦ Pathfinder</span>
 <span id="objective">Chapter 1: Cottage Village Errands.</span></div>
-<button id="muteBtn">🔊 Sound: On</button><button id="journalBtn">📜 Journal</button><button id="fsBtn">⛶ Exit</button>
+<button id="muteBtn">🔊 Sound: On</button><button id="journalBtn">📜 Journal</button><button id="fsBtn">⛶ Fullscreen</button><button id="portraitFs">📱 Portrait view: tap for fullscreen sideways play</button>
 <div id="prompt" class="hidden"></div>
 <div id="titleScreen" class="overlay"><div class="panel">
 <img id="titleImg" src="header.jpg" alt="A cottage door at dawn, the start of the quest">
@@ -64,7 +65,7 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--gold2)}
 <div class="party"><span><b>Nick, the Pathfinder:</b> Reads the wilds like an old map, reveals hidden ledges and secret routes.</span>
 <span><b>Kelcey, the Lanternbearer:</b> Wards off the dark, calms restless spirits, and always keeps party rations stocked.</span>
 <span><b>Kyrian, the Staff-Vaulter:</b> Quick on his feet, fearless on high branches, and sharper than any blade.</span></div>
-<p class="rotateTip">📱 Best played in landscape on mobile. Start opens fullscreen. A full quest runs about 30 to 45 minutes, with save and resume. Nothing here can be failed.</p>
+<p class="rotateTip">📱 Best played in landscape on mobile. Start opens fullscreen. A full quest runs about 30 to 45 minutes, with save and resume. Misses mean a friendly retry: mini-games restart, and big falls or spirit shoves send you to the chapter start. Collectibles stay yours, lives are unlimited.</p>
 <div class="titleBtns"><button id="continueBtn" class="hidden">↪ Continue Quest</button><button id="startBtn">⚔️ Start New Quest</button><button id="resetSaveBtn" class="hidden">Erase Save</button></div>
 </div></div>
 <div id="miniBox" class="overlay hidden"><div class="panel">
@@ -168,14 +169,14 @@ const INTERACT=[
  I('fork',7050,470,'Mountain Fork','🧭'),I('marker1',7420,428,'Trail Marker One','🚩'),I('marker2',7800,388,'Trail Marker Two','🚩'),I('marker3',8100,348,'Trail Marker Three','🚩'),
  I('rope',8360,312,'Anchor the Rope','🪢'),I('goat',7920,348,'Lost Goat Kid','🐐'),I('campsite',7580,392,'Old Campsite','⛺'),
  I('festTable',8780,470,'Festival Table','🍽️'),I('festLantern1',8980,470,'Hang Lantern One','🏮'),I('festLantern2',9280,470,'Hang Lantern Two','🏮'),I('festLantern3',9580,470,'Hang Lantern Three','🏮'),
- I('dance',9130,470,'Festival Dance','💃'),I('chair',9460,470,'One Extra Chair','🪑'),I('highRibbon',9845,300,'Highest Ribbon Pole','🎀'),
+ I('dance',9130,470,'Festival Dance','🥁'),I('chair',9460,470,'One Extra Chair','🪑'),I('highRibbon',9845,300,'Highest Ribbon Pole','🎀'),
  I('chest',10120,470,'Summit Chest','🧰')];
 const SPIRITS=[{x:5450,y:420,home:5450},{x:5750,y:400,home:5750},{x:6050,y:420,home:6050},{x:6350,y:400,home:6350},{x:6600,y:420,home:6600},
  {x:4600,y:420,home:4600},{x:8000,y:290,home:8000}];
 const SAVE_KEY='questForThreeSaveV2';
 const G={};let confetti=[],keys={},promptTimer=null,mini=null,dlgCb=null;
 function freshState(){return{started:false,paused:true,finished:false,leader:0,x:175,y:400,vx:0,vy:0,face:1,grounded:false,walkPh:0,cam:0,time:0,
- chapter:1,stars:0,pathfinder:false,lantern:false,checkpoint:{x:175,y:400},trail:[],objective:'',flags:{},collected:[],done:[],inventory:{},morale:0,choices:{},stepT:0,msgT:0,saveT:0,moraleCd:0};}
+ chapter:1,stars:0,pathfinder:false,lantern:false,checkpoint:{x:175,y:400},trail:[],objective:'',flags:{},collected:[],done:[],inventory:{},morale:0,choices:{},stepT:0,msgT:0,saveT:0,moraleCd:0,spiritHits:0};}
 function reset(keepSave){const s=freshState();Object.assign(G,s);for(let i=0;i<90;i++)G.trail.push({x:175-i*1.6,y:470,f:1});
  if(!keepSave)try{localStorage.removeItem(SAVE_KEY);}catch(e){}refreshObjective();updateHUD();}
 function count(type){return COLLECT.filter(c=>c.type===type&&G.collected.includes(c.id)).length;}
@@ -253,25 +254,26 @@ function dialogue(name,body,choices,cb){G.paused=true;$('dlgName').textContent=n
 function awardSide(id,title){if(!G.done.includes('side_'+id)){G.done.push('side_'+id);sfx.fanfare();flashPrompt('🎀 Side quest complete: '+title);saveGame();refreshObjective();}}
 function completeChapter(n,msg){sfx.fanfare();flashPrompt('⭐ Chapter '+n+' complete! '+msg,4200);G.checkpoint={x:CHAPTERS[n].x0+120,y:400};saveGame();refreshObjective();}
 let miniTimer=null;
-function openTiming(title,text,onDone){mini={kind:'timing',t:0,dir:1,onDone,opened:performance.now(),stops:0,need:title.includes('Rope')?3:1};
- G.paused=true;$('miniTitle').textContent=title;$('miniText').textContent=text;$('miniDie').textContent='🎲';
+function openTiming(title,text,onDone){const rope=title.includes('Rope');mini={kind:'timing',t:0,dir:1,onDone,opened:performance.now(),stops:0,misses:0,attempt:1,need:rope?3:1,rope};
+ G.paused=true;$('miniTitle').textContent=title;$('miniText').textContent=text;$('miniDie').textContent=rope?'🪢':'🎲';
  $('timingBar').classList.remove('hidden');$('seqBtns').classList.add('hidden');$('miniMain').classList.remove('hidden');
- $('miniMain').textContent='🎲 STOP THE NEEDLE';$('miniResult').textContent='The road holds its breath…';$('miniBox').classList.remove('hidden');sfx.dice();
+ $('miniMain').textContent=(rope?'🪢 ANCHOR: ':'🎲 ROLL: ')+'STOP THE NEEDLE';$('miniResult').textContent='The road holds its breath…';$('miniBox').classList.remove('hidden');sfx.dice();
  cancelAnimationFrame(miniTimer);const tick=()=>{if(!mini||mini.kind!=='timing')return;mini.t+=mini.dir*.016;
   if(mini.t>1){mini.t=1;mini.dir=-1;}if(mini.t<0){mini.t=0;mini.dir=1;}
   $('timingNeedle').style.left='calc('+(mini.t*100)+'% - 3px)';miniTimer=requestAnimationFrame(tick);};tick();}
 function stopTiming(){if(!mini||mini.kind!=='timing')return;if(performance.now()-mini.opened<300)return;
- mini.stops++;const gold=mini.t>.8,green=mini.t>.45;
- $('miniResult').textContent=(gold?'Natural Success! Gold stop. ':green?'Success! Green stop. ':'The needle wobbles, then the party steadies it. Success. ')+'Stop '+mini.stops+' of '+mini.need+'.';
- sfx.bridge();
+ const gold=mini.t>.8,green=mini.t>.45;
+ if(!green){mini.misses++;mini.attempt++;mini.opened=performance.now();mini.t=0;mini.dir=1;sfx.spirit();$('miniResult').textContent='Nice try! The needle slipped past. Try again, attempt '+mini.attempt+'. Unlimited lives'+(mini.need>1?', pitons already set stay set.':'.');return;}
+ mini.stops++;$('miniResult').textContent=(gold?'Natural Success! Gold stop. ':'Success! Green stop. ')+'Stop '+mini.stops+' of '+mini.need+'.';sfx.bridge();
  if(mini.stops>=mini.need){const cb=mini.onDone;setTimeout(()=>{closeMini();if(cb)cb(gold);},850);}
  else{mini.opened=performance.now();mini.t=0;mini.dir=1;}}
-function openSequence(title,text,seq,onDone){mini={kind:'sequence',seq,idx:0,misses:0,onDone,showing:true};
+const MINI_PROFILES={'Pantry Sort':{hero:'🧺',icons:[['🍞','Bread'],['🏮','Lantern'],['🎀','Ribbon'],['🔔','Bell']]},'Apple Shake':{hero:'🍎',icons:[['🍎','Apple'],['🌳','Branch'],['🧺','Basket'],['🥧','Pie']]},'Lantern Rhythm':{hero:'🏮',icons:[['🏮','Lantern'],['🌙','Moon'],['⭐','Star'],['🔔','Bell']]},'Festival Dance':{hero:'🥁',icons:[['🥁','Drum'],['🎀','Ribbon'],['🏮','Lantern'],['⭐','Star']]}};
+function miniProfile(title){for(const k in MINI_PROFILES)if(title.includes(k))return MINI_PROFILES[k];return MINI_PROFILES['Pantry Sort'];}
+function openSequence(title,text,seq,onDone){const prof=miniProfile(title);mini={kind:'sequence',seq,idx:0,misses:0,attempt:1,onDone,showing:true,profile:prof};
  G.paused=true;$('miniTitle').textContent=title;$('miniText').textContent=text+' Watch the sequence, then tap it back.';
- $('miniDie').textContent='✨';$('timingBar').classList.add('hidden');$('miniMain').classList.add('hidden');
+ $('miniDie').textContent=prof.hero;$('timingBar').classList.add('hidden');$('miniMain').classList.add('hidden');
  const box=$('seqBtns');box.classList.remove('hidden');box.innerHTML='';
- const icons=['🍞','🏮','🎀','🔔','🍎','⭐'];
- icons.slice(0,4).forEach((ic,i)=>{const b=document.createElement('button');b.textContent=ic;b.dataset.i=i;
+ prof.icons.forEach((pair,i)=>{const b=document.createElement('button');b.innerHTML=pair[0]+'<small>'+pair[1]+'</small>';b.setAttribute('aria-label',pair[1]);b.title=pair[1];b.dataset.i=i;
   b.addEventListener('click',()=>seqTap(i,b));box.appendChild(b);});
  $('miniResult').textContent='Watch closely…';$('miniBox').classList.remove('hidden');
  seq.forEach((v,i)=>setTimeout(()=>{const b=box.children[v];if(b){b.classList.add('lit');tone(520+v*130,.3,'triangle',.12);
@@ -280,7 +282,7 @@ function seqTap(i,b){if(!mini||mini.kind!=='sequence'||mini.showing)return;b.cla
  tone(520+i*130,.3,'triangle',.12);
  if(i===mini.seq[mini.idx]){mini.idx++;$('miniResult').textContent='Yes. '+mini.idx+' of '+mini.seq.length+'.';
   if(mini.idx>=mini.seq.length){const cb=mini.onDone;sfx.fanfare();setTimeout(()=>{closeMini();if(cb)cb();},600);}}
- else{mini.misses++;mini.idx=0;$('miniResult').textContent=mini.misses>=2?'The correct next symbol glows. Try the sequence again.':'A friendly wiggle. Start the sequence again, no harm done.';
+ else{mini.misses++;mini.attempt++;mini.idx=0;sfx.spirit();$('miniResult').textContent='Nice try! Try again, attempt '+mini.attempt+'. Unlimited lives, sequence restarted.';
   if(mini.misses>=2){const hint=$('seqBtns').children[mini.seq[0]];if(hint){hint.classList.add('lit');setTimeout(()=>hint.classList.remove('lit'),900);}}}}
 function closeMini(){mini=null;cancelAnimationFrame(miniTimer);$('miniBox').classList.add('hidden');if(G.started&&!G.finished)G.paused=false;refreshObjective();}
 $('miniMain').addEventListener('pointerdown',e=>{e.preventDefault();stopTiming();});
@@ -378,7 +380,7 @@ function handleInteract(it){const id=it.id;
  if(id==='appleShake'){
   if(!has('orchardKeeper'))return say('Apple Tree','The keeper should bless the shaking first.');
   if(has('appleShake'))return say('Apple Tree','The branches still giggle when Kyrian walks past.');
-  openSequence('🍏 Apple Shake','Shake the branches in rhythm: apple, lantern, ribbon, bell. Catch the falling fruit with your eyes first.',[0,2,1,3,0],()=>{
+  openSequence('🍎 Apple Shake','Shake the branches in rhythm: apple, basket, branch, pie. Catch the falling fruit with your eyes first.',[0,2,1,3,0],()=>{
    setFlag('appleShake');dialogue('Orchard of Second Helpings','Apples rain in a cheerful drumroll. Gather the orchard apples and pies. Three for the pack, one extra for somebody else.');});
   return true;}
  if(id==='goldApple'){if(needLeader(2,'🦯 Kyrian should lead on the high branch. Press 3 or SWITCH.'))return true;
@@ -406,7 +408,7 @@ function handleInteract(it){const id=it.id;
  if(id==='lanternSeq'){
   if(!has('elderSpirit'))return say('Stone Circle','The elder should welcome you before the rhythm begins.');
   if(has('lanternSeq'))return say('Stone Circle','The rhythm hums in your bones now.');
-  openSequence('🏮 Lantern Rhythm','Lantern, bell, ribbon, lantern, star. Tap the glow back to the spirits.',[1,3,2,1,0],()=>{
+  openSequence('🏮 Lantern Rhythm','Moon, bell, star, moon, lantern. Tap the glow back to the spirits.',[1,3,2,1,0],()=>{
    setFlag('lanternSeq');dialogue('Spirit Grove','The spirits sway in time. Light three grove lanterns with Kelcey, then return to the elder.');});
   return true;}
  if(id.startsWith('groveLamp')){if(needLeader(1,'🏮 Kelcey lights grove lanterns. Press 2 or SWITCH.'))return true;
@@ -449,7 +451,7 @@ function handleInteract(it){const id=it.id;
   return say('Festival Lantern','This lantern sways in time with the music.');}
  if(id==='dance'){
   if(has('dance'))return say('Festival Dance','Your feet remember the steps and the joy.');
-  openSequence('💃 Festival Dance','Bell, ribbon, lantern, star, bell. Dance it back with the whole summit watching.',[3,2,1,0,3],()=>{
+  openSequence('🥁 Festival Dance','Star, ribbon, lantern, drum, star. Dance it back with the whole summit watching.',[3,2,1,0,3],()=>{
    setFlag('dance');dialogue('Summit Festival','The crowd cheers. Kyrian invents a final spin. Kelcey laughs. Nick pretends he planned it.');});
   return true;}
  if(id==='chair'){if(needLeader(1,'🏮 Kelcey sets the extra chair. Press 2 or SWITCH.'))return true;
@@ -469,11 +471,11 @@ function openBlessing(){G.finished=true;G.stars=6;G.paused=true;sfx.fanfare();sp
  $('blessing').classList.remove('hidden');refreshObjective();saveGame();}
 function solid(p){if(p.k==='bridge')return has('bridgeRepaired');if(p.k==='hidden')return G.pathfinder;return true;}
 function spawnConfetti(){for(let i=0;i<150;i++)confetti.push({x:G.x-260+Math.random()*520,y:G.y-320-Math.random()*180,vx:(Math.random()-.5)*70,vy:45+Math.random()*95,r:Math.random()*6.28,c:['#c59b27','#f2d98c','#7fae6d','#e8e3d5','#c22e2e'][i%5]});}
+function returnToChapterStart(reason){const ch=CHAPTERS[G.chapter-1];G.x=ch.x0+130;G.y=400;G.vx=0;G.vy=0;G.spiritHits=0;G.checkpoint={x:G.x,y:400};G.trail=[];for(let i=0;i<90;i++)G.trail.push({x:G.x-i*1.6,y:G.y,f:1});flashPrompt(reason+' Back to the start of Chapter '+G.chapter+': '+ch.name+'. Collectibles and progress stay yours. Unlimited lives.',5200);saveGame();}
 function update(dt){G.time+=dt;
  for(const s of SPIRITS){const d=Math.hypot(G.x-s.x,(G.y-30)-s.y);s.calm=G.lantern&&d<240;
   s.x=s.calm?s.x+(s.home-s.x)*dt*2:s.home+Math.sin(G.time*1.4+s.home)*42;
-  if(G.started&&!G.paused&&d<42&&!s.calm&&G.chapter>=3){G.vx=(G.x<s.x?-1:1)*290;G.vy=-250;sfx.spirit();
-   if(G.time>G.msgT){flashPrompt('👻 A restless spirit shoves the party back! Switch to Kelcey and raise the lantern.');G.msgT=G.time+5;}}}
+  if(G.started&&!G.paused&&d<42&&!s.calm&&G.chapter>=3&&G.time>G.msgT){G.spiritHits=(G.spiritHits||0)+1;sfx.spirit();G.msgT=G.time+2.2;if(G.spiritHits>=3)returnToChapterStart('👻 Nice try! Three spirit shoves scatter the party.');else{G.vx=(G.x<s.x?-1:1)*290;G.vy=-250;flashPrompt('👻 Nice try! Spirit shove '+G.spiritHits+' of 3. Switch to Kelcey and raise the lantern, or the third shove loops this chapter.');}}}
  if(!G.started||G.paused)return;
  const h=hero(),left=keys.ArrowLeft||keys.KeyA,right=keys.ArrowRight||keys.KeyD,want=(right?1:0)-(left?1:0);
  if(want){G.face=want;G.vx=lerp(G.vx,want*h.speed,G.grounded?.35:.12);}else G.vx=lerp(G.vx,0,G.grounded?.4:.05);
@@ -490,7 +492,7 @@ function update(dt){G.time+=dt;
  const ch=chapterOf(G.x);if(ch!==G.chapter){G.chapter=ch;G.checkpoint={x:CHAPTERS[ch-1].x0+130,y:400};
   flashPrompt('📖 Chapter '+ch+': '+CHAPTERS[ch-1].name,4200);saveGame();}
  if(G.grounded&&G.y>=460)G.checkpoint={x:Math.max(CHAPTERS[G.chapter-1].x0+80,G.x-30),y:400};
- if(G.y>650){G.x=G.checkpoint.x;G.y=G.checkpoint.y;G.vx=0;G.vy=0;flashPrompt('The road catches you. Shake it off, party, and roll on.');}
+ if(G.y>650){returnToChapterStart('💨 Nice try! The party tumbles off the road.');}
  G.trail.unshift({x:G.x,y:G.y,f:G.face});if(G.trail.length>140)G.trail.pop();
  for(const c of COLLECT){if(G.collected.includes(c.id))continue;if(c.hidden&&!G.pathfinder)continue;
   if(Math.hypot(G.x-c.x,(G.y-34)-c.y)<54){G.collected.push(c.id);sfx.pick();
@@ -657,7 +659,7 @@ function enterFullscreen(){if(isFullscreen())return Promise.resolve(true);const 
  const lock=async()=>{try{if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape');}catch(e){}};
  try{return Promise.resolve(req.call(el,{navigationUI:'hide'})).then(async()=>{await lock();return true;})
   .catch(async()=>{try{await req.call(el);await lock();return true;}catch(e){return false;}});}catch(e){return Promise.resolve(false);}}
-function onFullscreenChange(){document.body.classList.toggle('fs',isFullscreen());
+function refreshFsBtn(){$('fsBtn').textContent=isFullscreen()?'⛶ Exit':'⛶ Fullscreen';} function onFullscreenChange(){document.body.classList.toggle('fs',isFullscreen());refreshFsBtn();
  if(!isFullscreen()){try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();}catch(e){}}
  setTimeout(resizeView,50);setTimeout(resizeView,320);}
 document.addEventListener('fullscreenchange',onFullscreenChange);document.addEventListener('webkitfullscreenchange',onFullscreenChange);
@@ -666,7 +668,7 @@ async function exitFullscreenGame(){if(fsExitBusy)return;fsExitBusy=true;
  try{if(document.exitFullscreen)await document.exitFullscreen();else if(document.webkitExitFullscreen)document.webkitExitFullscreen();}
  catch(e){try{if(document.webkitExitFullscreen)document.webkitExitFullscreen();}catch(e2){}}
  fsExitBusy=false;onFullscreenChange();setTimeout(resizeView,60);}
-$('fsBtn').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();exitFullscreenGame();});
+$('fsBtn').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(isFullscreen())exitFullscreenGame();else enterFullscreen().then(()=>{refreshFsBtn();resizeView();});}); $('portraitFs').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();enterFullscreen().then(()=>{refreshFsBtn();resizeView();});});
 async function beginPlay(){const fsP=enterFullscreen(),wait=ms=>new Promise(r=>setTimeout(r,ms));
  await Promise.race([unlockAudio(),wait(600)]);try{await Promise.race([fsP,wait(700)]);}catch(e){}
  resizeView();G.started=true;G.paused=false;document.body.classList.add('playing');
@@ -695,14 +697,14 @@ $('journalBtn').addEventListener('click',openJournal);$('journalClose').addEvent
 $('journalReset').addEventListener('click',async()=>{closeJournal();reset(false);await beginPlay();});
 let last=performance.now();
 function frame(now){const dt=Math.min(.033,(now-last)/1000);last=now;update(dt);draw();requestAnimationFrame(frame);}
-reset(true);if(hasSave())loadSave();refreshTitleButtons();resizeView();refreshObjective();draw();requestAnimationFrame(frame);
+refreshFsBtn();reset(true);if(hasSave())loadSave();refreshTitleButtons();resizeView();refreshObjective();draw();requestAnimationFrame(frame);
 window.__quest={G,CHAPTERS,COLLECT,INTERACT,view:()=>({...VIEW}),resizeView,enterFullscreen,isFullscreen,start:beginPlay,
  switchLeader,interact,openJournal,closeJournal,saveGame,loadSave,hasSave,reset,draw,keys,chapterDone,objectiveText,count,
- audioState:()=>AC?AC.state:'none',unlockAudio,exitFullscreenGame,miniState:()=>mini?{kind:mini.kind,idx:mini.idx,stops:mini.stops}:null,
+ audioState:()=>AC?AC.state:'none',unlockAudio,exitFullscreenGame,miniState:()=>mini?{kind:mini.kind,idx:mini.idx,stops:mini.stops,misses:mini.misses,attempt:mini.attempt,profile:mini.profile?mini.profile.icons.map(x=>x[1]):null}:null,returnToChapterStart,refreshFsBtn,openSequence,openTiming,stopTiming,seqTap,
  teleport:(x,y)=>{G.x=x;G.y=y||400;G.vx=0;G.vy=0;G.chapter=chapterOf(x);refreshObjective();},
  step:(n,dt)=>{for(let i=0;i<n;i++)update(dt||1/60);},
  dialogueChoice:i=>{const b=$('dlgChoices').children[i||0];if(b)b.click();},
- solveMini:()=>{if(!mini)return false;if(mini.kind==='timing'){mini.opened=0;mini.need=mini.stops+1;stopTiming();}
+ solveMini:()=>{if(!mini)return false;if(mini.kind==='timing'){mini.opened=0;mini.t=.9;mini.need=mini.stops+1;stopTiming();}
   else if(mini.kind==='sequence'){mini.showing=false;const seq=[...mini.seq];mini.idx=0;seq.forEach(v=>seqTap(v,$('seqBtns').children[v]));}return true;},
  collectType:type=>{COLLECT.filter(c=>c.type===type).forEach(c=>{if(!G.collected.includes(c.id))G.collected.push(c.id);});refreshObjective();saveGame();},
  setFlag,completeChapterForTest:n=>{const flags={1:['mara','bread','tobin','pantry','wren','basketDelivered'],
