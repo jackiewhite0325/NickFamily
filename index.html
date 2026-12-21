@@ -72,7 +72,7 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--gold2)}
 <h2 id="miniTitle">Skill Check</h2><p id="miniText"></p><div class="die" id="miniDie">🎲</div>
 <div id="timingBar"><div id="timingNeedle"></div></div><div class="seqBtns hidden" id="seqBtns"></div>
 <p id="miniResult"></p><div class="miniBtns"><button id="miniMain" class="bigBtn">🎲 STOP THE NEEDLE</button><button id="miniClose">✕ Close</button></div>
-<p style="font-size:.85rem;font-style:italic">Nothing here can be failed. Misses only invite another try, with help.</p>
+<p style="font-size:.85rem;font-style:italic">Nice try means try again. Unlimited lives, and the sequence restarts.</p>
 </div></div>
 <div id="journalBox" class="overlay hidden"><div class="panel"><h2>📜 Party Journal</h2><div id="journalText"></div>
 <div class="miniBtns"><button id="journalClose">Back to the Road</button><button id="journalReset">Restart Quest</button></div></div></div>
@@ -161,7 +161,7 @@ const INTERACT=[
  I('keeper',2050,470,'River Keeper','🌊',1),I('rune',2260,470,'Rune Pillar','🎲'),
  I('bell1',2820,470,'Echo Bell One','🔔'),I('bell2',2980,470,'Echo Bell Two','🔔'),I('bell3',3140,470,'Echo Bell Three','🔔'),
  I('kite',3260,470,'Tangled Festival Kite','🪁'),I('lure',1880,470,'Fisher Secret Route','🎣'),
- I('orchardKeeper',3580,470,'Orchard Keeper','🍎',1),I('appleShake',3860,470,'Apple Shake','🍏'),
+ I('orchardKeeper',3580,470,'Orchard Keeper','🍎',1),I('appleShake',3860,470,'Apple Shake','🍎'),
  I('shrine',4980,470,'Traveler Shrine','🧺'),I('goldApple',4295,212,'Golden Apple','🍎'),
  I('elderSpirit',5280,470,'Grove Elder','👻',1),I('lanternSeq',5580,470,'Lantern Rhythm','🏮'),
  I('groveLamp1',5850,470,'Grove Lantern One','🏮'),I('groveLamp2',6180,470,'Grove Lantern Two','🏮'),I('groveLamp3',6500,470,'Grove Lantern Three','🏮'),
@@ -253,8 +253,8 @@ function dialogue(name,body,choices,cb){G.paused=true;$('dlgName').textContent=n
  $('dialogue').classList.remove('hidden');}
 function awardSide(id,title){if(!G.done.includes('side_'+id)){G.done.push('side_'+id);sfx.fanfare();flashPrompt('🎀 Side quest complete: '+title);saveGame();refreshObjective();}}
 function completeChapter(n,msg){sfx.fanfare();flashPrompt('⭐ Chapter '+n+' complete! '+msg,4200);G.checkpoint={x:CHAPTERS[n].x0+120,y:400};saveGame();refreshObjective();}
-let miniTimer=null;
-function openTiming(title,text,onDone){const rope=title.includes('Rope');mini={kind:'timing',t:0,dir:1,onDone,opened:performance.now(),stops:0,misses:0,attempt:1,need:rope?3:1,rope};
+let miniTimer=null,miniGen=0;
+function openTiming(title,text,onDone){const rope=title.includes('Rope');mini={gen:++miniGen,kind:'timing',t:0,dir:1,onDone,opened:performance.now(),stops:0,misses:0,attempt:1,need:rope?3:1,rope};
  G.paused=true;$('miniTitle').textContent=title;$('miniText').textContent=text;$('miniDie').textContent=rope?'🪢':'🎲';
  $('timingBar').classList.remove('hidden');$('seqBtns').classList.add('hidden');$('miniMain').classList.remove('hidden');
  $('miniMain').textContent=(rope?'🪢 ANCHOR: ':'🎲 ROLL: ')+'STOP THE NEEDLE';$('miniResult').textContent='The road holds its breath…';$('miniBox').classList.remove('hidden');sfx.dice();
@@ -265,26 +265,25 @@ function stopTiming(){if(!mini||mini.kind!=='timing')return;if(performance.now()
  const gold=mini.t>.8,green=mini.t>.45;
  if(!green){mini.misses++;mini.attempt++;mini.opened=performance.now();mini.t=0;mini.dir=1;sfx.spirit();$('miniResult').textContent='Nice try! The needle slipped past. Try again, attempt '+mini.attempt+'. Unlimited lives'+(mini.need>1?', pitons already set stay set.':'.');return;}
  mini.stops++;$('miniResult').textContent=(gold?'Natural Success! Gold stop. ':'Success! Green stop. ')+'Stop '+mini.stops+' of '+mini.need+'.';sfx.bridge();
- if(mini.stops>=mini.need){const cb=mini.onDone;setTimeout(()=>{closeMini();if(cb)cb(gold);},850);}
+ if(mini.stops>=mini.need){const cb=mini.onDone,gen=mini.gen;setTimeout(()=>{if(!mini||mini.gen!==gen)return;closeMini();if(cb)cb(gold);},850);}
  else{mini.opened=performance.now();mini.t=0;mini.dir=1;}}
 const MINI_PROFILES={'Pantry Sort':{hero:'🧺',icons:[['🍞','Bread'],['🏮','Lantern'],['🎀','Ribbon'],['🔔','Bell']]},'Apple Shake':{hero:'🍎',icons:[['🍎','Apple'],['🌳','Branch'],['🧺','Basket'],['🥧','Pie']]},'Lantern Rhythm':{hero:'🏮',icons:[['🏮','Lantern'],['🌙','Moon'],['⭐','Star'],['🔔','Bell']]},'Festival Dance':{hero:'🥁',icons:[['🥁','Drum'],['🎀','Ribbon'],['🏮','Lantern'],['⭐','Star']]}};
 function miniProfile(title){for(const k in MINI_PROFILES)if(title.includes(k))return MINI_PROFILES[k];return MINI_PROFILES['Pantry Sort'];}
-function openSequence(title,text,seq,onDone){const prof=miniProfile(title);mini={kind:'sequence',seq,idx:0,misses:0,attempt:1,onDone,showing:true,profile:prof};
+function openSequence(title,text,seq,onDone){const prof=miniProfile(title);mini={gen:++miniGen,kind:'sequence',seq,idx:0,misses:0,attempt:1,onDone,showing:true,profile:prof};
  G.paused=true;$('miniTitle').textContent=title;$('miniText').textContent=text+' Watch the sequence, then tap it back.';
  $('miniDie').textContent=prof.hero;$('timingBar').classList.add('hidden');$('miniMain').classList.add('hidden');
  const box=$('seqBtns');box.classList.remove('hidden');box.innerHTML='';
  prof.icons.forEach((pair,i)=>{const b=document.createElement('button');b.innerHTML=pair[0]+'<small>'+pair[1]+'</small>';b.setAttribute('aria-label',pair[1]);b.title=pair[1];b.dataset.i=i;
   b.addEventListener('click',()=>seqTap(i,b));box.appendChild(b);});
  $('miniResult').textContent='Watch closely…';$('miniBox').classList.remove('hidden');
- seq.forEach((v,i)=>setTimeout(()=>{const b=box.children[v];if(b){b.classList.add('lit');tone(520+v*130,.3,'triangle',.12);
-  setTimeout(()=>b.classList.remove('lit'),420);}if(i===seq.length-1)setTimeout(()=>{if(mini){mini.showing=false;$('miniResult').textContent='Your turn, party.';}},650);},650+i*650));}
+ const gen=mini.gen,btns=[...box.children];seq.forEach((v,i)=>setTimeout(()=>{if(!mini||mini.gen!==gen)return;const b=btns[v];if(b){b.classList.add('lit');tone(520+v*130,.3,'triangle',.12);setTimeout(()=>b.classList.remove('lit'),420);}if(i===seq.length-1)setTimeout(()=>{if(mini&&mini.gen===gen){mini.showing=false;$('miniResult').textContent='Your turn, party.';}},650);},650+i*650));}
 function seqTap(i,b){if(!mini||mini.kind!=='sequence'||mini.showing)return;b.classList.add('lit');setTimeout(()=>b.classList.remove('lit'),220);
  tone(520+i*130,.3,'triangle',.12);
  if(i===mini.seq[mini.idx]){mini.idx++;$('miniResult').textContent='Yes. '+mini.idx+' of '+mini.seq.length+'.';
-  if(mini.idx>=mini.seq.length){const cb=mini.onDone;sfx.fanfare();setTimeout(()=>{closeMini();if(cb)cb();},600);}}
+  if(mini.idx>=mini.seq.length){const cb=mini.onDone,gen=mini.gen;sfx.fanfare();setTimeout(()=>{if(!mini||mini.gen!==gen)return;closeMini();if(cb)cb();},600);}}
  else{mini.misses++;mini.attempt++;mini.idx=0;sfx.spirit();$('miniResult').textContent='Nice try! Try again, attempt '+mini.attempt+'. Unlimited lives, sequence restarted.';
   if(mini.misses>=2){const hint=$('seqBtns').children[mini.seq[0]];if(hint){hint.classList.add('lit');setTimeout(()=>hint.classList.remove('lit'),900);}}}}
-function closeMini(){mini=null;cancelAnimationFrame(miniTimer);$('miniBox').classList.add('hidden');if(G.started&&!G.finished)G.paused=false;refreshObjective();}
+function closeMini(){miniGen++;mini=null;cancelAnimationFrame(miniTimer);$('miniBox').classList.add('hidden');if(G.started&&!G.finished)G.paused=false;refreshObjective();}
 $('miniMain').addEventListener('pointerdown',e=>{e.preventDefault();stopTiming();});
 $('miniClose').addEventListener('click',()=>{closeMini();flashPrompt('Mini game closed. Tap ABILITY there to try again.');});
 $('miniBox').addEventListener('pointerdown',e=>{if(mini&&mini.kind==='timing'&&!e.target.closest('#miniClose')){e.preventDefault();stopTiming();}});
@@ -375,6 +374,7 @@ function handleInteract(it){const id=it.id;
    [{label:'Apple pie',choice:'pieFlavor',response:'Apple, honest and warm. The shrine lantern will burn amber.'},
     {label:'Berry pie',choice:'pieFlavor',response:'Berry, bright as a brave idea. The shrine lantern will glow rose.'},
     {label:'Honey pear pie',choice:'pieFlavor',response:'Honey pear, gentle and golden. The shrine lantern will shine honey bright.'}]);}
+  if(needLeader(1,'🏮 Kelcey should lead for the keeper picnic. Press 2 or SWITCH, then talk again.'))return true;
   awardSide('keeperPicnic','Orchard Keeper Picnic');
   return say('Orchard Keeper','Kelcey shares rations, the keeper shares the founding story: nobody leaves this orchard hungry, and nobody walks alone if a pie can help it.');}
  if(id==='appleShake'){
@@ -386,6 +386,8 @@ function handleInteract(it){const id=it.id;
  if(id==='goldApple'){if(needLeader(2,'🦯 Kyrian should lead on the high branch. Press 3 or SWITCH.'))return true;
   awardSide('goldApple','Golden Apple');return say('Golden Apple','Kyrian reaches the golden apple without bruising a single leaf. The orchard applauds in rustles.');}
  if(id==='shrine'){
+  if(!has('orchardKeeper'))return say('Traveler Shrine','Talk to the Orchard Keeper first, loves.');
+  if(!has('appleShake'))return say('Traveler Shrine','Play Apple Shake at the apple tree first, then gather apples and pies.');
   if(count('apple')<8)return say('Traveler Shrine','The keeper basket wants eight orchard apples first: '+count('apple')+'/8.');
   if(count('pie')<4)return say('Traveler Shrine','The shrine basket waits for the extra pie. Pies gathered: '+count('pie')+'/4.');
   if(!has('shrineDone')){setFlag('shrineDone');G.inventory.honey=1;
