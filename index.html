@@ -65,7 +65,7 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--gold2)}
 <div class="party"><span><b>Nick, the Pathfinder:</b> Reads the wilds like an old map, reveals hidden ledges and secret routes.</span>
 <span><b>Kelcey, the Lanternbearer:</b> Wards off the dark, calms restless spirits, and always keeps party rations stocked.</span>
 <span><b>Kyrian, the Staff-Vaulter:</b> Quick on his feet, fearless on high branches, and sharper than any blade.</span></div>
-<p class="rotateTip">📱 Best played in landscape on mobile. Start opens fullscreen. A full quest runs about 30 to 45 minutes, with save and resume. Misses mean a friendly retry: mini-games restart, and big falls or spirit shoves send you to the chapter start. Collectibles stay yours, lives are unlimited.</p>
+<p class="rotateTip">📱 Best played in landscape on mobile · Automatic checkpoint saves · Unlimited lives.</p>
 <div class="titleBtns"><button id="continueBtn" class="hidden">↪ Continue Quest</button><button id="startBtn">⚔️ Start New Quest</button><button id="resetSaveBtn" class="hidden">Erase Save</button></div>
 </div></div>
 <div id="miniBox" class="overlay hidden"><div class="panel">
@@ -231,23 +231,30 @@ function updateHUD(){if(!$('hudChapter'))return;$('hudChapter').textContent='Cha
  $('hudLeader').textContent=hero().name;$('hudAbility').textContent=hero().ability;$('objective').textContent=G.objective;}
 function flashPrompt(t,ms){const p=$('prompt');p.textContent=t;p.dataset.flash='1';p.classList.remove('hidden');clearTimeout(promptTimer);
  promptTimer=setTimeout(()=>{p.dataset.flash='';p.classList.add('hidden');},ms||3200);}
-function saveGame(){if(!G.started)return;try{localStorage.setItem(SAVE_KEY,JSON.stringify({x:G.x,y:G.y,leader:G.leader,chapter:G.chapter,stars:G.stars,
+function saveGame(){if(!G.started)return;const sx=G.grounded?G.x:G.checkpoint.x,sy=G.grounded?G.y:G.checkpoint.y;
+ try{localStorage.setItem(SAVE_KEY,JSON.stringify({x:sx,y:sy,leader:G.leader,chapter:G.chapter,stars:G.stars,pathfinder:!!G.pathfinder,lantern:!!G.lantern,
  flags:G.flags,collected:G.collected,done:G.done,inventory:G.inventory,morale:G.morale,choices:G.choices,checkpoint:G.checkpoint,finished:G.finished}));}catch(e){}}
-function loadSave(){try{const s=JSON.parse(localStorage.getItem(SAVE_KEY));if(!s||typeof s!=='object')return false;
+function loadSave(){try{const s=JSON.parse(localStorage.getItem(SAVE_KEY));if(!s||typeof s!=='object'||Array.isArray(s))return false;
  s.leader=[0,1,2].includes(s.leader)?s.leader:0;s.x=clamp(+s.x||175,30,WORLD_W-80);s.y=clamp(+s.y||400,80,560);
- s.flags=s.flags&&typeof s.flags==='object'?s.flags:{};s.collected=Array.isArray(s.collected)?s.collected:[];
- s.done=Array.isArray(s.done)?s.done:[];s.inventory=s.inventory&&typeof s.inventory==='object'?s.inventory:{};
- s.choices=s.choices&&typeof s.choices==='object'?s.choices:{};s.morale=+s.morale||0;
- s.checkpoint=s.checkpoint&&isFinite(s.checkpoint.x)?s.checkpoint:{x:175,y:400};
+ s.flags=s.flags&&typeof s.flags==='object'&&!Array.isArray(s.flags)?s.flags:{};
+ const collectIds=new Set(COLLECT.map(c=>c.id));
+ s.collected=Array.isArray(s.collected)?[...new Set(s.collected.filter(id=>collectIds.has(id)))]:[];
+ const sideIds=new Set(['mapCorner','elderRation','kite','lure','keeperPicnic','goldApple','scarf','picnic','goat','campsite','chair','highRibbon'].map(id=>'side_'+id));
+ s.done=Array.isArray(s.done)?[...new Set(s.done.filter(id=>sideIds.has(id)))]:[];
+ s.inventory=s.inventory&&typeof s.inventory==='object'&&!Array.isArray(s.inventory)?s.inventory:{};
+ s.choices=s.choices&&typeof s.choices==='object'&&!Array.isArray(s.choices)?s.choices:{};s.morale=+s.morale||0;
+ s.pathfinder=!!s.pathfinder;s.lantern=!!s.lantern;s.finished=!!s.finished;
+ s.checkpoint=s.checkpoint&&isFinite(s.checkpoint.x)?{x:clamp(+s.checkpoint.x,30,WORLD_W-80),y:clamp(+s.checkpoint.y||400,80,560)}:{x:175,y:400};
  Object.assign(G,freshState(),s,{started:false,paused:true,vx:0,vy:0,trail:[]});
+ for(let n=1;n<=5;n++){const gate=CHAPTERS[n-1].x1-35;if(G.x>=gate&&!chapterDone(n)){G.x=gate-80;G.y=400;G.checkpoint={x:G.x,y:400};break;}}
  for(let i=0;i<90;i++)G.trail.push({x:G.x-i*1.6,y:G.y,f:1});refreshObjective();return true;}catch(e){return false;}}
-function hasSave(){try{return !!localStorage.getItem(SAVE_KEY);}catch(e){return false;}}
-function dialogue(name,body,choices,cb){G.paused=true;$('dlgName').textContent=name;$('dlgText').textContent=body;
+function hasSave(){try{const s=JSON.parse(localStorage.getItem(SAVE_KEY));return !!s&&typeof s==='object'&&!Array.isArray(s);}catch(e){return false;}}
+function dialogue(name,body,choices,cb){G.paused=true;saveGame();$('dlgName').textContent=name;$('dlgText').textContent=body;
  const box=$('dlgChoices');box.innerHTML='';dlgCb=cb||null;
  const list=choices&&choices.length?choices:[{label:'Continue ▸'}];
  list.forEach(ch=>{const b=document.createElement('button');b.textContent=ch.label;
   b.addEventListener('click',()=>{sfx.chime();if(ch.flag)setFlag(ch.flag);if(ch.choice)G.choices[ch.choice]=ch.label;
-   if(ch.item)G.inventory[ch.item]=(G.inventory[ch.item]||0)+1;if(ch.morale)G.morale+=ch.morale;
+   if(ch.item)G.inventory[ch.item]=(G.inventory[ch.item]||0)+1;if(ch.morale)G.morale+=ch.morale;saveGame();
    if(ch.response){dialogue(name,ch.response,null,dlgCb);}else{$('dialogue').classList.add('hidden');G.paused=false;const f=dlgCb;dlgCb=null;refreshObjective();saveGame();if(f)f();}});
   box.appendChild(b);});
  $('dialogue').classList.remove('hidden');}
@@ -497,7 +504,7 @@ function update(dt){G.time+=dt;
  if(G.y>650){returnToChapterStart('💨 Nice try! The party tumbles off the road.');}
  G.trail.unshift({x:G.x,y:G.y,f:G.face});if(G.trail.length>140)G.trail.pop();
  for(const c of COLLECT){if(G.collected.includes(c.id))continue;if(c.hidden&&!G.pathfinder)continue;
-  if(Math.hypot(G.x-c.x,(G.y-34)-c.y)<54){G.collected.push(c.id);sfx.pick();
+  if(Math.hypot(G.x-c.x,(G.y-34)-c.y)<68){G.collected.push(c.id);sfx.pick();
    const names={herb:'🌿 Herb',echo:'🔔 Echo shard',plank:'🪵 Plank',pie:'🥧 Pie',apple:'🍎 Apple',moon:'🫐 Moonberry',flag:'🚩 Trail flag',spark:'✨ Hearth Spark',acorn:'🌰 Golden Acorn Secret'};
    flashPrompt(names[c.type]+' gathered!');refreshObjective();saveGame();}}
  const it=nearestInteract(),pe=$('prompt');
@@ -675,7 +682,7 @@ async function beginPlay(){const fsP=enterFullscreen(),wait=ms=>new Promise(r=>s
  await Promise.race([unlockAudio(),wait(600)]);try{await Promise.race([fsP,wait(700)]);}catch(e){}
  resizeView();G.started=true;G.paused=false;document.body.classList.add('playing');
  $('titleScreen').classList.add('hidden');$('hud').classList.remove('hidden');
- if(!muted)sfx.chime();refreshObjective();saveGame();if(G.finished){G.paused=true;openBlessing();return;}
+ if(!muted)sfx.chime();if(G.lantern)lanternHum(true);refreshObjective();saveGame();if(G.finished){G.paused=true;openBlessing();return;}
  flashPrompt('📖 Chapter '+G.chapter+': '+CHAPTERS[G.chapter-1].name+'. '+G.objective,4600);}
 $('startBtn').addEventListener('click',async()=>{reset(false);await beginPlay();});
 $('continueBtn').addEventListener('click',async()=>{loadSave();await beginPlay();});
